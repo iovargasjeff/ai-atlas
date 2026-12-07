@@ -23,12 +23,14 @@ El entorno local y CI de la Fase 0 funcionan sin servicios de pago. El VPS perso
 
 **Objetivo:** catálogo relacional independiente del LLM.
 
-- [ ] Migraciones de organizaciones, familias, modelos, aliases, modalidades, hechos, eventos, precios, benchmarks y fuentes.
-- [ ] Incorporar manifiesto de 15 versiones históricas variadas (texto, imagen, video) con fuentes específicas y revisión de licencias.
-- [ ] Normalizar fechas, variantes y unidades; guardar datos ausentes como null.
-- [ ] Implementar repositorios y pruebas de identidad, integridad y procedencia.
+- [x] Migraciones de organizaciones, familias, modelos, aliases, modalidades, hechos, eventos, precios, benchmarks y fuentes.
+- [x] Incorporar manifiesto de 15 versiones históricas variadas (texto, imagen, video) con fuentes específicas y revisión de licencias.
+- [x] Normalizar fechas, variantes y unidades; guardar datos ausentes como null.
+- [x] Implementar repositorios y pruebas de identidad, integridad y procedencia.
 
 **Salida:** migraciones reproducibles desde DB vacía, 15 fichas verificadas, segunda carga sin duplicados. Dependencia: fase 0.
+
+[Evidencia de la Fase 1](evidence/fase-1.md)
 
 ## Fase 2 — ETL y conectores
 

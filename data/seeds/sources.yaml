@@ -1,0 +1,145 @@
+schema_version: 1
+sources:
+  - id: "gpt1-announcement"
+    publisher: "OpenAI"
+    url: "https://openai.com/index/language-unsupervised/"
+    kind: "official_announcement"
+    adapter: "manual_reviewed"
+    content_policy: "summary_only"
+    enabled: false
+
+  - id: "gpt2-announcement"
+    publisher: "OpenAI"
+    url: "https://openai.com/index/better-language-models/"
+    kind: "official_announcement"
+    adapter: "manual_reviewed"
+    content_policy: "summary_only"
+    enabled: false
+
+  - id: "gpt3-paper"
+    publisher: "OpenAI"
+    url: "https://arxiv.org/abs/2005.14165"
+    kind: "paper"
+    adapter: "manual_reviewed"
+    content_policy: "summary_only"
+    enabled: false
+
+  - id: "bert-paper"
+    publisher: "Google"
+    url: "https://arxiv.org/abs/1810.04805"
+    kind: "paper"
+    adapter: "manual_reviewed"
+    content_policy: "summary_only"
+    enabled: false
+
+  - id: "bert-code"
+    publisher: "Google"
+    url: "https://github.com/google-research/bert"
+    kind: "model_card"
+    adapter: "manual_reviewed"
+    content_policy: "metadata_only"
+    enabled: false
+
+  - id: "deepseek-r1-release"
+    publisher: "DeepSeek"
+    url: "https://deepseek.com/en/news/deepseek-r1/"
+    kind: "official_announcement"
+    adapter: "manual_reviewed"
+    content_policy: "summary_only"
+    enabled: false
+
+  - id: "dalle-announcement"
+    publisher: "OpenAI"
+    url: "https://openai.com/index/dall-e/"
+    kind: "official_announcement"
+    adapter: "manual_reviewed"
+    content_policy: "summary_only"
+    enabled: false
+
+  - id: "dalle2-paper"
+    publisher: "OpenAI"
+    url: "https://arxiv.org/abs/2204.06125"
+    kind: "paper"
+    adapter: "manual_reviewed"
+    content_policy: "summary_only"
+    enabled: false
+
+  - id: "sdxl-release"
+    publisher: "Stability AI"
+    url: "https://stability.ai/news-updates/stable-diffusion-sdxl-1-announcement"
+    kind: "official_announcement"
+    adapter: "manual_reviewed"
+    content_policy: "summary_only"
+    enabled: false
+
+  - id: "flux-release"
+    publisher: "Black Forest Labs"
+    url: "https://bfl.ai/blog/24-08-01-bfl"
+    kind: "official_announcement"
+    adapter: "manual_reviewed"
+    content_policy: "summary_only"
+    enabled: false
+
+  - id: "flux-license"
+    publisher: "Black Forest Labs"
+    url: "https://github.com/black-forest-labs/flux"
+    kind: "model_card"
+    adapter: "manual_reviewed"
+    content_policy: "metadata_only"
+    enabled: false
+
+  - id: "sora-report"
+    publisher: "OpenAI"
+    url: "https://openai.com/index/video-generation-models-as-world-simulators/"
+    kind: "paper"
+    adapter: "manual_reviewed"
+    content_policy: "summary_only"
+    enabled: false
+
+  - id: "sora-turbo-release"
+    publisher: "OpenAI"
+    url: "https://openai.com/index/sora-is-here/"
+    kind: "official_announcement"
+    adapter: "manual_reviewed"
+    content_policy: "summary_only"
+    enabled: false
+
+  - id: "hunyuan-release"
+    publisher: "Tencent"
+    url: "https://github.com/Tencent-Hunyuan/HunyuanVideo"
+    kind: "official_announcement"
+    adapter: "manual_reviewed"
+    content_policy: "summary_only"
+    enabled: false
+
+  - id: "hunyuan-card"
+    publisher: "Tencent"
+    url: "https://huggingface.co/tencent/HunyuanVideo"
+    kind: "model_card"
+    adapter: "manual_reviewed"
+    content_policy: "metadata_only"
+    enabled: false
+
+  - id: "wan21-release"
+    publisher: "Wan"
+    url: "https://github.com/Wan-Video/Wan2.1"
+    kind: "official_announcement"
+    adapter: "manual_reviewed"
+    content_policy: "summary_only"
+    enabled: false
+
+  - id: "wan21-13-card"
+    publisher: "Wan"
+    url: "https://huggingface.co/Wan-AI/Wan2.1-T2V-1.3B"
+    kind: "model_card"
+    adapter: "manual_reviewed"
+    content_policy: "metadata_only"
+    enabled: false
+
+  - id: "wan21-14-card"
+    publisher: "Wan"
+    url: "https://huggingface.co/Wan-AI/Wan2.1-T2V-14B"
+    kind: "model_card"
+    adapter: "manual_reviewed"
+    content_policy: "metadata_only"
+    enabled: false

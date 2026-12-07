@@ -39,6 +39,8 @@ uv run --locked mypy
 uv run --locked pytest -q
 ```
 
+Con acceso a PostgreSQL, desde `apps/api` aplica el esquema con `uv run --locked alembic upgrade head` y carga las semillas con `uv run --locked python -m app.catalog.seed`. Configura `DATABASE_URL` en el entorno del proceso, o usa `MIGRATION_DATABASE_URL` para migrar y `ETL_DATABASE_URL` para cargar datos. La integración de pytest usa una base temporal indicada mediante `ATLAS_TEST_DATABASE_URL`.
+
 Web (desde `apps/web`, con la versión de Node indicada en `.node-version`):
 
 ```sh

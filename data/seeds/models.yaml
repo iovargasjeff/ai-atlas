@@ -1,0 +1,285 @@
+schema_version: 1
+reviewed_on: "2026-12-07"
+models:
+  - slug: "openai/gpt-1"
+    organization: "openai"
+    publisher: "OpenAI"
+    family: "gpt"
+    family_name: "GPT"
+    name: "GPT-1"
+    version: "1"
+    inputs: ["text"]
+    outputs: ["text"]
+    aliases: ["GPT-1"]
+    event:
+      event_type: "announced"
+      date: "2018-06-11"
+      precision: "day"
+      source_id: "gpt1-announcement"
+    summary: "El trabajo de GPT-1 combina preentrenamiento generativo de un Transformer en texto sin etiquetar y ajuste supervisado para tareas de comprensión."
+    license_id: null
+
+  - slug: "openai/gpt-2"
+    organization: "openai"
+    publisher: "OpenAI"
+    family: "gpt"
+    family_name: "GPT"
+    name: "GPT-2"
+    version: "2"
+    inputs: ["text"]
+    outputs: ["text"]
+    aliases: ["GPT-2"]
+    event:
+      event_type: "announced"
+      date: "2019-02-14"
+      precision: "day"
+      source_id: "gpt2-announcement"
+    summary: "OpenAI presentó GPT-2 como un modelo de lenguaje autorregresivo entrenado para predecir el siguiente token a partir del contexto."
+    license_id: null
+
+  - slug: "openai/gpt-3"
+    organization: "openai"
+    publisher: "OpenAI"
+    family: "gpt"
+    family_name: "GPT"
+    name: "GPT-3"
+    version: "3"
+    inputs: ["text"]
+    outputs: ["text"]
+    aliases: ["GPT-3"]
+    event:
+      event_type: "published"
+      date: "2020-05-28"
+      precision: "day"
+      source_id: "gpt3-paper"
+    summary: "El artículo de GPT-3 estudia cómo un modelo autorregresivo aprende tareas mediante ejemplos incluidos en la entrada, sin ajustar los pesos por tarea."
+    license_id: null
+
+  - slug: "google/bert"
+    organization: "google"
+    publisher: "Google"
+    family: "bert"
+    family_name: "BERT"
+    name: "BERT"
+    version: "original"
+    inputs: ["text"]
+    outputs: ["text"]
+    aliases: ["BERT"]
+    event:
+      event_type: "published"
+      date: "2018-10-11"
+      precision: "day"
+      source_id: "bert-paper"
+    summary: "BERT aplica preentrenamiento bidireccional para producir representaciones contextuales de texto que se adaptan a tareas de comprensión."
+    license_id: "Apache-2.0"
+    license_source_id: "bert-code"
+
+  - slug: "deepseek/deepseek-r1"
+    organization: "deepseek"
+    publisher: "DeepSeek"
+    family: "deepseek-r"
+    family_name: "DeepSeek R"
+    name: "DeepSeek-R1"
+    version: "r1"
+    inputs: ["text"]
+    outputs: ["text"]
+    aliases: ["DeepSeek-R1"]
+    event:
+      event_type: "released"
+      date: "2025-01-20"
+      precision: "day"
+      source_id: "deepseek-r1-release"
+    summary: "DeepSeek-R1 es un modelo de texto centrado en razonamiento. Su entrenamiento posterior combina datos de arranque en frío con aprendizaje por refuerzo."
+    license_id: "MIT"
+    license_source_id: "deepseek-r1-release"
+
+  - slug: "openai/dall-e"
+    organization: "openai"
+    publisher: "OpenAI"
+    family: "dall-e"
+    family_name: "DALL·E"
+    name: "DALL·E"
+    version: "1"
+    inputs: ["text"]
+    outputs: ["image"]
+    aliases: ["DALL·E"]
+    event:
+      event_type: "announced"
+      date: "2021-01-05"
+      precision: "day"
+      source_id: "dalle-announcement"
+    summary: "El primer DALL·E genera imágenes a partir de descripciones textuales y estudia la composición de conceptos en la imagen resultante."
+    license_id: null
+
+  - slug: "openai/dall-e-2"
+    organization: "openai"
+    publisher: "OpenAI"
+    family: "dall-e"
+    family_name: "DALL·E"
+    name: "DALL·E 2"
+    version: "2"
+    inputs: ["text"]
+    outputs: ["image"]
+    aliases: ["DALL·E 2"]
+    event:
+      event_type: "published"
+      date: "2022-04-13"
+      precision: "day"
+      source_id: "dalle2-paper"
+    summary: "El trabajo que describe DALL·E 2 genera imágenes condicionadas por texto mediante una representación intermedia que usa el espacio latente de CLIP."
+    license_id: null
+
+  - slug: "stabilityai/sdxl-1.0-base"
+    organization: "stabilityai"
+    publisher: "Stability AI"
+    family: "sdxl"
+    family_name: "SDXL"
+    name: "SDXL 1.0 Base"
+    version: "1.0"
+    variant: "base"
+    inputs: ["text"]
+    outputs: ["image"]
+    aliases: ["SDXL 1.0 Base"]
+    event:
+      event_type: "released"
+      date: "2023-07-26"
+      precision: "day"
+      source_id: "sdxl-release"
+    summary: "SDXL 1.0 incluye un modelo base de generación de imágenes que se puede utilizar sin el refinador previsto para la segunda etapa."
+    license_id: "CreativeML Open RAIL++-M"
+    license_source_id: "sdxl-release"
+
+  - slug: "bfl/flux.1-schnell"
+    organization: "bfl"
+    publisher: "Black Forest Labs"
+    family: "flux"
+    family_name: "FLUX"
+    name: "FLUX.1 [schnell]"
+    version: "1"
+    variant: "schnell"
+    inputs: ["text"]
+    outputs: ["image"]
+    aliases: ["FLUX.1 [schnell]"]
+    event:
+      event_type: "released"
+      date: "2024-08-01"
+      precision: "day"
+      source_id: "flux-release"
+    summary: "FLUX.1 [schnell] es la variante de generación de imágenes de FLUX.1 orientada a inferencia con pocos pasos."
+    license_id: "Apache-2.0"
+    license_source_id: "flux-release"
+
+  - slug: "bfl/flux.1-dev"
+    organization: "bfl"
+    publisher: "Black Forest Labs"
+    family: "flux"
+    family_name: "FLUX"
+    name: "FLUX.1 [dev]"
+    version: "1"
+    variant: "dev"
+    inputs: ["text"]
+    outputs: ["image"]
+    aliases: ["FLUX.1 [dev]"]
+    event:
+      event_type: "released"
+      date: "2024-08-01"
+      precision: "day"
+      source_id: "flux-release"
+    summary: "FLUX.1 [dev] es una variante de texto a imagen destilada desde FLUX.1 [pro]. Sus pesos se ofrecen bajo condiciones no comerciales."
+    license_id: "FLUX.1 [dev] Non-Commercial License"
+    license_source_id: "flux-license"
+
+  - slug: "openai/sora"
+    organization: "openai"
+    publisher: "OpenAI"
+    family: "sora"
+    family_name: "Sora"
+    name: "Sora"
+    version: "research"
+    inputs: ["text"]
+    outputs: ["video"]
+    aliases: ["Sora"]
+    event:
+      event_type: "announced"
+      date: "2024-02-15"
+      precision: "day"
+      source_id: "sora-report"
+    summary: "El informe de Sora de febrero de 2024 describe un modelo de difusión con Transformer que trabaja con parches espaciotemporales de latentes visuales."
+    license_id: null
+
+  - slug: "openai/sora-turbo"
+    organization: "openai"
+    publisher: "OpenAI"
+    family: "sora"
+    family_name: "Sora"
+    name: "Sora Turbo"
+    version: "turbo"
+    inputs: ["text"]
+    outputs: ["video"]
+    aliases: ["Sora Turbo"]
+    event:
+      event_type: "released"
+      date: "2024-12-09"
+      precision: "day"
+      source_id: "sora-turbo-release"
+    summary: "Sora Turbo es la versión de video que OpenAI lanzó como producto en diciembre de 2024. Su anuncio la distingue explícitamente de la vista previa de febrero."
+    license_id: null
+
+  - slug: "tencent/hunyuanvideo"
+    organization: "tencent"
+    publisher: "Tencent"
+    family: "hunyuanvideo"
+    family_name: "HunyuanVideo"
+    name: "HunyuanVideo"
+    version: "original"
+    inputs: ["text"]
+    outputs: ["video"]
+    aliases: ["HunyuanVideo"]
+    event:
+      event_type: "released"
+      date: "2024-12-03"
+      precision: "day"
+      source_id: "hunyuan-release"
+    summary: "El primer HunyuanVideo genera video desde texto. Tencent publicó el código de inferencia y los pesos de esta versión."
+    license_id: "tencent-hunyuan-community"
+    license_source_id: "hunyuan-card"
+
+  - slug: "wan/wan2.1-t2v-1.3b"
+    organization: "wan"
+    publisher: "Wan"
+    family: "wan"
+    family_name: "Wan"
+    name: "Wan2.1 T2V 1.3B"
+    version: "2.1"
+    variant: "t2v-1.3b"
+    inputs: ["text"]
+    outputs: ["video"]
+    aliases: ["Wan2.1 T2V 1.3B"]
+    event:
+      event_type: "released"
+      date: "2025-02-25"
+      precision: "day"
+      source_id: "wan21-release"
+    summary: "Wan2.1 T2V 1.3B es el menor de los dos checkpoints de texto a video del lanzamiento inicial de Wan2.1."
+    license_id: "Apache-2.0"
+    license_source_id: "wan21-13-card"
+
+  - slug: "wan/wan2.1-t2v-14b"
+    organization: "wan"
+    publisher: "Wan"
+    family: "wan"
+    family_name: "Wan"
+    name: "Wan2.1 T2V 14B"
+    version: "2.1"
+    variant: "t2v-14b"
+    inputs: ["text"]
+    outputs: ["video"]
+    aliases: ["Wan2.1 T2V 14B"]
+    event:
+      event_type: "released"
+      date: "2025-02-25"
+      precision: "day"
+      source_id: "wan21-release"
+    summary: "Wan2.1 T2V 14B es el checkpoint de texto a video con mayor número de parámetros entre las variantes T2V del lanzamiento de Wan2.1."
+    license_id: "Apache-2.0"
+    license_source_id: "wan21-14-card"
