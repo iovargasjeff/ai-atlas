@@ -8,14 +8,16 @@ Cada fase produce un incremento verificable. El agente/desarrollador debe leer `
 
 **Objetivo:** entorno reproducible y acuerdos técnicos.
 
-- [ ] Crear repositorio GitHub público, README, licencia del código (MIT propuesta), `.gitignore`, `.env.example` sin claves.
-- [ ] Crear monorepo `apps/web`, `apps/api`, `data/seeds`, `docs`, `infra`, `scripts`.
-- [ ] Inicializar Next.js/TypeScript y FastAPI; fijar versiones y lockfiles.
-- [ ] Docker Compose con PostgreSQL/pgvector, API y web; health checks.
-- [ ] Configurar Ruff, mypy, pytest, ESLint, TypeScript y CI básico.
+- [x] Crear repositorio GitHub público, README, licencia del código (MIT propuesta), `.gitignore`, `.env.example` sin claves.
+- [x] Crear monorepo `apps/web`, `apps/api`, `data/seeds`, `docs`, `infra`, `scripts`.
+- [x] Inicializar Next.js/TypeScript y FastAPI; fijar versiones y lockfiles.
+- [x] Docker Compose con PostgreSQL/pgvector, API y web; health checks.
+- [x] Configurar Ruff, mypy, pytest, ESLint, TypeScript y CI básico.
 - [ ] Verificar plan de alojamiento, presupuesto, licencias y acceso a proveedores; registrar ADR.
 
 **Salida:** `docker compose up --build` levanta entorno local y `/health/live` responde 200; PR con CI verde. Dependencias: ninguna.
+
+El checklist de proveedores sigue abierto hasta confirmar presupuesto y accesos de nube. Consulta el [ADR de entorno y proveedores](adr/0001-entorno-y-proveedores.md) y la [evidencia de verificación](evidence/fase-0.md).
 
 ## Fase 1 — Esquema y semillas históricas
 
