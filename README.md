@@ -1,0 +1,59 @@
+# AI Atlas
+
+Plataforma académica para explorar modelos de IA de texto, imagen y video. El alcance previsto incluye un catálogo histórico, comparaciones y un asistente RAG con citas verificables. El incremento inicial expone una portada y comprobaciones operativas.
+
+## Inicio local
+
+Con Docker y Docker Compose v2 o posterior, ejecuta desde la raíz:
+
+```sh
+docker compose up --build --detach --wait
+```
+
+- Web en [localhost:3000](http://127.0.0.1:3000).
+- Liveness en [localhost:7860/health/live](http://127.0.0.1:7860/health/live).
+- Readiness en [localhost:7860/health/ready](http://127.0.0.1:7860/health/ready), con PostgreSQL y la extensión `vector`.
+- OpenAPI en [localhost:7860/docs](http://127.0.0.1:7860/docs).
+
+El arranque local funciona con los valores de Compose. `.env.example` enumera las variables de integración. Si necesitas personalizar el entorno, copia ese archivo a `.env`, excluido por Git. La base de desarrollo usa autenticación local de confianza y queda en una red privada de Compose, sin puerto publicado.
+
+```sh
+bash scripts/smoke-compose.sh
+docker compose down
+```
+
+En Windows, el script también se puede ejecutar con Git Bash.
+
+## Verificaciones sin Docker
+
+API (desde `apps/api`, con uv):
+
+```sh
+uv python install
+uv sync --locked
+uv run --locked ruff check .
+uv run --locked ruff format --check .
+uv run --locked mypy
+uv run --locked pytest -q
+```
+
+Web (desde `apps/web`, con la versión de Node indicada en `.node-version`):
+
+```sh
+npm ci
+npm run lint
+npm run typecheck
+npm run build
+```
+
+## Diseño y alcance
+
+- [Arquitectura y estructura del monorepo](docs/ARQUITECTURA.md)
+- [Fuentes y políticas de ingesta ETL](docs/FUENTES_Y_ETL.md)
+- [Modelo de datos y RAG](docs/MODELO_DATOS_Y_RAG.md)
+- [Fases y criterios de aceptación](docs/FASES_DESARROLLO.md)
+- [Despliegue y entrega](docs/DESPLIEGUE_Y_ENTREGA.md)
+- [Decisiones de hosting y acceso](docs/adr/0001-entorno-y-proveedores.md)
+- [Evidencia de la Fase 0](docs/evidence/fase-0.md)
+
+El código original del repositorio se publica bajo la [licencia MIT](LICENSE). Los materiales de terceros se rigen por sus propias licencias y condiciones.

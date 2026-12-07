@@ -1,6 +1,7 @@
 # AI Atlas — Arquitectura y plan de implementación
 
-**Estado:** especificación técnica inicial (no implementada)  
+**Estado:** especificación técnica con una base local de Fase 0.
+
 **Fecha:** 6 de diciembre de 2026  
 **Alcance:** modelos de IA desde GPT-1 (2018), incluyendo texto, imagen y video; modelos propietarios, pesos abiertos y sistemas abiertos.
 
@@ -128,7 +129,7 @@ ai-atlas/
 └── .github/workflows/           # ci.yml, deploy.yml, ingest.yml
 ```
 
-Las carpetas de código y datos son el objetivo de implementación, no archivos ya existentes. `docs/` contiene especificaciones; no es el corpus RAG. Las fuentes externas se obtienen en `data/` o Storage privado según sus permisos. No versionar credenciales, binarios pesados, corpus restringidos ni dumps.
+La estructura muestra el objetivo del monorepo. Sus módulos se implementan por fase. `docs/` contiene especificaciones y evidencia de desarrollo. Las fuentes externas para el corpus RAG se obtienen en `data/` o Storage privado según sus permisos. No versionar credenciales, binarios pesados, corpus restringidos ni dumps.
 
 Cada slice puede empezar con `router.py`, `schemas.py`, `service.py`, `repository.py`; añadir `domain.py` y adaptadores solo si resulta necesario. El frontend nunca consulta directamente tablas sensibles ni conoce las claves de Gemini o de administración de Supabase.
 
