@@ -35,7 +35,7 @@ La primera configuración de producción usa recuperación SQL y textual. La eva
 | EMBEDDING_MODEL / EMBEDDING_REVISION | API y ETL | No |
 | HF_TOKEN | API o ETL si es necesario, permisos mínimos | Sí |
 | OPENROUTER_API_KEY / AA_API_KEY / GITHUB_TOKEN | ETL según proveedor | Sí |
-| ATLAS_API_URL | Servidor web, `http://api:7860` en Docker | No |
+| ATLAS_API_URL | Servidor web, `http://api:7860` en desarrollo y `http://atlas-api:7860` en producción | No |
 | ATLAS_SERVICE_TOKEN | Servidor web y API | Sí |
 | DOKPLOY_DEPLOY_HOOK | Entorno protegido `production` de GitHub Actions | Sí |
 | APP_ENV / LOG_LEVEL / CHAT_DAILY_LIMIT | API | No |
