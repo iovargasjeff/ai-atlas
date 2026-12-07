@@ -8,6 +8,7 @@ Con Docker y Docker Compose v2 o posterior, ejecuta desde la raíz:
 
 ```sh
 docker compose up --build --detach --wait
+docker compose run --rm bootstrap
 ```
 
 - Web en [localhost:3000](http://127.0.0.1:3000).
@@ -51,6 +52,8 @@ npm run lint
 npm run typecheck
 npm run build
 ```
+
+Con Compose y el catálogo local inicializado, ejecuta `npx playwright install chromium` y `npx playwright test` desde `apps/web`.
 
 ## Despliegue previsto
 

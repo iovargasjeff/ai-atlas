@@ -123,3 +123,50 @@ def test_persistent_quota_and_validation(
     assert limited.status_code == 429
     assert limited.json()["code"] == "chat_rate_limit"
     assert client.post("/v1/chat", json={"question": "x" * 2001}).status_code == 422
+
+
+def test_price_units_remain_separate(database: Engine) -> None:
+    with database.begin() as connection:
+        connection.execute(
+            text("""
+            INSERT INTO offers(model_id, provider, provider_model_id)
+            SELECT id, 'fixture-comparison', slug FROM models
+            WHERE slug IN ('openai/gpt-1', 'bfl/flux.1-schnell')
+        """)
+        )
+        connection.execute(
+            text("""
+            INSERT INTO price_observations(
+                offer_id, metric, amount, currency, unit, observed_at, source_id
+            )
+            SELECT id, 'generation', 1, 'USD',
+                CASE WHEN provider_model_id = 'openai/gpt-1'
+                    THEN 'million_tokens' ELSE 'image' END,
+                TIMESTAMP '2026-12-01', 'gpt1-announcement'
+            FROM offers WHERE provider = 'fixture-comparison'
+        """)
+        )
+    try:
+        result = TestClient(app).post(
+            "/v1/compare",
+            json={
+                "models": ["openai/gpt-1", "bfl/flux.1-schnell"],
+                "metrics": ["prices"],
+            },
+        )
+        assert result.status_code == 200
+        observations = result.json()["observations"]
+        assert {group["unit"] for group in observations} == {"million_tokens", "image"}
+        assert all(not group["comparable"] for group in observations)
+    finally:
+        with database.begin() as connection:
+            connection.execute(
+                text("""
+                DELETE FROM price_observations WHERE offer_id IN (
+                    SELECT id FROM offers WHERE provider = 'fixture-comparison'
+                )
+            """)
+            )
+            connection.execute(
+                text("DELETE FROM offers WHERE provider = 'fixture-comparison'")
+            )

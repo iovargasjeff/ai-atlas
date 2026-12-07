@@ -80,13 +80,15 @@ La salida de esta fase se verificó en modo extractivo con fuentes reales. La ac
 
 **Objetivo:** catálogo público usable, no un simple chat.
 
-- [ ] `/models`: búsqueda, filtros, paginación, fichas y variantes.
-- [ ] `/timeline`: eventos desde 2018 con filtros y fecha de corte.
-- [ ] `/compare`: 2–4 modelos, diferencias, unidades y fuentes.
-- [ ] `/chat`: preguntas sugeridas, historial local opcional, referencias clicables, estados de carga/error/abstención.
-- [ ] Diseño responsive, navegación por teclado y estados de datos faltantes.
+- [x] `/models`: búsqueda, filtros, paginación, fichas y variantes.
+- [x] `/timeline`: eventos desde 2018 con filtros y fecha de corte.
+- [x] `/compare`: 2–4 modelos, diferencias, unidades y fuentes.
+- [x] `/chat`: preguntas sugeridas, referencias clicables, estados de carga/error/abstención.
+- [x] Diseño responsive, navegación por teclado y estados de datos faltantes.
 
 **Salida:** Playwright verifica navegación y flujo de chat con API de prueba; comparación no combina unidades incompatibles. Dependencia: fase 4; diseño puede empezar en paralelo a fase 2 si hay contratos definidos.
+
+[Evidencia de la Fase 5](evidence/fase-5.md)
 
 ## Fase 6 — Cobertura, calidad de datos y automatización ETL
 

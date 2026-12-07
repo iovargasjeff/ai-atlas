@@ -1,12 +1,22 @@
+import Link from "next/link";
+
 export default function HomePage() {
-  return (
-    <main className="mx-auto max-w-3xl px-6 py-20">
-      <h1 className="text-4xl font-bold tracking-tight">AI Atlas</h1>
-      <p className="mt-4 text-lg text-neutral-700">
-        Catálogo documental de modelos de inteligencia artificial de texto,
-        imagen y video.
-      </p>
-      <p className="mt-2 text-neutral-600">El catálogo está en preparación.</p>
-    </main>
-  );
+  return <>
+    <section className="hero">
+      <div>
+        <h1>AI Atlas</h1>
+        <p>Explora la historia de los modelos de IA de texto, imagen y video, con fuentes para comprobar cada ficha.</p>
+        <div className="actions">
+          <Link href="/models" className="button">Explorar catálogo</Link>
+          <Link href="/chat" className="button secondary">Consultar fuentes</Link>
+        </div>
+      </div>
+      <div className="atlas-mark" aria-hidden="true">✳</div>
+    </section>
+    <div className="feature-grid">
+      <Link href="/models?modality=text" className="panel feature"><h2>Texto</h2><p>Modelos de lenguaje y razonamiento.</p></Link>
+      <Link href="/models?modality=image" className="panel feature"><h2>Imagen</h2><p>Generación y edición visual.</p></Link>
+      <Link href="/models?modality=video" className="panel feature"><h2>Video</h2><p>Modelos de video desde texto o imagen.</p></Link>
+    </div>
+  </>;
 }
