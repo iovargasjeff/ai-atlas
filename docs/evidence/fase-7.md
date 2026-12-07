@@ -26,3 +26,5 @@ uv run --locked --group knowledge python -m app.ops.evaluate
 ```
 
 Con credenciales del proveedor, añadir `--live` al último comando para hasta tres pares estratificados de RAG y baseline.
+
+Una segunda prueba usó `gemini-3.5-flash-lite` como alternativa. RAG devolvió respuestas con evidencia válida para p7-11 y p7-21 en 1,929 s y 2,700 s, con 145 y 116 tokens totales. p7-01 excedió el tiempo de espera. El baseline sin RAG registró un timeout y dos HTTP 503. No hubo pares completos para medir una diferencia de exactitud. El entorno conserva el modelo 3.1 Flash-Lite, cuyo precio estándar de texto es menor según la [tarifa de Gemini](https://aistudio.google.com/docs/pricing#gemini-3.5-flash-lite).

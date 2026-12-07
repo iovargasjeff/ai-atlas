@@ -51,6 +51,10 @@ def main() -> None:
         )
         db.execute("GRANT SELECT, INSERT, UPDATE, DELETE ON chat_usage TO atlas_api")
         db.execute("GRANT SELECT ON sources TO atlas_etl")
+        db.execute(
+            "GRANT INSERT (id, publisher, canonical_url, kind, authority, policy, "
+            "policy_reviewed_at, revision) ON sources TO atlas_etl"
+        )
         db.execute("GRANT UPDATE (last_success_at) ON sources TO atlas_etl")
         db.execute(
             "GRANT SELECT, INSERT, UPDATE ON ingestion_runs, ingestion_candidates "
