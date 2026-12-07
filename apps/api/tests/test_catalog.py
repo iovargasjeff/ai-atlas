@@ -8,6 +8,7 @@ from alembic.config import Config
 from sqlalchemy import text
 from sqlalchemy.exc import IntegrityError
 
+from app.catalog.coverage import report
 from app.catalog.repository import get_model, get_model_facts
 from app.catalog.seed import load_seed_files, seed_catalog
 from app.core.db import get_engine
@@ -55,6 +56,9 @@ def test_migration_seed_identity_and_provenance(
     seed_catalog(engine, sources, models)
     assert catalog_counts() == initial_counts
     assert initial_counts[0] == len(models.models)
+    coverage = report(engine)
+    assert coverage["total"] == 100
+    assert coverage["missing_cited_events"] == 0
     with engine.connect() as connection:
         profile = get_model(connection, "openai/gpt-1")
         assert profile is not None and profile["name"] == "GPT-1"

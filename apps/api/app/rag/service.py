@@ -56,6 +56,9 @@ def _intent(question: str) -> str:
         "prices": r"\b(precio|precios|costo|costos|cuesta|price|pricing|cost|costs)\b",
         "benchmarks": r"\b(benchmark|benchmarks|puntaje|score|mmlu|gpqa)\b",
         "license_id": r"\b(licencia\w*|licen[cs]e\w*|comercial|commercial)\b",
+        "hub_event": (
+            r"\b(registr\w*|repository was created|creaci[oó]n del repositorio)\b"
+        ),
         "event": r"\b(cu[aá]ndo|when|fecha|date|año|year|se lanz[oó]|se present[oó])\b",
     }
     return next(
@@ -106,13 +109,19 @@ def _structured(
         ):
             continue
         events = queries.timeline(connection, slug=slug, as_of=body.as_of, limit=4)
-        if intent == "event":
+        if intent in {"event", "hub_event"}:
             for event in events:
+                if (event.event_type == "hub_registered") != (intent == "hub_event"):
+                    continue
                 event_date = _event_display(event.event_date, event.date_precision)
                 labels = {
                     "announced": ("anuncio", "announcement"),
                     "published": ("publicación", "publication"),
                     "released": ("lanzamiento", "release"),
+                    "hub_registered": (
+                        "registro del repositorio",
+                        "repository registration",
+                    ),
                 }
                 label = labels.get(
                     event.event_type, (event.event_type, event.event_type)

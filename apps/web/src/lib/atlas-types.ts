@@ -60,7 +60,7 @@ export type Comparison = {
 export const modalities = {text: "Texto", image: "Imagen", video: "Video"} as const;
 export const eventLabels: Record<string, string> = {
   announced: "Anuncio", published: "Publicación", released: "Lanzamiento",
-  card_published: "Publicación de la ficha",
+  hub_registered: "Registro del repositorio",
 };
 
 export function dateLabel(date: string | null, precision: ModelItem["date_precision"] = "day") {

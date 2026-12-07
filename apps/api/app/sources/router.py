@@ -18,7 +18,7 @@ def public_source(
             connection.execute(
                 text("""
             SELECT id, publisher, canonical_url, kind, authority,
-                   policy, policy_reviewed_at
+                   policy, policy_reviewed_at, revision
             FROM sources WHERE id = :id AND policy <> 'pending_review'
         """),
                 {"id": source_id},

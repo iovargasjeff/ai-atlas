@@ -48,7 +48,7 @@ En desarrollo, completar `GEMINI_API_KEY=` en el `.env` de la raíz. `.env.examp
 |---|---|---|
 | `ci.yml` | PR y push a `main` | Lint, typecheck, tests y build. Agregar verificación de migraciones al incorporar el esquema. |
 | `deploy.yml` | CI exitoso de `main` | Ejecutar las migraciones aprobadas, desplegar el Compose en Dokploy, verificar servicios y registrar SHA y URL pública. |
-| `ingest.yml` | Schedule y `workflow_dispatch` | Disparar la ingesta en el VPS, donde está la red privada de PostgreSQL. Validar manifiesto, controlar concurrencia, indexar y registrar el snapshot. |
+| `ingest.yml` | Cambios de fuentes en PR, schedule y `workflow_dispatch` | Auditar conectores con una base temporal y un rol ETL restringido, publicar informes y preparar revisión semanal. La ingesta persistente se configura dentro del VPS en la Fase 8. |
 
 Proteger `main` y desactivar el despliegue directo por push de la integración Git. El workflow de despliegue será el punto de entrada autorizado a Dokploy y deberá comprobar que la versión desplegada coincide con el SHA que aprobó CI. Guardar la credencial de despliegue en GitHub Actions con alcance mínimo. [Despliegue automatizado en Dokploy](https://docs.dokploy.com/docs/core/auto-deploy)
 

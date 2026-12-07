@@ -59,6 +59,22 @@ def test_catalog_endpoints(database: Engine) -> None:
     assert comparison["observations"] == []
 
 
+def test_repository_registration_is_not_a_release(database: Engine) -> None:
+    client = TestClient(app)
+    profile = client.get("/v1/models/qwen/qwen2.5-0.5b").json()
+    assert profile["events"][0]["event_type"] == "hub_registered"
+    assert profile["events"][0]["event_date"] == "2024-09-15"
+    assert (
+        answer(database, ChatRequest(question="¿Cuándo se lanzó Qwen2.5-0.5B?")).status
+        == "insufficient_evidence"
+    )
+    registration = answer(
+        database, ChatRequest(question="¿Cuándo se registró Qwen2.5-0.5B?")
+    )
+    assert "2024-09-15" in registration.answer
+    assert "huggingface.co/Qwen/Qwen2.5-0.5B/tree/" in registration.citations[0].url
+
+
 def test_chat_three_modalities_and_abstention(database: Engine) -> None:
     client = TestClient(app)
     for question, expected in (

@@ -9,7 +9,7 @@ Modality = Literal["text", "image", "video"]
 
 
 class Event(ManifestRecord):
-    event_type: Literal["announced", "published", "released"]
+    event_type: Literal["announced", "published", "released", "hub_registered"]
     date: date
     precision: Literal["day", "month", "year"]
     source_id: Slug
@@ -39,6 +39,7 @@ class ModelSeed(ManifestRecord):
     summary: NonEmpty
     license_id: NonEmpty | None = None
     license_source_id: Slug | None = None
+    weights_access: Literal["public", "gated", "unavailable"] | None = None
 
     @model_validator(mode="after")
     def validate_identity_and_evidence(self) -> Self:

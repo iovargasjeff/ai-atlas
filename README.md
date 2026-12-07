@@ -44,6 +44,8 @@ Con acceso a PostgreSQL, desde `apps/api` aplica el esquema con `uv run --locked
 
 El índice se puede preparar desde `apps/api` con `uv run --locked --group knowledge python -m app.knowledge.cli reindex --pending`. La primera ejecución descarga BGE-M3 en la caché local. Para medir la recuperación, usa `uv run --locked --group knowledge python -m app.knowledge.cli evaluate`.
 
+La API aplica búsqueda semántica cuando se inicia con el grupo `knowledge` y `ATLAS_SEMANTIC_ENABLED=1`. El contenedor liviano sirve consultas estructuradas y recuperación léxica cuando el índice ya está cargado. El reporte de cobertura se genera con `uv run --locked python -m app.catalog.coverage` desde `apps/api`.
+
 Web (desde `apps/web`, con la versión de Node indicada en `.node-version`):
 
 ```sh

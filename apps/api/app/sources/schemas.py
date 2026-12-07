@@ -26,6 +26,7 @@ class Source(ManifestRecord):
     enabled: bool = False
     external_id: str | None = None
     local_file: str | None = None
+    revision: Annotated[str, Field(pattern=r"^[0-9a-f]{40}$")] | None = None
 
     @model_validator(mode="after")
     def validate_extraction(self) -> Self:

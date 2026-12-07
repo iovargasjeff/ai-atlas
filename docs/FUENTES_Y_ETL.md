@@ -142,6 +142,10 @@ flowchart TD
 
 Registrar fecha del hecho por separado de publicación/captura, e historial de precios y benchmarks. Si una fuente deja de publicar un modelo, marcar disponibilidad según evidencia, no borrar historia. Mostrar fecha de corte en UI. Tarea diaria de detección, semanal de enriquecimiento y revisión manual de conflictos; no declarar una actualización exitosa si falló una fuente crítica.
 
+Las fichas añadidas en la Fase 6 se limitan a identificadores de repositorios oficiales revisados. El evento `hub_registered` conserva el día UTC del campo `createdAt` de Hugging Face. El catálogo lo muestra como registro del repositorio y el chat exige otro evento para responder por la fecha de lanzamiento. Se conserva el SHA observado y el enlace a esa revisión. Los permisos de acceso a pesos y la etiqueta de licencia son observaciones separadas. Una licencia `other` sin nombre específico queda sin verificar.
+
+La auditoría de GitHub conserva 14 días de reportes y listados de candidatos sin payloads. Su PostgreSQL es desechable. La publicación exige una ficha revisada y los conectores solo registran candidatos. Las fuentes habilitadas para esta auditoría conservan metadatos públicos y resúmenes propios sin copiar documentos completos. El catálogo de producción y sus políticas de retención persistente se habilitan en el VPS en la Fase 8.
+
 ## 7. CLI objetivo
 
 ```bash

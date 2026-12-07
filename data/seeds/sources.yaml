@@ -250,3 +250,703 @@ sources:
     content_policy: "metadata_only"
     enabled: true
     external_id: "openai/gpt-4o"
+
+  - id: "hub-qwen-qwen2.5-0.5b"
+    publisher: "Qwen"
+    url: "https://huggingface.co/Qwen/Qwen2.5-0.5B/tree/060db6499f32faf8b98477b0a26969ef7d8b9987"
+    kind: "model_card"
+    adapter: "huggingface"
+    content_policy: "summary_only"
+    enabled: true
+    external_id: "Qwen/Qwen2.5-0.5B"
+    revision: "060db6499f32faf8b98477b0a26969ef7d8b9987"
+
+  - id: "hub-qwen-qwen2.5-0.5b-instruct"
+    publisher: "Qwen"
+    url: "https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct/tree/7ae557604adf67be50417f59c2c2f167def9a775"
+    kind: "model_card"
+    adapter: "huggingface"
+    content_policy: "summary_only"
+    enabled: true
+    external_id: "Qwen/Qwen2.5-0.5B-Instruct"
+    revision: "7ae557604adf67be50417f59c2c2f167def9a775"
+
+  - id: "hub-qwen-qwen2.5-1.5b"
+    publisher: "Qwen"
+    url: "https://huggingface.co/Qwen/Qwen2.5-1.5B/tree/8faed761d45a263340a0528343f099c05c9a4323"
+    kind: "model_card"
+    adapter: "huggingface"
+    content_policy: "summary_only"
+    enabled: true
+    external_id: "Qwen/Qwen2.5-1.5B"
+    revision: "8faed761d45a263340a0528343f099c05c9a4323"
+
+  - id: "hub-qwen-qwen2.5-1.5b-instruct"
+    publisher: "Qwen"
+    url: "https://huggingface.co/Qwen/Qwen2.5-1.5B-Instruct/tree/989aa7980e4cf806f80c7fef2b1adb7bc71aa306"
+    kind: "model_card"
+    adapter: "huggingface"
+    content_policy: "summary_only"
+    enabled: true
+    external_id: "Qwen/Qwen2.5-1.5B-Instruct"
+    revision: "989aa7980e4cf806f80c7fef2b1adb7bc71aa306"
+
+  - id: "hub-qwen-qwen2.5-3b"
+    publisher: "Qwen"
+    url: "https://huggingface.co/Qwen/Qwen2.5-3B/tree/3aab1f1954e9cc14eb9509a215f9e5ca08227a9b"
+    kind: "model_card"
+    adapter: "huggingface"
+    content_policy: "summary_only"
+    enabled: true
+    external_id: "Qwen/Qwen2.5-3B"
+    revision: "3aab1f1954e9cc14eb9509a215f9e5ca08227a9b"
+
+  - id: "hub-qwen-qwen2.5-3b-instruct"
+    publisher: "Qwen"
+    url: "https://huggingface.co/Qwen/Qwen2.5-3B-Instruct/tree/aa8e72537993ba99e69dfaafa59ed015b17504d1"
+    kind: "model_card"
+    adapter: "huggingface"
+    content_policy: "summary_only"
+    enabled: true
+    external_id: "Qwen/Qwen2.5-3B-Instruct"
+    revision: "aa8e72537993ba99e69dfaafa59ed015b17504d1"
+
+  - id: "hub-qwen-qwen2.5-7b"
+    publisher: "Qwen"
+    url: "https://huggingface.co/Qwen/Qwen2.5-7B/tree/d149729398750b98c0af14eb82c78cfe92750796"
+    kind: "model_card"
+    adapter: "huggingface"
+    content_policy: "summary_only"
+    enabled: true
+    external_id: "Qwen/Qwen2.5-7B"
+    revision: "d149729398750b98c0af14eb82c78cfe92750796"
+
+  - id: "hub-qwen-qwen2.5-7b-instruct"
+    publisher: "Qwen"
+    url: "https://huggingface.co/Qwen/Qwen2.5-7B-Instruct/tree/a09a35458c702b33eeacc393d103063234e8bc28"
+    kind: "model_card"
+    adapter: "huggingface"
+    content_policy: "summary_only"
+    enabled: true
+    external_id: "Qwen/Qwen2.5-7B-Instruct"
+    revision: "a09a35458c702b33eeacc393d103063234e8bc28"
+
+  - id: "hub-qwen-qwen2.5-14b"
+    publisher: "Qwen"
+    url: "https://huggingface.co/Qwen/Qwen2.5-14B/tree/97e1e76335b7017d8f67c08a19d103c0504298c9"
+    kind: "model_card"
+    adapter: "huggingface"
+    content_policy: "summary_only"
+    enabled: true
+    external_id: "Qwen/Qwen2.5-14B"
+    revision: "97e1e76335b7017d8f67c08a19d103c0504298c9"
+
+  - id: "hub-qwen-qwen2.5-14b-instruct"
+    publisher: "Qwen"
+    url: "https://huggingface.co/Qwen/Qwen2.5-14B-Instruct/tree/cf98f3b3bbb457ad9e2bb7baf9a0125b6b88caa8"
+    kind: "model_card"
+    adapter: "huggingface"
+    content_policy: "summary_only"
+    enabled: true
+    external_id: "Qwen/Qwen2.5-14B-Instruct"
+    revision: "cf98f3b3bbb457ad9e2bb7baf9a0125b6b88caa8"
+
+  - id: "hub-qwen-qwen2.5-32b"
+    publisher: "Qwen"
+    url: "https://huggingface.co/Qwen/Qwen2.5-32B/tree/1818d35814b8319459f4bd55ed1ac8709630f003"
+    kind: "model_card"
+    adapter: "huggingface"
+    content_policy: "summary_only"
+    enabled: true
+    external_id: "Qwen/Qwen2.5-32B"
+    revision: "1818d35814b8319459f4bd55ed1ac8709630f003"
+
+  - id: "hub-qwen-qwen2.5-32b-instruct"
+    publisher: "Qwen"
+    url: "https://huggingface.co/Qwen/Qwen2.5-32B-Instruct/tree/5ede1c97bbab6ce5cda5812749b4c0bdf79b18dd"
+    kind: "model_card"
+    adapter: "huggingface"
+    content_policy: "summary_only"
+    enabled: true
+    external_id: "Qwen/Qwen2.5-32B-Instruct"
+    revision: "5ede1c97bbab6ce5cda5812749b4c0bdf79b18dd"
+
+  - id: "hub-qwen-qwen2.5-72b"
+    publisher: "Qwen"
+    url: "https://huggingface.co/Qwen/Qwen2.5-72B/tree/efba10c8e54e91e0d9570ab5f7b51a958474d4cb"
+    kind: "model_card"
+    adapter: "huggingface"
+    content_policy: "summary_only"
+    enabled: true
+    external_id: "Qwen/Qwen2.5-72B"
+    revision: "efba10c8e54e91e0d9570ab5f7b51a958474d4cb"
+
+  - id: "hub-qwen-qwen2.5-72b-instruct"
+    publisher: "Qwen"
+    url: "https://huggingface.co/Qwen/Qwen2.5-72B-Instruct/tree/495f39366efef23836d0cfae4fbe635880d2be31"
+    kind: "model_card"
+    adapter: "huggingface"
+    content_policy: "summary_only"
+    enabled: true
+    external_id: "Qwen/Qwen2.5-72B-Instruct"
+    revision: "495f39366efef23836d0cfae4fbe635880d2be31"
+
+  - id: "hub-qwen-qwen2.5-coder-0.5b"
+    publisher: "Qwen"
+    url: "https://huggingface.co/Qwen/Qwen2.5-Coder-0.5B/tree/8123ea2e9354afb7ffcc6c8641d1b2f5ecf18301"
+    kind: "model_card"
+    adapter: "huggingface"
+    content_policy: "summary_only"
+    enabled: true
+    external_id: "Qwen/Qwen2.5-Coder-0.5B"
+    revision: "8123ea2e9354afb7ffcc6c8641d1b2f5ecf18301"
+
+  - id: "hub-qwen-qwen2.5-coder-0.5b-instruct"
+    publisher: "Qwen"
+    url: "https://huggingface.co/Qwen/Qwen2.5-Coder-0.5B-Instruct/tree/ea3f2471cf1b1f0db85067f1ef93848e38e88c25"
+    kind: "model_card"
+    adapter: "huggingface"
+    content_policy: "summary_only"
+    enabled: true
+    external_id: "Qwen/Qwen2.5-Coder-0.5B-Instruct"
+    revision: "ea3f2471cf1b1f0db85067f1ef93848e38e88c25"
+
+  - id: "hub-qwen-qwen2.5-coder-1.5b"
+    publisher: "Qwen"
+    url: "https://huggingface.co/Qwen/Qwen2.5-Coder-1.5B/tree/df3ce67c0e24480f20468b6ef2894622d69eb73b"
+    kind: "model_card"
+    adapter: "huggingface"
+    content_policy: "summary_only"
+    enabled: true
+    external_id: "Qwen/Qwen2.5-Coder-1.5B"
+    revision: "df3ce67c0e24480f20468b6ef2894622d69eb73b"
+
+  - id: "hub-qwen-qwen2.5-coder-1.5b-instruct"
+    publisher: "Qwen"
+    url: "https://huggingface.co/Qwen/Qwen2.5-Coder-1.5B-Instruct/tree/2e1fd397ee46e1388853d2af2c993145b0f1098a"
+    kind: "model_card"
+    adapter: "huggingface"
+    content_policy: "summary_only"
+    enabled: true
+    external_id: "Qwen/Qwen2.5-Coder-1.5B-Instruct"
+    revision: "2e1fd397ee46e1388853d2af2c993145b0f1098a"
+
+  - id: "hub-qwen-qwen2.5-coder-3b"
+    publisher: "Qwen"
+    url: "https://huggingface.co/Qwen/Qwen2.5-Coder-3B/tree/09d9bc5d376b0cfa0100a0694ea7de7232525803"
+    kind: "model_card"
+    adapter: "huggingface"
+    content_policy: "summary_only"
+    enabled: true
+    external_id: "Qwen/Qwen2.5-Coder-3B"
+    revision: "09d9bc5d376b0cfa0100a0694ea7de7232525803"
+
+  - id: "hub-qwen-qwen2.5-coder-3b-instruct"
+    publisher: "Qwen"
+    url: "https://huggingface.co/Qwen/Qwen2.5-Coder-3B-Instruct/tree/488639f1ff808d1d3d0ba301aef8c11461451ec5"
+    kind: "model_card"
+    adapter: "huggingface"
+    content_policy: "summary_only"
+    enabled: true
+    external_id: "Qwen/Qwen2.5-Coder-3B-Instruct"
+    revision: "488639f1ff808d1d3d0ba301aef8c11461451ec5"
+
+  - id: "hub-qwen-qwen2.5-coder-7b"
+    publisher: "Qwen"
+    url: "https://huggingface.co/Qwen/Qwen2.5-Coder-7B/tree/0396a76181e127dfc13e5c5ec48a8cee09938b02"
+    kind: "model_card"
+    adapter: "huggingface"
+    content_policy: "summary_only"
+    enabled: true
+    external_id: "Qwen/Qwen2.5-Coder-7B"
+    revision: "0396a76181e127dfc13e5c5ec48a8cee09938b02"
+
+  - id: "hub-qwen-qwen2.5-coder-7b-instruct"
+    publisher: "Qwen"
+    url: "https://huggingface.co/Qwen/Qwen2.5-Coder-7B-Instruct/tree/c03e6d358207e414f1eca0bb1891e29f1db0e242"
+    kind: "model_card"
+    adapter: "huggingface"
+    content_policy: "summary_only"
+    enabled: true
+    external_id: "Qwen/Qwen2.5-Coder-7B-Instruct"
+    revision: "c03e6d358207e414f1eca0bb1891e29f1db0e242"
+
+  - id: "hub-qwen-qwen2.5-coder-14b"
+    publisher: "Qwen"
+    url: "https://huggingface.co/Qwen/Qwen2.5-Coder-14B/tree/f2ad5164aade432d6d56c24bb71589184d5d613d"
+    kind: "model_card"
+    adapter: "huggingface"
+    content_policy: "summary_only"
+    enabled: true
+    external_id: "Qwen/Qwen2.5-Coder-14B"
+    revision: "f2ad5164aade432d6d56c24bb71589184d5d613d"
+
+  - id: "hub-qwen-qwen2.5-coder-14b-instruct"
+    publisher: "Qwen"
+    url: "https://huggingface.co/Qwen/Qwen2.5-Coder-14B-Instruct/tree/aedcc2d42b622764e023cf882b6652e646b95671"
+    kind: "model_card"
+    adapter: "huggingface"
+    content_policy: "summary_only"
+    enabled: true
+    external_id: "Qwen/Qwen2.5-Coder-14B-Instruct"
+    revision: "aedcc2d42b622764e023cf882b6652e646b95671"
+
+  - id: "hub-qwen-qwen2.5-coder-32b"
+    publisher: "Qwen"
+    url: "https://huggingface.co/Qwen/Qwen2.5-Coder-32B/tree/2e12b5f7bc878d424d222e224ed40aee564ec45f"
+    kind: "model_card"
+    adapter: "huggingface"
+    content_policy: "summary_only"
+    enabled: true
+    external_id: "Qwen/Qwen2.5-Coder-32B"
+    revision: "2e12b5f7bc878d424d222e224ed40aee564ec45f"
+
+  - id: "hub-qwen-qwen2.5-coder-32b-instruct"
+    publisher: "Qwen"
+    url: "https://huggingface.co/Qwen/Qwen2.5-Coder-32B-Instruct/tree/381fc969f78efac66bc87ff7ddeadb7e73c218a7"
+    kind: "model_card"
+    adapter: "huggingface"
+    content_policy: "summary_only"
+    enabled: true
+    external_id: "Qwen/Qwen2.5-Coder-32B-Instruct"
+    revision: "381fc969f78efac66bc87ff7ddeadb7e73c218a7"
+
+  - id: "hub-qwen-qwen3-0.6b"
+    publisher: "Qwen"
+    url: "https://huggingface.co/Qwen/Qwen3-0.6B/tree/c1899de289a04d12100db370d81485cdf75e47ca"
+    kind: "model_card"
+    adapter: "huggingface"
+    content_policy: "summary_only"
+    enabled: true
+    external_id: "Qwen/Qwen3-0.6B"
+    revision: "c1899de289a04d12100db370d81485cdf75e47ca"
+
+  - id: "hub-qwen-qwen3-1.7b"
+    publisher: "Qwen"
+    url: "https://huggingface.co/Qwen/Qwen3-1.7B/tree/70d244cc86ccca08cf5af4e1e306ecf908b1ad5e"
+    kind: "model_card"
+    adapter: "huggingface"
+    content_policy: "summary_only"
+    enabled: true
+    external_id: "Qwen/Qwen3-1.7B"
+    revision: "70d244cc86ccca08cf5af4e1e306ecf908b1ad5e"
+
+  - id: "hub-qwen-qwen3-4b"
+    publisher: "Qwen"
+    url: "https://huggingface.co/Qwen/Qwen3-4B/tree/1cfa9a7208912126459214e8b04321603b3df60c"
+    kind: "model_card"
+    adapter: "huggingface"
+    content_policy: "summary_only"
+    enabled: true
+    external_id: "Qwen/Qwen3-4B"
+    revision: "1cfa9a7208912126459214e8b04321603b3df60c"
+
+  - id: "hub-qwen-qwen3-8b"
+    publisher: "Qwen"
+    url: "https://huggingface.co/Qwen/Qwen3-8B/tree/b968826d9c46dd6066d109eabc6255188de91218"
+    kind: "model_card"
+    adapter: "huggingface"
+    content_policy: "summary_only"
+    enabled: true
+    external_id: "Qwen/Qwen3-8B"
+    revision: "b968826d9c46dd6066d109eabc6255188de91218"
+
+  - id: "hub-qwen-qwen3-14b"
+    publisher: "Qwen"
+    url: "https://huggingface.co/Qwen/Qwen3-14B/tree/40c069824f4251a91eefaf281ebe4c544efd3e18"
+    kind: "model_card"
+    adapter: "huggingface"
+    content_policy: "summary_only"
+    enabled: true
+    external_id: "Qwen/Qwen3-14B"
+    revision: "40c069824f4251a91eefaf281ebe4c544efd3e18"
+
+  - id: "hub-qwen-qwen3-32b"
+    publisher: "Qwen"
+    url: "https://huggingface.co/Qwen/Qwen3-32B/tree/9216db5781bf21249d130ec9da846c4624c16137"
+    kind: "model_card"
+    adapter: "huggingface"
+    content_policy: "summary_only"
+    enabled: true
+    external_id: "Qwen/Qwen3-32B"
+    revision: "9216db5781bf21249d130ec9da846c4624c16137"
+
+  - id: "hub-qwen-qwen3-30b-a3b"
+    publisher: "Qwen"
+    url: "https://huggingface.co/Qwen/Qwen3-30B-A3B/tree/ad44e777bcd18fa416d9da3bd8f70d33ebb85d39"
+    kind: "model_card"
+    adapter: "huggingface"
+    content_policy: "summary_only"
+    enabled: true
+    external_id: "Qwen/Qwen3-30B-A3B"
+    revision: "ad44e777bcd18fa416d9da3bd8f70d33ebb85d39"
+
+  - id: "hub-qwen-qwen3-235b-a22b"
+    publisher: "Qwen"
+    url: "https://huggingface.co/Qwen/Qwen3-235B-A22B/tree/8efa61729e24bd65b1d152b5ab5409052aa80e65"
+    kind: "model_card"
+    adapter: "huggingface"
+    content_policy: "summary_only"
+    enabled: true
+    external_id: "Qwen/Qwen3-235B-A22B"
+    revision: "8efa61729e24bd65b1d152b5ab5409052aa80e65"
+
+  - id: "hub-mistralai-mistral-7b-v0.1"
+    publisher: "Mistral AI"
+    url: "https://huggingface.co/mistralai/Mistral-7B-v0.1/tree/27d67f1b5f57dc0953326b2601d68371d40ea8da"
+    kind: "model_card"
+    adapter: "huggingface"
+    content_policy: "summary_only"
+    enabled: true
+    external_id: "mistralai/Mistral-7B-v0.1"
+    revision: "27d67f1b5f57dc0953326b2601d68371d40ea8da"
+
+  - id: "hub-mistralai-mistral-7b-instruct-v0.1"
+    publisher: "Mistral AI"
+    url: "https://huggingface.co/mistralai/Mistral-7B-Instruct-v0.1/tree/b1e7b9fc50d01ccbe4a30510386aba6f6adb1806"
+    kind: "model_card"
+    adapter: "huggingface"
+    content_policy: "summary_only"
+    enabled: true
+    external_id: "mistralai/Mistral-7B-Instruct-v0.1"
+    revision: "b1e7b9fc50d01ccbe4a30510386aba6f6adb1806"
+
+  - id: "hub-mistralai-mistral-7b-instruct-v0.2"
+    publisher: "Mistral AI"
+    url: "https://huggingface.co/mistralai/Mistral-7B-Instruct-v0.2/tree/f34bdf28eac2f42ef39caa783a0790ca99ba9bc8"
+    kind: "model_card"
+    adapter: "huggingface"
+    content_policy: "summary_only"
+    enabled: true
+    external_id: "mistralai/Mistral-7B-Instruct-v0.2"
+    revision: "f34bdf28eac2f42ef39caa783a0790ca99ba9bc8"
+
+  - id: "hub-mistralai-mistral-7b-v0.3"
+    publisher: "Mistral AI"
+    url: "https://huggingface.co/mistralai/Mistral-7B-v0.3/tree/caa1feb0e54d415e2df31207e5f4e273e33509b1"
+    kind: "model_card"
+    adapter: "huggingface"
+    content_policy: "summary_only"
+    enabled: true
+    external_id: "mistralai/Mistral-7B-v0.3"
+    revision: "caa1feb0e54d415e2df31207e5f4e273e33509b1"
+
+  - id: "hub-meta-llama-3.1-8b"
+    publisher: "Meta"
+    url: "https://huggingface.co/meta-llama/Llama-3.1-8B/tree/d04e592bb4f6aa9cfee91e2e20afa771667e1d4b"
+    kind: "model_card"
+    adapter: "huggingface"
+    content_policy: "summary_only"
+    enabled: true
+    external_id: "meta-llama/Llama-3.1-8B"
+    revision: "d04e592bb4f6aa9cfee91e2e20afa771667e1d4b"
+
+  - id: "hub-meta-llama-3.1-8b-instruct"
+    publisher: "Meta"
+    url: "https://huggingface.co/meta-llama/Llama-3.1-8B-Instruct/tree/0e9e39f249a16976918f6564b8830bc894c89659"
+    kind: "model_card"
+    adapter: "huggingface"
+    content_policy: "summary_only"
+    enabled: true
+    external_id: "meta-llama/Llama-3.1-8B-Instruct"
+    revision: "0e9e39f249a16976918f6564b8830bc894c89659"
+
+  - id: "hub-stabilityai-stable-diffusion-xl-refiner-1.0"
+    publisher: "Stability AI"
+    url: "https://huggingface.co/stabilityai/stable-diffusion-xl-refiner-1.0/tree/5d4cfe854c9a9a87939ff3653551c2b3c99a4356"
+    kind: "model_card"
+    adapter: "huggingface"
+    content_policy: "summary_only"
+    enabled: true
+    external_id: "stabilityai/stable-diffusion-xl-refiner-1.0"
+    revision: "5d4cfe854c9a9a87939ff3653551c2b3c99a4356"
+
+  - id: "hub-stabilityai-sdxl-turbo"
+    publisher: "Stability AI"
+    url: "https://huggingface.co/stabilityai/sdxl-turbo/tree/71153311d3dbb46851df1931d3ca6e939de83304"
+    kind: "model_card"
+    adapter: "huggingface"
+    content_policy: "summary_only"
+    enabled: true
+    external_id: "stabilityai/sdxl-turbo"
+    revision: "71153311d3dbb46851df1931d3ca6e939de83304"
+
+  - id: "hub-stabilityai-stable-diffusion-3-medium-diffusers"
+    publisher: "Stability AI"
+    url: "https://huggingface.co/stabilityai/stable-diffusion-3-medium-diffusers/tree/ea42f8cef0f178587cf766dc8129abd379c90671"
+    kind: "model_card"
+    adapter: "huggingface"
+    content_policy: "summary_only"
+    enabled: true
+    external_id: "stabilityai/stable-diffusion-3-medium-diffusers"
+    revision: "ea42f8cef0f178587cf766dc8129abd379c90671"
+
+  - id: "hub-stabilityai-stable-diffusion-3.5-large"
+    publisher: "Stability AI"
+    url: "https://huggingface.co/stabilityai/stable-diffusion-3.5-large/tree/ceddf0a7fdf2064ea28e2213e3b84e4afa170a0f"
+    kind: "model_card"
+    adapter: "huggingface"
+    content_policy: "summary_only"
+    enabled: true
+    external_id: "stabilityai/stable-diffusion-3.5-large"
+    revision: "ceddf0a7fdf2064ea28e2213e3b84e4afa170a0f"
+
+  - id: "hub-stabilityai-stable-diffusion-3.5-large-turbo"
+    publisher: "Stability AI"
+    url: "https://huggingface.co/stabilityai/stable-diffusion-3.5-large-turbo/tree/ec07796fc06b096cc56de9762974a28f4c632eda"
+    kind: "model_card"
+    adapter: "huggingface"
+    content_policy: "summary_only"
+    enabled: true
+    external_id: "stabilityai/stable-diffusion-3.5-large-turbo"
+    revision: "ec07796fc06b096cc56de9762974a28f4c632eda"
+
+  - id: "hub-stabilityai-stable-diffusion-3.5-medium"
+    publisher: "Stability AI"
+    url: "https://huggingface.co/stabilityai/stable-diffusion-3.5-medium/tree/b940f670f0eda2d07fbb75229e779da1ad11eb80"
+    kind: "model_card"
+    adapter: "huggingface"
+    content_policy: "summary_only"
+    enabled: true
+    external_id: "stabilityai/stable-diffusion-3.5-medium"
+    revision: "b940f670f0eda2d07fbb75229e779da1ad11eb80"
+
+  - id: "hub-bfl-flux.1-canny-dev"
+    publisher: "Black Forest Labs"
+    url: "https://huggingface.co/black-forest-labs/FLUX.1-Canny-dev/tree/bb3be1ece3394e7e5aefb4639a1f05860b050f6c"
+    kind: "model_card"
+    adapter: "huggingface"
+    content_policy: "summary_only"
+    enabled: true
+    external_id: "black-forest-labs/FLUX.1-Canny-dev"
+    revision: "bb3be1ece3394e7e5aefb4639a1f05860b050f6c"
+
+  - id: "hub-bfl-flux.1-depth-dev"
+    publisher: "Black Forest Labs"
+    url: "https://huggingface.co/black-forest-labs/FLUX.1-Depth-dev/tree/2bac885524b51f94bb794a31d9fba21d4c64e409"
+    kind: "model_card"
+    adapter: "huggingface"
+    content_policy: "summary_only"
+    enabled: true
+    external_id: "black-forest-labs/FLUX.1-Depth-dev"
+    revision: "2bac885524b51f94bb794a31d9fba21d4c64e409"
+
+  - id: "hub-bfl-flux.1-krea-dev"
+    publisher: "Black Forest Labs"
+    url: "https://huggingface.co/black-forest-labs/FLUX.1-Krea-dev/tree/7ecf4c6827c5f4dbda918cf5d6548a39f4183e3e"
+    kind: "model_card"
+    adapter: "huggingface"
+    content_policy: "summary_only"
+    enabled: true
+    external_id: "black-forest-labs/FLUX.1-Krea-dev"
+    revision: "7ecf4c6827c5f4dbda918cf5d6548a39f4183e3e"
+
+  - id: "hub-bfl-flux.2-dev"
+    publisher: "Black Forest Labs"
+    url: "https://huggingface.co/black-forest-labs/FLUX.2-dev/tree/e8af80c9dd820ab07ee4171d024f03e5c4b3024b"
+    kind: "model_card"
+    adapter: "huggingface"
+    content_policy: "summary_only"
+    enabled: true
+    external_id: "black-forest-labs/FLUX.2-dev"
+    revision: "e8af80c9dd820ab07ee4171d024f03e5c4b3024b"
+
+  - id: "hub-bfl-flux.2-klein-4b"
+    publisher: "Black Forest Labs"
+    url: "https://huggingface.co/black-forest-labs/FLUX.2-klein-4B/tree/e7b7dc27f91deacad38e78976d1f2b499d76a294"
+    kind: "model_card"
+    adapter: "huggingface"
+    content_policy: "summary_only"
+    enabled: true
+    external_id: "black-forest-labs/FLUX.2-klein-4B"
+    revision: "e7b7dc27f91deacad38e78976d1f2b499d76a294"
+
+  - id: "hub-bfl-flux.2-klein-base-4b"
+    publisher: "Black Forest Labs"
+    url: "https://huggingface.co/black-forest-labs/FLUX.2-klein-base-4B/tree/a3b4f4849157f664bdbc776fd7453c2783562f4d"
+    kind: "model_card"
+    adapter: "huggingface"
+    content_policy: "summary_only"
+    enabled: true
+    external_id: "black-forest-labs/FLUX.2-klein-base-4B"
+    revision: "a3b4f4849157f664bdbc776fd7453c2783562f4d"
+
+  - id: "hub-qwen-qwen-image"
+    publisher: "Qwen"
+    url: "https://huggingface.co/Qwen/Qwen-Image/tree/75e0b4be04f60ec59a75f475837eced720f823b6"
+    kind: "model_card"
+    adapter: "huggingface"
+    content_policy: "summary_only"
+    enabled: true
+    external_id: "Qwen/Qwen-Image"
+    revision: "75e0b4be04f60ec59a75f475837eced720f823b6"
+
+  - id: "hub-qwen-qwen-image-edit"
+    publisher: "Qwen"
+    url: "https://huggingface.co/Qwen/Qwen-Image-Edit/tree/ac7f9318f633fc4b5778c59367c8128225f1e3de"
+    kind: "model_card"
+    adapter: "huggingface"
+    content_policy: "summary_only"
+    enabled: true
+    external_id: "Qwen/Qwen-Image-Edit"
+    revision: "ac7f9318f633fc4b5778c59367c8128225f1e3de"
+
+  - id: "hub-qwen-qwen-image-2512"
+    publisher: "Qwen"
+    url: "https://huggingface.co/Qwen/Qwen-Image-2512/tree/25468b98e3276ca6700de15c6628e51b7de54a26"
+    kind: "model_card"
+    adapter: "huggingface"
+    content_policy: "summary_only"
+    enabled: true
+    external_id: "Qwen/Qwen-Image-2512"
+    revision: "25468b98e3276ca6700de15c6628e51b7de54a26"
+
+  - id: "hub-wan-wan2.2-t2v-a14b"
+    publisher: "Wan"
+    url: "https://huggingface.co/Wan-AI/Wan2.2-T2V-A14B/tree/c8c270b13ee05bfa474194ac9fb07a5868a97cea"
+    kind: "model_card"
+    adapter: "huggingface"
+    content_policy: "summary_only"
+    enabled: true
+    external_id: "Wan-AI/Wan2.2-T2V-A14B"
+    revision: "c8c270b13ee05bfa474194ac9fb07a5868a97cea"
+
+  - id: "hub-wan-wan2.2-i2v-a14b"
+    publisher: "Wan"
+    url: "https://huggingface.co/Wan-AI/Wan2.2-I2V-A14B/tree/206a9ee1b7bfaaf8f7e4d81335650533490646a3"
+    kind: "model_card"
+    adapter: "huggingface"
+    content_policy: "summary_only"
+    enabled: true
+    external_id: "Wan-AI/Wan2.2-I2V-A14B"
+    revision: "206a9ee1b7bfaaf8f7e4d81335650533490646a3"
+
+  - id: "hub-wan-wan2.2-ti2v-5b"
+    publisher: "Wan"
+    url: "https://huggingface.co/Wan-AI/Wan2.2-TI2V-5B/tree/921dbaf3f1674a56f47e83fb80a34bac8a8f203e"
+    kind: "model_card"
+    adapter: "huggingface"
+    content_policy: "summary_only"
+    enabled: true
+    external_id: "Wan-AI/Wan2.2-TI2V-5B"
+    revision: "921dbaf3f1674a56f47e83fb80a34bac8a8f203e"
+
+  - id: "hub-wan-wan2.2-animate-14b"
+    publisher: "Wan"
+    url: "https://huggingface.co/Wan-AI/Wan2.2-Animate-14B/tree/cb93a225fbaf1ca100f54e79da8f994995b689b3"
+    kind: "model_card"
+    adapter: "huggingface"
+    content_policy: "summary_only"
+    enabled: true
+    external_id: "Wan-AI/Wan2.2-Animate-14B"
+    revision: "cb93a225fbaf1ca100f54e79da8f994995b689b3"
+
+  - id: "hub-wan-wan2.1-vace-14b"
+    publisher: "Wan"
+    url: "https://huggingface.co/Wan-AI/Wan2.1-VACE-14B/tree/539c162b1387eac9dc4c20bd3f74671309e76a4c"
+    kind: "model_card"
+    adapter: "huggingface"
+    content_policy: "summary_only"
+    enabled: true
+    external_id: "Wan-AI/Wan2.1-VACE-14B"
+    revision: "539c162b1387eac9dc4c20bd3f74671309e76a4c"
+
+  - id: "hub-wan-wan2.1-vace-1.3b"
+    publisher: "Wan"
+    url: "https://huggingface.co/Wan-AI/Wan2.1-VACE-1.3B/tree/574e6a744642ce3bee319afc31496b88bde8aac4"
+    kind: "model_card"
+    adapter: "huggingface"
+    content_policy: "summary_only"
+    enabled: true
+    external_id: "Wan-AI/Wan2.1-VACE-1.3B"
+    revision: "574e6a744642ce3bee319afc31496b88bde8aac4"
+
+  - id: "hub-z-ai-cogvideox-2b"
+    publisher: "Z.ai"
+    url: "https://huggingface.co/zai-org/CogVideoX-2b/tree/1137dacfc2c9c012bed6a0793f4ecf2ca8e7ba01"
+    kind: "model_card"
+    adapter: "huggingface"
+    content_policy: "summary_only"
+    enabled: true
+    external_id: "zai-org/CogVideoX-2b"
+    revision: "1137dacfc2c9c012bed6a0793f4ecf2ca8e7ba01"
+
+  - id: "hub-z-ai-cogvideox-5b"
+    publisher: "Z.ai"
+    url: "https://huggingface.co/zai-org/CogVideoX-5b/tree/8fc5b281006c82b82d34fd2543d2f0ebb4e7e321"
+    kind: "model_card"
+    adapter: "huggingface"
+    content_policy: "summary_only"
+    enabled: true
+    external_id: "zai-org/CogVideoX-5b"
+    revision: "8fc5b281006c82b82d34fd2543d2f0ebb4e7e321"
+
+  - id: "hub-z-ai-cogvideox-5b-i2v"
+    publisher: "Z.ai"
+    url: "https://huggingface.co/zai-org/CogVideoX-5b-I2V/tree/a6f0f4858a8395e7429d82493864ce92bf73af11"
+    kind: "model_card"
+    adapter: "huggingface"
+    content_policy: "summary_only"
+    enabled: true
+    external_id: "zai-org/CogVideoX-5b-I2V"
+    revision: "a6f0f4858a8395e7429d82493864ce92bf73af11"
+
+  - id: "hub-z-ai-cogvideox1.5-5b"
+    publisher: "Z.ai"
+    url: "https://huggingface.co/zai-org/CogVideoX1.5-5B/tree/fdc5267c90b5c06492985b966e43aae984e189e0"
+    kind: "model_card"
+    adapter: "huggingface"
+    content_policy: "summary_only"
+    enabled: true
+    external_id: "zai-org/CogVideoX1.5-5B"
+    revision: "fdc5267c90b5c06492985b966e43aae984e189e0"
+
+  - id: "hub-z-ai-cogvideox1.5-5b-i2v"
+    publisher: "Z.ai"
+    url: "https://huggingface.co/zai-org/CogVideoX1.5-5B-I2V/tree/46c90528707aebbe69066390b4fe7e7d24c9c2a4"
+    kind: "model_card"
+    adapter: "huggingface"
+    content_policy: "summary_only"
+    enabled: true
+    external_id: "zai-org/CogVideoX1.5-5B-I2V"
+    revision: "46c90528707aebbe69066390b4fe7e7d24c9c2a4"
+
+  - id: "hub-lightricks-ltx-video"
+    publisher: "Lightricks"
+    url: "https://huggingface.co/Lightricks/LTX-Video/tree/8984fa25007f376c1a299016d0957a37a2f797bb"
+    kind: "model_card"
+    adapter: "huggingface"
+    content_policy: "summary_only"
+    enabled: true
+    external_id: "Lightricks/LTX-Video"
+    revision: "8984fa25007f376c1a299016d0957a37a2f797bb"
+
+  - id: "hub-lightricks-ltx-2"
+    publisher: "Lightricks"
+    url: "https://huggingface.co/Lightricks/LTX-2/tree/64f65d09e0b76c96202b5bc09997673184cf9b5d"
+    kind: "model_card"
+    adapter: "huggingface"
+    content_policy: "summary_only"
+    enabled: true
+    external_id: "Lightricks/LTX-2"
+    revision: "64f65d09e0b76c96202b5bc09997673184cf9b5d"
+
+  - id: "hub-lightricks-ltx-2.3"
+    publisher: "Lightricks"
+    url: "https://huggingface.co/Lightricks/LTX-2.3/tree/c1521179de480464f366a98a9d9b2acc4cc097b9"
+    kind: "model_card"
+    adapter: "huggingface"
+    content_policy: "summary_only"
+    enabled: true
+    external_id: "Lightricks/LTX-2.3"
+    revision: "c1521179de480464f366a98a9d9b2acc4cc097b9"
+
+  - id: "hub-tencent-hunyuancustom"
+    publisher: "Tencent"
+    url: "https://huggingface.co/tencent/HunyuanCustom/tree/75bd4142171112ad4ec363374df4181e8f341e15"
+    kind: "model_card"
+    adapter: "huggingface"
+    content_policy: "summary_only"
+    enabled: true
+    external_id: "tencent/HunyuanCustom"
+    revision: "75bd4142171112ad4ec363374df4181e8f341e15"

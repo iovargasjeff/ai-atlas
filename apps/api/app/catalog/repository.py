@@ -14,8 +14,9 @@ def save_source(connection: Connection, source: Source, observed_on: date) -> No
     connection.execute(
         text("""
             INSERT INTO sources(id, publisher, canonical_url, kind, authority, policy,
-                                policy_reviewed_at)
-            VALUES (:id, :publisher, :url, :kind, 'primary', :policy, :observed_on)
+                                policy_reviewed_at, revision)
+            VALUES (:id, :publisher, :url, :kind, 'primary', :policy,
+                    :observed_on, :revision)
             ON CONFLICT (id) DO NOTHING
         """),
         {
@@ -25,6 +26,7 @@ def save_source(connection: Connection, source: Source, observed_on: date) -> No
             "kind": source.kind,
             "policy": source.content_policy,
             "observed_on": observed_on,
+            "revision": source.revision,
         },
     )
 
@@ -86,6 +88,15 @@ def save_model(connection: Connection, model: ModelSeed, observed_on: date) -> N
         {**model.event.model_dump(), "model_id": model_id},
     )
     _save_fact(connection, model_id, "summary", model.summary, model.event.source_id)
+    if model.weights_access is not None:
+        _save_fact(
+            connection,
+            model_id,
+            "weights_access",
+            model.weights_access,
+            model.event.source_id,
+            observed_on,
+        )
     if model.license_id is not None and model.license_source_id is not None:
         _save_fact(
             connection,
@@ -93,6 +104,7 @@ def save_model(connection: Connection, model: ModelSeed, observed_on: date) -> N
             "license_id",
             model.license_id,
             model.license_source_id,
+            observed_on if model.event.event_type == "hub_registered" else None,
         )
 
 
@@ -110,12 +122,20 @@ def _save_alias(connection: Connection, model_id: UUID, alias: str) -> None:
 
 
 def _save_fact(
-    connection: Connection, model_id: UUID, field: str, value: str, source_id: str
+    connection: Connection,
+    model_id: UUID,
+    field: str,
+    value: str,
+    source_id: str,
+    valid_from: date | None = None,
 ) -> None:
     connection.execute(
         text("""
-            INSERT INTO model_facts (model_id, field, value, source_id, review_status)
-            VALUES (:model_id, :field, CAST(:value AS jsonb), :source_id, 'approved')
+            INSERT INTO model_facts (
+                model_id, field, value, source_id, review_status, valid_from
+            )
+            VALUES (:model_id, :field, CAST(:value AS jsonb), :source_id,
+                    'approved', :valid_from)
             ON CONFLICT DO NOTHING
         """),
         {
@@ -123,6 +143,7 @@ def _save_fact(
             "field": field,
             "value": json.dumps(value),
             "source_id": source_id,
+            "valid_from": valid_from,
         },
     )
 
