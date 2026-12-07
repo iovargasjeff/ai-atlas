@@ -23,7 +23,7 @@ def check_service(request: Request) -> str:
 
 
 def charge_quota(engine: Engine, actor: str) -> None:
-    limit = max(int(getenv("CHAT_DAILY_LIMIT") or "200"), 1)
+    limit = max(int(getenv("CHAT_DAILY_LIMIT") or "20"), 1)
     client_limit = min(limit, 20)
     with engine.begin() as connection:
         connection.execute(

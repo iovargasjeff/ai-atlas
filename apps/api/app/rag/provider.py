@@ -99,9 +99,9 @@ class GeminiProvider:
 
 def gemini_configured() -> tuple[str, str] | None:
     key = getenv("GEMINI_API_KEY", "").strip()
+    if not key:
+        return None
     model = getenv("GEMINI_MODEL", "").strip()
-    if bool(key) != bool(model):
-        raise ApiError(
-            503, "provider_not_configured", "Configura la clave y el modelo de Gemini."
-        )
-    return (key, model) if key and model else None
+    if not model:
+        raise ApiError(503, "provider_not_configured", "Configura el modelo de Gemini.")
+    return key, model

@@ -16,9 +16,9 @@ docker compose run --rm bootstrap
 - Readiness en [localhost:7860/health/ready](http://127.0.0.1:7860/health/ready), con PostgreSQL y la extensión `vector`.
 - OpenAPI en [localhost:7860/docs](http://127.0.0.1:7860/docs).
 
-El arranque local funciona con los valores de Compose. `.env.example` enumera las variables de integración. Si necesitas personalizar el entorno, copia ese archivo a `.env`, excluido por Git. La base de desarrollo usa autenticación local de confianza y queda en una red privada de Compose, sin puerto publicado.
+El arranque local funciona con los valores de Compose. La base de desarrollo usa autenticación local de confianza y queda en una red privada de Compose, sin puerto publicado.
 
-Para preparar Gemini, completa `GEMINI_API_KEY=` en el `.env` de la raíz. Compose inyecta esa variable solo en la API. La integración con Gemini se implementa en la Fase 4. Para producción, configura la clave en **Environment** del servicio Docker Compose en Dokploy.
+Para activar Gemini en desarrollo, abre el `.env` de la raíz y completa únicamente `GEMINI_API_KEY=`. Si todavía necesitas crear el archivo, copia `.env.example` a `.env`, que Git excluye. El modelo configurado es `gemini-3.1-flash-lite` y Compose limita el chat a 20 solicitudes por día. Con la clave vacía el chat sigue en modo extractivo. Una vez guardada, aplica el cambio con `docker compose up -d api`. [Crear una clave en Google AI Studio](https://aistudio.google.com/apikey)
 
 ```sh
 bash scripts/smoke-compose.sh

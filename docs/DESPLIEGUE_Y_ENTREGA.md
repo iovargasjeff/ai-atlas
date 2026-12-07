@@ -40,7 +40,7 @@ El navegador usará el proxy server-side de Next.js en `/api/atlas/...`. El serv
 | DOKPLOY_API_KEY | Entorno protegido de GitHub Actions en la Fase 8 | Sí |
 | APP_ENV / LOG_LEVEL / CHAT_DAILY_LIMIT | API | No |
 
-En desarrollo, completar `GEMINI_API_KEY=` en el `.env` de la raíz. `.env.example` se versiona con los valores vacíos. En producción, guardar la clave y las credenciales de aplicación en **Environment** del servicio de Dokploy. Compose debe declarar explícitamente qué variables recibe cada contenedor. `GEMINI_API_KEY` se pasa solo a FastAPI y las variables `NEXT_PUBLIC_*` se reservan para configuración pública. El adaptador que consume la clave corresponde a la Fase 4. [Variables de Compose en Dokploy](https://docs.dokploy.com/docs/core/docker-compose#environment)
+En desarrollo, completar solo `GEMINI_API_KEY=` en el `.env` de la raíz. La plantilla deja la clave vacía y fija `gemini-3.1-flash-lite` como modelo local. El límite diario por defecto de la aplicación es 20 consultas y la cuota efectiva del proveedor depende del proyecto. En producción, guardar la clave y las credenciales de aplicación en **Environment** del servicio de Dokploy. Compose declara qué variables recibe cada contenedor. `GEMINI_API_KEY` se pasa solo a FastAPI y las variables `NEXT_PUBLIC_*` se reservan para configuración pública. [Precios de Gemini](https://ai.google.dev/gemini-api/docs/pricing#gemini-3.1-flash-lite) · [Variables de Compose en Dokploy](https://docs.dokploy.com/docs/core/docker-compose#environment)
 
 ## 3. Workflows y controles de despliegue
 

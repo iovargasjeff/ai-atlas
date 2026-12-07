@@ -24,7 +24,7 @@ services:
       GEMINI_API_KEY: ${GEMINI_API_KEY:-}
       GEMINI_MODEL: ${GEMINI_MODEL:-}
       ATLAS_SERVICE_TOKEN: ${ATLAS_SERVICE_TOKEN:-}
-      CHAT_DAILY_LIMIT: ${CHAT_DAILY_LIMIT:-200}
+      CHAT_DAILY_LIMIT: ${CHAT_DAILY_LIMIT:-20}
     ports:
       - "127.0.0.1:7860:7860"
     networks: [default, database]

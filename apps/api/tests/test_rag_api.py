@@ -27,7 +27,7 @@ def database(monkeypatch: pytest.MonkeyPatch) -> Engine:
     monkeypatch.setenv("MIGRATION_DATABASE_URL", url)
     monkeypatch.setenv("DATABASE_URL", url)
     monkeypatch.delenv("GEMINI_API_KEY", raising=False)
-    monkeypatch.delenv("GEMINI_MODEL", raising=False)
+    monkeypatch.setenv("GEMINI_MODEL", "gemini-3.1-flash-lite")
     command.upgrade(Config("alembic.ini"), "head")
     engine = get_engine(url)
     sources, models = load_seed_files(SEEDS)
