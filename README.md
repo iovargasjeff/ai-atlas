@@ -59,9 +59,9 @@ npm run build
 
 Con Compose y el catálogo local inicializado, ejecuta `npx playwright install chromium` y `npx playwright test` desde `apps/web`.
 
-## Despliegue previsto
+## Despliegue en producción
 
-AI Atlas se alojará en un VPS personal con Dokploy y Docker Compose. Next.js será el punto de entrada público por HTTPS. FastAPI y PostgreSQL con pgvector se comunicarán por redes privadas de Docker. La configuración de producción y su validación se realizan en la Fase 8. [Guía de despliegue](docs/DESPLIEGUE_Y_ENTREGA.md)
+AI Atlas está publicado en [ai-atlas.azca.click](https://ai-atlas.azca.click) sobre un VPS personal con Dokploy, Traefik (HTTPS con Let's Encrypt) y Docker Compose (`compose.production.yaml`). Next.js es el único punto de entrada público; FastAPI (`atlas-api`) y PostgreSQL con `pgvector` operan en redes internas sin puertos publicados. Los despliegues se promueven automáticamente desde `main` tras CI verde y registran su estado en [GitHub Deployments](https://github.com/iovargasjeff/ai-atlas/deployments). [Guía de despliegue](docs/DESPLIEGUE_Y_ENTREGA.md) · [Evidencia de la Fase 8](docs/evidence/fase-8.md)
 
 ## Diseño y alcance
 
@@ -71,6 +71,6 @@ AI Atlas se alojará en un VPS personal con Dokploy y Docker Compose. Next.js se
 - [Fases y criterios de aceptación](docs/FASES_DESARROLLO.md)
 - [Despliegue y entrega](docs/DESPLIEGUE_Y_ENTREGA.md)
 - [Decisiones de hosting y acceso](docs/adr/0001-entorno-y-proveedores.md)
-- [Evidencia de la Fase 0](docs/evidence/fase-0.md)
+- [Evidencia de la Fase 0](docs/evidence/fase-0.md) · [Fase 7](docs/evidence/fase-7.md) · [Fase 8](docs/evidence/fase-8.md)
 
 El código original del repositorio se publica bajo la [licencia MIT](LICENSE). Los materiales de terceros se rigen por sus propias licencias y condiciones.
