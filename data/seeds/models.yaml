@@ -283,3 +283,289 @@ models:
     summary: "Wan2.1 T2V 14B es el checkpoint de texto a video con mayor número de parámetros entre las variantes T2V del lanzamiento de Wan2.1."
     license_id: "Apache-2.0"
     license_source_id: "wan21-14-card"
+
+  - slug: "openai/instructgpt"
+    organization: "openai"
+    publisher: "OpenAI"
+    family: "gpt"
+    family_name: "GPT"
+    name: "InstructGPT"
+    version: "instructgpt"
+    inputs: ["text"]
+    outputs: ["text"]
+    aliases: ["InstructGPT"]
+    event:
+      event_type: "published"
+      date: "2022-03-04"
+      precision: "day"
+      source_id: "instructgpt-paper"
+    summary: "InstructGPT ajusta modelos de lenguaje con demostraciones y preferencias humanas para mejorar el seguimiento de instrucciones."
+    license_id: null
+
+  - slug: "openai/gpt-4"
+    organization: "openai"
+    publisher: "OpenAI"
+    family: "gpt"
+    family_name: "GPT"
+    name: "GPT-4"
+    version: "4"
+    inputs: ["text","image"]
+    outputs: ["text"]
+    aliases: ["GPT-4"]
+    event:
+      event_type: "announced"
+      date: "2023-03-14"
+      precision: "day"
+      source_id: "gpt4-announcement"
+    summary: "GPT-4 se presentó como un modelo multimodal que acepta entradas de imagen y texto y produce texto."
+    license_id: null
+
+  - slug: "openai/gpt-4o"
+    organization: "openai"
+    publisher: "OpenAI"
+    family: "gpt"
+    family_name: "GPT"
+    name: "GPT-4o"
+    version: "4o"
+    inputs: ["text","image"]
+    outputs: ["text"]
+    aliases: ["GPT-4o"]
+    event:
+      event_type: "announced"
+      date: "2024-05-13"
+      precision: "day"
+      source_id: "gpt4o-announcement"
+    summary: "GPT-4o fue presentado como un modelo que procesa modalidades múltiples dentro de una misma red. Esta ficha de texto registra su anuncio original."
+    license_id: null
+
+  - slug: "openai/o1-preview"
+    organization: "openai"
+    publisher: "OpenAI"
+    family: "o1"
+    family_name: "OpenAI o1"
+    name: "OpenAI o1-preview"
+    version: "preview"
+    inputs: ["text"]
+    outputs: ["text"]
+    aliases: ["OpenAI o1-preview"]
+    event:
+      event_type: "released"
+      date: "2024-09-12"
+      precision: "day"
+      source_id: "o1-preview-release"
+    summary: "OpenAI o1-preview fue una versión preliminar de la serie o1, enfocada en dedicar más cómputo durante la inferencia para tareas de razonamiento."
+    license_id: null
+
+  - slug: "deepseek/deepseek-r1-zero"
+    organization: "deepseek"
+    publisher: "DeepSeek"
+    family: "deepseek-r"
+    family_name: "DeepSeek R"
+    name: "DeepSeek-R1-Zero"
+    version: "r1"
+    variant: "zero"
+    inputs: ["text"]
+    outputs: ["text"]
+    aliases: ["DeepSeek-R1-Zero"]
+    event:
+      event_type: "released"
+      date: "2025-01-20"
+      precision: "day"
+      source_id: "deepseek-r1-release"
+    summary: "DeepSeek-R1-Zero aplica aprendizaje por refuerzo a un modelo base sin una etapa inicial de ajuste supervisado."
+    license_id: "MIT"
+    license_source_id: "deepseek-r1-code"
+
+  - slug: "bfl/flux.1-pro"
+    organization: "bfl"
+    publisher: "Black Forest Labs"
+    family: "flux"
+    family_name: "FLUX"
+    name: "FLUX.1 [pro]"
+    version: "1"
+    variant: "pro"
+    inputs: ["text"]
+    outputs: ["image"]
+    aliases: ["FLUX.1 [pro]"]
+    event:
+      event_type: "released"
+      date: "2024-08-01"
+      precision: "day"
+      source_id: "flux-release"
+    summary: "FLUX.1 [pro] es una variante de generación de imágenes a la cual el anuncio original ofrece acceso mediante API."
+    license_id: null
+
+  - slug: "bfl/flux1.1-pro"
+    organization: "bfl"
+    publisher: "Black Forest Labs"
+    family: "flux"
+    family_name: "FLUX"
+    name: "FLUX1.1 [pro]"
+    version: "1.1"
+    variant: "pro"
+    inputs: ["text"]
+    outputs: ["image"]
+    aliases: ["FLUX1.1 [pro]"]
+    event:
+      event_type: "released"
+      date: "2024-10-02"
+      precision: "day"
+      source_id: "flux11-release"
+    summary: "FLUX1.1 [pro] es una revisión de la variante Pro de generación de imágenes. Su presentación coincidió con el anuncio de la API de BFL."
+    license_id: null
+
+  - slug: "bfl/flux.1-fill-dev"
+    organization: "bfl"
+    publisher: "Black Forest Labs"
+    family: "flux"
+    family_name: "FLUX"
+    name: "FLUX.1 Fill [dev]"
+    version: "1"
+    variant: "fill-dev"
+    inputs: ["image","text"]
+    outputs: ["image"]
+    aliases: ["FLUX.1 Fill [dev]"]
+    event:
+      event_type: "announced"
+      date: "2024-11-01"
+      precision: "day"
+      source_id: "flux-tools"
+    summary: "FLUX.1 Fill [dev] rellena regiones de una imagen o extiende sus bordes mediante generación condicionada por las áreas proporcionadas."
+    license_id: "FLUX.1 [dev] Non-Commercial License"
+    license_source_id: "flux-license"
+
+  - slug: "bfl/flux.1-redux-dev"
+    organization: "bfl"
+    publisher: "Black Forest Labs"
+    family: "flux"
+    family_name: "FLUX"
+    name: "FLUX.1 Redux [dev]"
+    version: "1"
+    variant: "redux-dev"
+    inputs: ["image"]
+    outputs: ["image"]
+    aliases: ["FLUX.1 Redux [dev]"]
+    event:
+      event_type: "announced"
+      date: "2024-11-01"
+      precision: "day"
+      source_id: "flux-tools"
+    summary: "FLUX.1 Redux [dev] es un adaptador para producir variaciones de una imagen usando esa imagen como referencia."
+    license_id: "FLUX.1 [dev] Non-Commercial License"
+    license_source_id: "flux-license"
+
+  - slug: "bfl/flux.1-kontext-dev"
+    organization: "bfl"
+    publisher: "Black Forest Labs"
+    family: "flux"
+    family_name: "FLUX"
+    name: "FLUX.1 Kontext [dev]"
+    version: "1"
+    variant: "kontext-dev"
+    inputs: ["image","text"]
+    outputs: ["image"]
+    aliases: ["FLUX.1 Kontext [dev]"]
+    event:
+      event_type: "released"
+      date: "2025-06-26"
+      precision: "day"
+      source_id: "flux-kontext-release"
+    summary: "FLUX.1 Kontext [dev] edita imágenes mediante instrucciones de texto y puede ejecutarse con los pesos publicados."
+    license_id: "FLUX.1 [dev] Non-Commercial License"
+    license_source_id: "flux-license"
+
+  - slug: "tencent/hunyuanvideo-i2v"
+    organization: "tencent"
+    publisher: "Tencent"
+    family: "hunyuanvideo"
+    family_name: "HunyuanVideo"
+    name: "HunyuanVideo-I2V"
+    version: "original"
+    variant: "i2v"
+    inputs: ["image","text"]
+    outputs: ["video"]
+    aliases: ["HunyuanVideo-I2V"]
+    event:
+      event_type: "released"
+      date: "2025-03-06"
+      precision: "day"
+      source_id: "hunyuan-release"
+    summary: "HunyuanVideo-I2V se basa en HunyuanVideo y usa una imagen como condición para generar video."
+    license_id: "tencent-hunyuan-community"
+    license_source_id: "hunyuan-i2v-card"
+
+  - slug: "tencent/hunyuanvideo-1.5"
+    organization: "tencent"
+    publisher: "Tencent"
+    family: "hunyuanvideo"
+    family_name: "HunyuanVideo"
+    name: "HunyuanVideo-1.5"
+    version: "1.5"
+    inputs: ["text","image"]
+    outputs: ["video"]
+    aliases: ["HunyuanVideo-1.5"]
+    event:
+      event_type: "released"
+      date: "2025-11-21"
+      precision: "day"
+      source_id: "hunyuan-release"
+    summary: "HunyuanVideo-1.5 es una generación de modelos de video que incluye tareas de texto a video e imagen a video."
+    license_id: null
+
+  - slug: "openai/sora-2"
+    organization: "openai"
+    publisher: "OpenAI"
+    family: "sora"
+    family_name: "Sora"
+    name: "Sora 2"
+    version: "2"
+    inputs: ["text"]
+    outputs: ["video"]
+    aliases: ["Sora 2"]
+    event:
+      event_type: "announced"
+      date: "2025-09-30"
+      precision: "day"
+      source_id: "sora2-announcement"
+    summary: "Sora 2 incorpora generación de video y audio sincronizado en su anuncio de septiembre de 2025. Esta ficha registra la modalidad de video."
+    license_id: null
+
+  - slug: "wan/wan2.1-i2v-14b-480p"
+    organization: "wan"
+    publisher: "Wan"
+    family: "wan"
+    family_name: "Wan"
+    name: "Wan2.1 I2V 14B 480P"
+    version: "2.1"
+    variant: "i2v-14b-480p"
+    inputs: ["image","text"]
+    outputs: ["video"]
+    aliases: ["Wan2.1 I2V 14B 480P"]
+    event:
+      event_type: "released"
+      date: "2025-02-25"
+      precision: "day"
+      source_id: "wan21-release"
+    summary: "Wan2.1 I2V 14B 480P toma una imagen inicial y genera video en la variante orientada a 480p."
+    license_id: "Apache-2.0"
+    license_source_id: "wan21-i2v480-card"
+
+  - slug: "wan/wan2.1-i2v-14b-720p"
+    organization: "wan"
+    publisher: "Wan"
+    family: "wan"
+    family_name: "Wan"
+    name: "Wan2.1 I2V 14B 720P"
+    version: "2.1"
+    variant: "i2v-14b-720p"
+    inputs: ["image","text"]
+    outputs: ["video"]
+    aliases: ["Wan2.1 I2V 14B 720P"]
+    event:
+      event_type: "released"
+      date: "2025-02-25"
+      precision: "day"
+      source_id: "wan21-release"
+    summary: "Wan2.1 I2V 14B 720P es la variante con resolución objetivo de 720p para generación de video condicionada por imagen."
+    license_id: "Apache-2.0"
+    license_source_id: "wan21-i2v720-card"

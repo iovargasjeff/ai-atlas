@@ -36,14 +36,16 @@ El entorno local y CI de la Fase 0 funcionan sin servicios de pago. El VPS perso
 
 **Objetivo:** obtener información automáticamente sin perder trazabilidad.
 
-- [ ] Implementar protocolo `SourceAdapter`, manifiesto, `manual_reviewed`, Hugging Face y OpenRouter.
-- [ ] Agregar GitHub REST/arXiv por IDs específicos; Artificial Analysis solo si autorización y plan lo permiten.
-- [ ] Parsers JSON/Markdown/HTML/PDF permitidos, hash, revisión, rate limits, timeouts, reintentos.
-- [ ] Staging y revisión de candidatos/conflictos; permitir `dry-run`.
-- [ ] Ampliar catálogo a 30 modelos/versiones revisados; conservar historial.
-- [ ] Pruebas con fixtures y fallos 429/403/timeouts, cambios de esquema y duplicados.
+- [x] Implementar protocolo `SourceAdapter`, manifiesto, `manual_reviewed`, Hugging Face y OpenRouter.
+- [x] Agregar GitHub REST/arXiv por IDs específicos; Artificial Analysis solo si autorización y plan lo permiten.
+- [x] Parsers JSON/Markdown/HTML/PDF permitidos, hash, revisión, rate limits, timeouts, reintentos.
+- [x] Staging y revisión de candidatos/conflictos; permitir `dry-run`.
+- [x] Ampliar catálogo a 30 modelos/versiones revisados; conservar historial.
+- [x] Pruebas con fixtures y fallos 429/403/timeouts, cambios de esquema y duplicados.
 
 **Salida:** ejecución repetible y log por fuente; fallo de proveedor conserva snapshot válido. Dependencia: fase 1.
+
+[Evidencia de la Fase 2](evidence/fase-2.md)
 
 ## Fase 3 — Knowledge base e índice vectorial
 

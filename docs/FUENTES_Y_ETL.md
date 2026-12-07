@@ -145,12 +145,12 @@ Registrar fecha del hecho por separado de publicación/captura, e historial de p
 ## 7. CLI objetivo
 
 ```bash
-python -m app.ingestion.cli discover --source huggingface --limit 30
+python -m app.ingestion.cli discover --source huggingface --organization deepseek-ai --limit 30
 python -m app.ingestion.cli run --manifest data/seeds/sources.yaml --dry-run
 python -m app.ingestion.cli run --manifest data/seeds/sources.yaml
 python -m app.ingestion.cli review --list
-python -m app.ingestion.cli approve --candidate-id <id>
+python -m app.ingestion.cli approve --candidate-id <id> --model-slug <slug-curado>
 python -m app.knowledge.cli reindex --pending
 ```
 
-Estos comandos son contratos propuestos para implementar, no ejecutables entregados en esta carpeta. El modo dry-run no escribe datos ni genera embeddings; imprime las acciones y costos estimables. Nunca aceptar URL arbitraria enviada por usuario final.
+Los comandos de ingesta se ejecutan desde `apps/api` tras aplicar las migraciones. Allí el manifiesto por defecto es `../../data/seeds/sources.yaml`. `--dry-run` lista las fuentes habilitadas sin red, escrituras ni embeddings. Las observaciones de proveedor quedan como candidatos y la publicación exige una ficha curada del manifiesto. La CLI de reindexación corresponde a la Fase 3.

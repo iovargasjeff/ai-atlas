@@ -36,9 +36,10 @@ sources:
     publisher: "Google"
     url: "https://github.com/google-research/bert"
     kind: "model_card"
-    adapter: "manual_reviewed"
+    adapter: "github"
     content_policy: "metadata_only"
-    enabled: false
+    enabled: true
+    external_id: "google-research/bert"
 
   - id: "deepseek-r1-release"
     publisher: "DeepSeek"
@@ -132,9 +133,10 @@ sources:
     publisher: "Wan"
     url: "https://huggingface.co/Wan-AI/Wan2.1-T2V-1.3B"
     kind: "model_card"
-    adapter: "manual_reviewed"
+    adapter: "huggingface"
     content_policy: "metadata_only"
-    enabled: false
+    enabled: true
+    external_id: "Wan-AI/Wan2.1-T2V-1.3B"
 
   - id: "wan21-14-card"
     publisher: "Wan"
@@ -143,3 +145,108 @@ sources:
     adapter: "manual_reviewed"
     content_policy: "metadata_only"
     enabled: false
+
+  - id: "instructgpt-paper"
+    publisher: "OpenAI"
+    url: "https://arxiv.org/abs/2203.02155"
+    kind: "paper"
+    adapter: "manual_reviewed"
+    content_policy: "summary_only"
+    enabled: false
+
+  - id: "gpt4-announcement"
+    publisher: "OpenAI"
+    url: "https://openai.com/index/gpt-4-research/"
+    kind: "official_announcement"
+    adapter: "manual_reviewed"
+    content_policy: "summary_only"
+    enabled: false
+
+  - id: "gpt4o-announcement"
+    publisher: "OpenAI"
+    url: "https://openai.com/index/hello-gpt-4o/"
+    kind: "official_announcement"
+    adapter: "manual_reviewed"
+    content_policy: "summary_only"
+    enabled: false
+
+  - id: "o1-preview-release"
+    publisher: "OpenAI"
+    url: "https://openai.com/index/introducing-openai-o1-preview/"
+    kind: "official_announcement"
+    adapter: "manual_reviewed"
+    content_policy: "summary_only"
+    enabled: false
+
+  - id: "deepseek-r1-code"
+    publisher: "DeepSeek"
+    url: "https://github.com/deepseek-ai/DeepSeek-R1"
+    kind: "model_card"
+    adapter: "manual_reviewed"
+    content_policy: "metadata_only"
+    enabled: false
+
+  - id: "flux11-release"
+    publisher: "Black Forest Labs"
+    url: "https://bfl.ai/blog/24-10-02-flux"
+    kind: "official_announcement"
+    adapter: "manual_reviewed"
+    content_policy: "summary_only"
+    enabled: false
+
+  - id: "flux-tools"
+    publisher: "Black Forest Labs"
+    url: "https://bfl.ai/blog/24-11-21-tools"
+    kind: "official_announcement"
+    adapter: "manual_reviewed"
+    content_policy: "summary_only"
+    enabled: false
+
+  - id: "flux-kontext-release"
+    publisher: "Black Forest Labs"
+    url: "https://bfl.ai/blog/flux-1-kontext-dev"
+    kind: "official_announcement"
+    adapter: "manual_reviewed"
+    content_policy: "summary_only"
+    enabled: false
+
+  - id: "hunyuan-i2v-card"
+    publisher: "Tencent"
+    url: "https://huggingface.co/tencent/HunyuanVideo-I2V"
+    kind: "model_card"
+    adapter: "manual_reviewed"
+    content_policy: "metadata_only"
+    enabled: false
+
+  - id: "sora2-announcement"
+    publisher: "OpenAI"
+    url: "https://openai.com/index/sora-2/"
+    kind: "official_announcement"
+    adapter: "manual_reviewed"
+    content_policy: "summary_only"
+    enabled: false
+
+  - id: "wan21-i2v480-card"
+    publisher: "Wan"
+    url: "https://huggingface.co/Wan-AI/Wan2.1-I2V-14B-480P"
+    kind: "model_card"
+    adapter: "manual_reviewed"
+    content_policy: "metadata_only"
+    enabled: false
+
+  - id: "wan21-i2v720-card"
+    publisher: "Wan"
+    url: "https://huggingface.co/Wan-AI/Wan2.1-I2V-14B-720P"
+    kind: "model_card"
+    adapter: "manual_reviewed"
+    content_policy: "metadata_only"
+    enabled: false
+
+  - id: "openrouter-catalog"
+    publisher: "OpenRouter"
+    url: "https://openrouter.ai/api/v1/models"
+    kind: "provider_catalog"
+    adapter: "openrouter"
+    content_policy: "metadata_only"
+    enabled: true
+    external_id: "openai/gpt-4o"
