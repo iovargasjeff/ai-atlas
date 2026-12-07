@@ -17,11 +17,11 @@ flowchart LR
   GH[GitHub Actions] -->|Despliegue tras CI verde| VPS
 ```
 
-La configuración `compose.production.yaml` publica Next.js en [AI Atlas](https://ai-atlas.azca.click). Cloudflare dirige el subdominio al VPS y Traefik de Dokploy gestiona el certificado de Let's Encrypt para `web` en el puerto interno 3000. FastAPI y PostgreSQL usan redes Docker sin puertos publicados. Los accesos del navegador a catálogo y fichas pasan por Next.js, y el chat y la comparación usan el proxy server-side.
+En la Fase 8 se preparará la configuración Compose de producción. La configuración de desarrollo del repositorio usa autenticación de confianza en PostgreSQL y publica la web y la API en el loopback local. En producción, PostgreSQL tendrá autenticación con credenciales, redes privadas y roles separados para API, ETL y migraciones. El volumen de PostgreSQL deberá sobrevivir a los despliegues y tener copias de seguridad con restauración probada.
 
-El servicio `bootstrap` aplica las migraciones y siembra el catálogo con el rol propietario antes de habilitar FastAPI. La API lee el catálogo y escribe únicamente en la tabla de cuota. El rol de ingesta registra resultados y candidatos para revisión. Los volúmenes de PostgreSQL, copias e ingesta persisten entre despliegues. Las semillas se copian a la imagen durante el build. [Docker Compose en Dokploy](https://docs.dokploy.com/docs/core/docker-compose) · [Dominios](https://docs.dokploy.com/docs/core/docker-compose/domains)
+Crear un servicio **Docker Compose** en Dokploy, con GitHub como origen y `main` como rama de producción. Configurar el dominio con DNS apuntando al VPS y habilitar HTTPS en **Domains** para el servicio web y su puerto interno `3000`. Mantener FastAPI y PostgreSQL sin publicación de puertos en el host. Para la inicialización de pgvector, incorporar el SQL a la imagen o provisionarlo mediante el mecanismo de archivos de Dokploy. Los archivos montados directamente desde el checkout pueden perderse al volver a clonar en un despliegue. [Docker Compose en Dokploy](https://docs.dokploy.com/docs/core/docker-compose) · [Dominios](https://docs.dokploy.com/docs/core/docker-compose/domains)
 
-La primera configuración de producción usa recuperación SQL y textual. La evaluación de recuperación híbrida usa BGE-M3 local con revisión fija. El ajuste se eligió para evitar cargar el modelo vectorial y sus dependencias en el mismo VPS compartido antes de medirlo bajo carga.
+El navegador usará el proxy server-side de Next.js en `/api/atlas/...`. El servidor web enviará únicamente rutas permitidas a `http://api:7860` en la red interna y usará una credencial de servicio. Aplicar límites persistentes por cliente y globales antes de exponer el chat. Verificar la capacidad del VPS para los builds, PostgreSQL y BGE-M3, y medir la memoria, los tiempos de arranque y las latencias antes de producción.
 
 ## 2. Variables de entorno
 
@@ -35,9 +35,9 @@ La primera configuración de producción usa recuperación SQL y textual. La eva
 | EMBEDDING_MODEL / EMBEDDING_REVISION | API y ETL | No |
 | HF_TOKEN | API o ETL si es necesario, permisos mínimos | Sí |
 | OPENROUTER_API_KEY / AA_API_KEY / GITHUB_TOKEN | ETL según proveedor | Sí |
-| ATLAS_API_URL | Servidor web, `http://api:7860` en desarrollo y `http://atlas-api:7860` en producción | No |
+| ATLAS_API_URL | Servidor web, `http://api:7860` en Docker | No |
 | ATLAS_SERVICE_TOKEN | Servidor web y API | Sí |
-| DOKPLOY_DEPLOY_HOOK | Entorno protegido `production` de GitHub Actions | Sí |
+| DOKPLOY_API_KEY | Entorno protegido de GitHub Actions en la Fase 8 | Sí |
 | APP_ENV / LOG_LEVEL / CHAT_DAILY_LIMIT | API | No |
 
 En desarrollo, completar solo `GEMINI_API_KEY=` en el `.env` de la raíz. La plantilla deja la clave vacía y fija `gemini-3.1-flash-lite` como modelo local. El límite diario por defecto de la aplicación es 20 consultas y la cuota efectiva del proveedor depende del proyecto. En producción, guardar la clave y las credenciales de aplicación en **Environment** del servicio de Dokploy. Compose declara qué variables recibe cada contenedor. `GEMINI_API_KEY` se pasa solo a FastAPI y las variables `NEXT_PUBLIC_*` se reservan para configuración pública. [Precios de Gemini](https://ai.google.dev/gemini-api/docs/pricing#gemini-3.1-flash-lite) · [Variables de Compose en Dokploy](https://docs.dokploy.com/docs/core/docker-compose#environment)
@@ -46,24 +46,23 @@ En desarrollo, completar solo `GEMINI_API_KEY=` en el `.env` de la raíz. La pla
 
 | Workflow | Trigger | Pasos y gates |
 |---|---|---|
-| `ci.yml` | PR y push a `main` | Lint, tipado, pruebas API y navegador, build de ambos Compose, migraciones y restauración de la copia. |
+| `ci.yml` | PR y push a `main` | Lint, typecheck, tests y build. Agregar verificación de migraciones al incorporar el esquema. |
 | `deploy.yml` | CI exitoso de `main` | Ejecutar las migraciones aprobadas, desplegar el Compose en Dokploy, verificar servicios y registrar SHA y URL pública. |
-| `ingest.yml` | Cambios de fuentes en PR, schedule y `workflow_dispatch` | Auditar conectores con una base temporal y un rol ETL restringido, publicar informes y preparar revisión semanal. Dokploy ejecuta la ingesta persistente con el rol dedicado. |
+| `ingest.yml` | Cambios de fuentes en PR, schedule y `workflow_dispatch` | Auditar conectores con una base temporal y un rol ETL restringido, publicar informes y preparar revisión semanal. La ingesta persistente se configura dentro del VPS en la Fase 8. |
 
-`main` exige el check `verify`. Tras CI exitoso, GitHub Actions promociona el árbol exacto a `deploy/production` y añade el SHA original a `infra/release.env`. El workflow activa un webhook limitado al Compose de AI Atlas. Dokploy lee solo la rama de promoción. El paso de verificación comprueba el SHA, la ficha de GPT-1 y la portada por HTTPS. El estado queda en GitHub Deployments y en los badges del README. El encabezado de la web muestra el SHA abreviado junto al enlace a GitHub. [Despliegue automatizado en Dokploy](https://docs.dokploy.com/docs/core/auto-deploy)
+Proteger `main` y desactivar el despliegue directo por push de la integración Git. El workflow de despliegue será el punto de entrada autorizado a Dokploy y deberá comprobar que la versión desplegada coincide con el SHA que aprobó CI. Guardar la credencial de despliegue en GitHub Actions con alcance mínimo. [Despliegue automatizado en Dokploy](https://docs.dokploy.com/docs/core/auto-deploy)
 
-### Ingesta y copias
+### Programación de actualización
 
-Dokploy programa la ingesta a las 05:17 de Lima. Conserva los candidatos para su revisión. El CI de ingesta audita los conectores en una base temporal. Un fallo de un proveedor conserva el catálogo publicado.
+Cron propuesto `17 10 * * *` (10:17 UTC, 05:17 Perú). GitHub Actions puede retrasar ejecuciones programadas. Habilitar disparo manual y registrar la última ejecución exitosa. Aplicar `concurrency` sin cancelar ejecuciones activas. Si un proveedor falla, conservar el snapshot válido y registrar el error. Los candidatos se publican después de la revisión.
 
-Dokploy programa copias diarias a las 03:25 de Lima y prueba la restauración los lunes a las 03:55. `atlas-backup backup` guarda un volcado PostgreSQL de formato personalizado y retiene 14 días. `atlas-backup verify` restaura la última copia en una base temporal y verifica que contenga fichas. El volumen `backups` permanece en el mismo VPS. La restauración protege frente a errores de datos y el respaldo ante pérdida del servidor requiere un destino externo.
+### Smoke test y rollback
 
-### Verificación y rollback
-
-- [/api/health](https://ai-atlas.azca.click/api/health) devuelve estado, número de fichas y SHA. El navegador accede a la web mediante HTTPS.
-- Si falla la verificación, el pipeline intenta volver al último SHA saludable que observó al iniciar. La ejecución original queda marcada como fallida.
-- Para probar o ejecutar una restauración de la aplicación desde GitHub, abrir **Actions → Producción → Run workflow** en `main` e indicar `restore_sha` de una promoción anterior que pasó CI. Ejecutar el workflow de nuevo sin SHA para publicar el último `main` con CI verde.
-- El rollback conserva PostgreSQL y no revierte las migraciones. Usar cambios compatibles hacia atrás y respaldar antes de modificar el esquema de forma destructiva.
+1. Verificar `/health/ready` dentro de la red Docker, con reintentos acotados y verificación del SHA desplegado.
+2. Consultar el catálogo público y una ficha histórica a través de la web. Verificar esquema y URL de cita.
+3. Ejecutar una consulta de chat controlada desde la aplicación y comprobar el estado y las referencias.
+4. Verificar HTTPS público, límites de consumo y ausencia de secretos en el bundle y los logs.
+5. Registrar el commit y el resultado. Ante una falla, desplegar la última versión compatible con el esquema, preservar el volumen de datos y revisar la migración. Usar cambios expand/contract y respaldar la base antes de migraciones destructivas.
 
 ## 4. Entrega académica
 
