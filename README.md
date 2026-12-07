@@ -17,6 +17,8 @@ docker compose up --build --detach --wait
 
 El arranque local funciona con los valores de Compose. `.env.example` enumera las variables de integración. Si necesitas personalizar el entorno, copia ese archivo a `.env`, excluido por Git. La base de desarrollo usa autenticación local de confianza y queda en una red privada de Compose, sin puerto publicado.
 
+Para preparar Gemini, completa `GEMINI_API_KEY=` en el `.env` de la raíz. Compose inyecta esa variable solo en la API. La integración con Gemini se implementa en la Fase 4. Para producción, configura la clave en **Environment** del servicio Docker Compose en Dokploy.
+
 ```sh
 bash scripts/smoke-compose.sh
 docker compose down
@@ -45,6 +47,10 @@ npm run lint
 npm run typecheck
 npm run build
 ```
+
+## Despliegue previsto
+
+AI Atlas se alojará en un VPS personal con Dokploy y Docker Compose. Next.js será el punto de entrada público por HTTPS. FastAPI y PostgreSQL con pgvector se comunicarán por redes privadas de Docker. La configuración de producción y su validación se realizan en la Fase 8. [Guía de despliegue](docs/DESPLIEGUE_Y_ENTREGA.md)
 
 ## Diseño y alcance
 

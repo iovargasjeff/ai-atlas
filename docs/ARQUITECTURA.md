@@ -31,14 +31,14 @@ Autenticación de usuarios finales, ejecución de modelos catalogados, entrenami
 |---|---|---|
 | Web | Next.js, TypeScript, Tailwind CSS, shadcn/ui | UI modular, catálogo y chat |
 | API | Python 3.12, FastAPI, Pydantic, SQLAlchemy | ETL, recuperación y contratos tipados |
-| Persistencia | PostgreSQL + pgvector (Supabase) | Datos relacionales, búsqueda textual y vectorial en una base |
+| Persistencia | PostgreSQL + pgvector en Docker | Datos relacionales, búsqueda textual y vectorial en una base con volumen persistente |
 | Migraciones | Alembic + SQL explícito para índices/extensiones | Versionado reproducible |
 | Embeddings | BAAI/bge-m3 (dense, 1024 dimensiones) con sentence-transformers | Recuperación multilingüe; revisar licencia y fijar revisión |
 | LLM | Gemini API mediante interfaz `LLMProvider` | Generación desacoplada; modelo configurable, sin nombre hardcodeado |
 | Extracción | httpx, huggingface_hub, BeautifulSoup, PyMuPDF, feedparser | APIs, HTML permitido, PDF con texto y Atom |
 | Calidad | pytest, Ruff, mypy; Vitest, ESLint, Playwright | Validar datos, RAG, UI y contratos |
 | Operación | Docker Compose, GitHub Actions | Entorno local y automatización |
-| Nube | Vercel (web), Hugging Face Docker Space (API), Supabase (DB/Storage) | Servicios gestionados, sujetos a cuotas y plan |
+| Alojamiento | VPS personal con Dokploy y Docker Compose | Web, API y PostgreSQL en el mismo VPS, con Traefik para el acceso público por HTTPS |
 
 **Estilo:** monorepo, monolito modular en backend, organizado por vertical slices con dependencias hacia el dominio. No se requiere LangChain: implementar recuperación, fusión y citas explícitamente para poder explicarlas en el artículo. Usar puertos/adaptadores solo donde hay intercambio real (fuentes, embeddings, LLM, repositorios). No sobreingeniería.
 
@@ -116,8 +116,7 @@ ai-atlas/
 │       ├── migrations/
 │       ├── tests/
 │       ├── pyproject.toml
-│       ├── Dockerfile
-│       └── README.space.md      # metadata de Docker Space
+│       └── Dockerfile
 ├── data/
 │   ├── seeds/                   # manifiestos versionados, datos propios permitidos
 │   ├── raw/                     # caché local no versionada
@@ -131,7 +130,7 @@ ai-atlas/
 
 La estructura muestra el objetivo del monorepo. Sus módulos se implementan por fase. `docs/` contiene especificaciones y evidencia de desarrollo. Las fuentes externas para el corpus RAG se obtienen en `data/` o Storage privado según sus permisos. No versionar credenciales, binarios pesados, corpus restringidos ni dumps.
 
-Cada slice puede empezar con `router.py`, `schemas.py`, `service.py`, `repository.py`; añadir `domain.py` y adaptadores solo si resulta necesario. El frontend nunca consulta directamente tablas sensibles ni conoce las claves de Gemini o de administración de Supabase.
+Cada slice puede empezar con `router.py`, `schemas.py`, `service.py`, `repository.py`; añadir `domain.py` y adaptadores solo si resulta necesario. Next.js consulta FastAPI por la red privada y la API guarda la clave de Gemini. Las credenciales de PostgreSQL se asignan por rol.
 
 ## 5. Contrato de API inicial
 
@@ -164,4 +163,4 @@ Los comandos de ingesta se ejecutan desde CLI de administración, nunca a travé
 3. Ejecutar las etapas de [FASES_DESARROLLO.md](FASES_DESARROLLO.md) en orden; marcar una fase solo con evidencia.
 4. Aplicar [DESPLIEGUE_Y_ENTREGA.md](DESPLIEGUE_Y_ENTREGA.md) para nube, CI/CD, artículo, video y ZIP de enlaces.
 
-**Decisión de alcance:** no se ha escogido un modelo Gemini concreto, plan de hosting ni presupuesto; deberán confirmarse según cuotas, términos y disponibilidad antes de producción. El objetivo de 100 modelos es una meta de proyecto, no un dataset descargado ni una cobertura validada.
+**Decisión de alcance:** el alojamiento previsto es un VPS personal administrado con Dokploy. Quedan por verificar la capacidad del VPS y el modelo, las cuotas y el presupuesto de Gemini. La meta de cobertura es de 100 modelos revisados.

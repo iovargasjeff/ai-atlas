@@ -20,6 +20,6 @@ El workflow `CI / verify` terminó correctamente para la implementación del PR.
 - ESLint 10 introducía versiones de pares incompatibles con plugins de `eslint-config-next`. Se fijó ESLint 9.39.5, compatible con esas dependencias y marcado como fuera de soporte por npm. La actualización deberá esperar versiones compatibles de los plugins.
 - Un error de transcripción en el digest de Node impidió resolver la imagen web. Se corrigió con el digest del índice publicado por el registro.
 
-## Pendiente
+## Cierre de la Fase 0
 
-Confirmar el presupuesto máximo y las cuentas y permisos del despliegue. La revisión de planes y los accesos comprobados constan en el [ADR 0001](../adr/0001-entorno-y-proveedores.md).
+Se verificó nuevamente el smoke test local con Compose y la exclusión de `.env` en Git. El VPS personal con Dokploy es el destino acordado. La configuración del VPS y el uso real de Gemini se verifican en las fases 8 y 4, respectivamente. [ADR 0001](../adr/0001-entorno-y-proveedores.md)

@@ -13,11 +13,11 @@ Cada fase produce un incremento verificable. El agente/desarrollador debe leer `
 - [x] Inicializar Next.js/TypeScript y FastAPI; fijar versiones y lockfiles.
 - [x] Docker Compose con PostgreSQL/pgvector, API y web; health checks.
 - [x] Configurar Ruff, mypy, pytest, ESLint, TypeScript y CI básico.
-- [ ] Verificar plan de alojamiento, presupuesto, licencias y acceso a proveedores; registrar ADR.
+- [x] Confirmar alojamiento, licencia del código y costo del entorno inicial. Registrar los accesos comprobados y las verificaciones que corresponden a fases posteriores en el ADR.
 
 **Salida:** `docker compose up --build` levanta entorno local y `/health/live` responde 200; PR con CI verde. Dependencias: ninguna.
 
-El checklist de proveedores sigue abierto hasta confirmar presupuesto y accesos de nube. Consulta el [ADR de entorno y proveedores](adr/0001-entorno-y-proveedores.md) y la [evidencia de verificación](evidence/fase-0.md).
+El entorno local y CI de la Fase 0 funcionan sin servicios de pago. El VPS personal con Dokploy es el destino confirmado. Las fases 1–3 usan PostgreSQL local, fuentes autorizadas y embeddings locales. La Fase 4 verifica Gemini y la Fase 8 verifica el entorno de producción. [ADR de entorno y proveedores](adr/0001-entorno-y-proveedores.md) · [Evidencia](evidence/fase-0.md)
 
 ## Fase 1 — Esquema y semillas históricas
 
@@ -61,6 +61,7 @@ El checklist de proveedores sigue abierto hasta confirmar presupuesto y accesos 
 
 - [ ] Implementar router SQL/semántico/mixto, resolución de alias y consultas parametrizadas.
 - [ ] Implementar `LLMProvider` + adaptador Gemini, prompt de evidencia, respuestas JSON.
+- [ ] Verificar clave, modelo y cuota de Gemini para el nivel elegido y acordar su presupuesto de uso antes de habilitar llamadas reales.
 - [ ] Validar citas, números y abstención; aplicar límites de uso y errores seguros.
 - [ ] Publicar endpoints de catálogo, timeline, comparación, chat y fuentes.
 - [ ] Pruebas unitarias con LLM simulado, integración con DB y smoke test real opcional controlado.
@@ -107,10 +108,11 @@ El checklist de proveedores sigue abierto hasta confirmar presupuesto y accesos 
 
 **Objetivo:** desplegar con automatización verificable.
 
-- [ ] Crear Supabase y ejecutar migraciones controladas; secretos fuera del repo.
-- [ ] Configurar Hugging Face Docker Space para API (o alternativa documentada si costo/plan lo impide).
-- [ ] Configurar Vercel para `apps/web`, backend URL y acceso protegido si hay proxy.
-- [ ] GitHub Actions: CI, deploy condicionado a tests, smoke tests y evidencia del commit publicado.
+- [ ] Verificar acceso al VPS y Dokploy, capacidad disponible y costo operativo de la configuración.
+- [ ] Configurar PostgreSQL con pgvector en Docker, volumen persistente, copias restaurables, roles y migraciones controladas.
+- [ ] Preparar el Compose de producción en Dokploy, configurar secretos y mantener FastAPI y PostgreSQL en redes privadas.
+- [ ] Publicar Next.js por HTTPS con Traefik y configurar su proxy server-side hacia FastAPI.
+- [ ] GitHub Actions: CI, despliegue en Dokploy condicionado a las pruebas, smoke tests y evidencia del commit publicado.
 - [ ] Validar acceso público desde navegador sin sesión; registrar URL y versión.
 
 **Salida:** una modificación inocua llega a nube por pipeline verde y es visible en app; probar rollback y guardar evidencia. Dependencia: fases 0–7; configurar infraestructura temprano sin exponer servicio sin límites.

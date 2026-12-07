@@ -1,80 +1,68 @@
 # Infraestructura, CI/CD y entrega académica
 
-## 1. Infraestructura propuesta
+## 1. Infraestructura del VPS
 
 ```mermaid
 flowchart LR
-  USER[Navegador publico] -->|HTTPS| WEB[Vercel: Next.js]
-  WEB -->|HTTPS + credencial de servicio| API[Hugging Face Docker Space: FastAPI]
-  API -->|TLS, rol lectura| DB[(Supabase PostgreSQL + pgvector)]
+  USER[Navegador público] -->|HTTPS| PROXY[Traefik de Dokploy]
+  subgraph VPS[VPS personal con Dokploy y Docker Compose]
+    PROXY -->|Puerto interno 3000| WEB[Next.js]
+    WEB -->|Red privada y credencial de servicio| API[FastAPI]
+    API -->|Red de base de datos y rol de lectura| DB[(PostgreSQL y pgvector)]
+    ETL[Contenedor de ingesta] -->|Rol de escritura| DB
+    DB --- VOL[Volumen persistente]
+  end
   API -->|HTTPS| LLM[Gemini API]
-  GH[GitHub: repo publico] --> CI[GitHub Actions: CI y CD]
-  CI --> WEB
-  CI --> API
-  CI -->|migraciones autorizadas| DB
-  JOB[GitHub Actions: ETL programado] --> SRC[Fuentes autorizadas]
-  JOB -->|TLS, rol escritura| DB
-  JOB --> ST[Storage privado si necesario]
+  ETL -->|HTTPS| SRC[Fuentes autorizadas]
+  GH[GitHub Actions] -->|Despliegue tras CI verde| VPS
 ```
 
-Preferir solicitudes web a un proxy server-side de Next.js (`/api/atlas/...`) con rutas permitidas y validación del usuario/límites. Guardar credencial de servicio únicamente en Vercel y HF. Si el backend Space es público, bloquear endpoints de pago sin esa credencial y mantener catálogo/health según diseño. El proxy aplica límites de uso globales y por cliente (almacén persistente, no memoria de función). No implementar proxy abierto que reenvíe cualquier URL/ruta. Verificar latencias, límites de ejecución y cold starts reales; no garantizar hosting gratuito.
+En la Fase 8 se preparará la configuración Compose de producción. La configuración de desarrollo del repositorio usa autenticación de confianza en PostgreSQL y publica la web y la API en el loopback local. En producción, PostgreSQL tendrá autenticación con credenciales, redes privadas y roles separados para API, ETL y migraciones. El volumen de PostgreSQL deberá sobrevivir a los despliegues y tener copias de seguridad con restauración probada.
 
-### Alternativa de despliegue
+Crear un servicio **Docker Compose** en Dokploy, con GitHub como origen y `main` como rama de producción. Configurar el dominio con DNS apuntando al VPS y habilitar HTTPS en **Domains** para el servicio web y su puerto interno `3000`. Mantener FastAPI y PostgreSQL sin publicación de puertos en el host. Para la inicialización de pgvector, incorporar el SQL a la imagen o provisionarlo mediante el mecanismo de archivos de Dokploy. Los archivos montados directamente desde el checkout pueden perderse al volver a clonar en un despliegue. [Docker Compose en Dokploy](https://docs.dokploy.com/docs/core/docker-compose) · [Dominios](https://docs.dokploy.com/docs/core/docker-compose/domains)
 
-Si Hugging Face Docker Spaces requiere un plan no disponible o no alcanza memoria/CPU para BGE-M3, usar un servicio Docker gestionado (por ejemplo Cloud Run), manteniendo Vercel/Supabase y el mismo contrato. Verificar costo, autenticación, cuotas y región antes de elegir. Otra opción es un proveedor de embeddings compatible, pero obliga a cambiar versión del índice y reindexar toda la colección. Nunca mezclar embeddings de modelos distintos. El requisito académico solo necesita una publicación en nube/SaaS pública, no tres proveedores específicos.
+El navegador usará el proxy server-side de Next.js en `/api/atlas/...`. El servidor web enviará únicamente rutas permitidas a `http://api:7860` en la red interna y usará una credencial de servicio. Aplicar límites persistentes por cliente y globales antes de exponer el chat. Verificar la capacidad del VPS para los builds, PostgreSQL y BGE-M3, y medir la memoria, los tiempos de arranque y las latencias antes de producción.
 
-## 2. Variables de entorno propuestas
+## 2. Variables de entorno
 
 | Variable | Componente | Secreto |
 |---|---|---|
-| DATABASE_URL | API, rol restringido | Sí |
-| ETL_DATABASE_URL | CI de ingesta | Sí |
-| MIGRATION_DATABASE_URL | CI de migraciones protegido | Sí |
+| DATABASE_URL | API, rol de lectura | Sí |
+| ETL_DATABASE_URL | Contenedor de ingesta, rol de escritura | Sí |
+| MIGRATION_DATABASE_URL | Tarea de migración protegida | Sí |
 | GEMINI_API_KEY | API | Sí |
 | GEMINI_MODEL | API | No |
 | EMBEDDING_MODEL / EMBEDDING_REVISION | API y ETL | No |
-| HF_TOKEN | CI y ETL si necesario, permisos mínimos | Sí |
+| HF_TOKEN | API o ETL si es necesario, permisos mínimos | Sí |
 | OPENROUTER_API_KEY / AA_API_KEY / GITHUB_TOKEN | ETL según proveedor | Sí |
-| ATLAS_API_URL | web servidor | No |
-| ATLAS_SERVICE_TOKEN | web servidor y API | Sí |
-| VERCEL_TOKEN / VERCEL_ORG_ID / VERCEL_PROJECT_ID | CI si deploy por CLI | proteger token y configuración |
+| ATLAS_API_URL | Servidor web, `http://api:7860` en Docker | No |
+| ATLAS_SERVICE_TOKEN | Servidor web y API | Sí |
+| DOKPLOY_API_KEY | Entorno protegido de GitHub Actions en la Fase 8 | Sí |
 | APP_ENV / LOG_LEVEL / CHAT_DAILY_LIMIT | API | No |
 
-Usar `.env.example` solo con claves vacías, no valores reales; evitar prefijo `NEXT_PUBLIC_` en cualquier secreto. Configurar secretos en GitHub Actions, Vercel y Space Settings. No utilizar tokens personales con acceso a todos los repositorios si existen alternativas de alcance mínimo. Rotar si se filtran. DB con TLS, credenciales por rol y conexión/pool compatible con runtime.
+En desarrollo, completar `GEMINI_API_KEY=` en el `.env` de la raíz. `.env.example` se versiona con los valores vacíos. En producción, guardar la clave y las credenciales de aplicación en **Environment** del servicio de Dokploy. Compose debe declarar explícitamente qué variables recibe cada contenedor. `GEMINI_API_KEY` se pasa solo a FastAPI y las variables `NEXT_PUBLIC_*` se reservan para configuración pública. El adaptador que consume la clave corresponde a la Fase 4. [Variables de Compose en Dokploy](https://docs.dokploy.com/docs/core/docker-compose#environment)
 
 ## 3. Workflows y controles de despliegue
 
 | Workflow | Trigger | Pasos y gates |
 |---|---|---|
-| `ci.yml` | PR y push a main | lint, typecheck, pruebas unitarias/integración, migraciones en DB temporal, build web/API; sin claves de producción en PR externos |
-| `deploy.yml` | CI exitoso de main (o reusable job `needs: ci`) | aprobar migraciones sensibles, publicar API y esperar readiness, publicar web, smoke test público, guardar SHA/URLs |
-| `ingest.yml` | schedule y workflow_dispatch | validar manifiesto, lock de concurrencia, ETL, indexar, validar snapshot, publicar y generar reporte |
+| `ci.yml` | PR y push a `main` | Lint, typecheck, tests y build. Agregar verificación de migraciones al incorporar el esquema. |
+| `deploy.yml` | CI exitoso de `main` | Ejecutar las migraciones aprobadas, desplegar el Compose en Dokploy, verificar servicios y registrar SHA y URL pública. |
+| `ingest.yml` | Schedule y `workflow_dispatch` | Disparar la ingesta en el VPS, donde está la red privada de PostgreSQL. Validar manifiesto, controlar concurrencia, indexar y registrar el snapshot. |
 
-Configurar branch protection y evitar despliegues dobles: para el flujo recomendado, usar Vercel CLI en el job de despliegue y desactivar despliegue de producción automático directo por Git si causara duplicidad. Alternativamente usar la integración Git con main protegido y gates verificados; no asegurar que CI bloquea despliegues Git automáticos sin configurarlo.
-
-Para Hugging Face, el Space espera archivos de aplicación Docker en la raíz. Desde el monorepo empaquetar **solo** `apps/api/` y los recursos permitidos necesarios en un directorio temporal; copiar `README.space.md` como `README.md` con metadata YAML, `sdk: docker`, `app_port: 7860`. Construir Dockerfile con arranque `uvicorn app.main:app --host 0.0.0.0 --port 7860`. No asumir que sincronizar la raíz del monorepo funcionará. Subir paquete mediante SDK oficial o `huggingface/hub-sync` cuando su configuración de subdirectorio lo permita. El encoder se descarga/precarga con revisión fija; probar memoria y arranque. Incluir un archivo de versión generado con SHA Git para verificar el despliegue real.
-
-Para Vercel, raíz `apps/web`, build con lockfile, `ATLAS_API_URL` como variable server-side. Configurar URLs públicas verificadas en smoke tests. Referencias:
-
-- https://huggingface.co/docs/hub/spaces-github-actions
-- https://huggingface.co/docs/hub/spaces-sdks-docker
-- https://huggingface.co/docs/hub/spaces-overview
-- https://vercel.com/docs/monorepos
-- https://vercel.com/docs/deployments
-- https://supabase.com/docs/guides/ai/hybrid-search
-- https://ai.google.dev/gemini-api/docs
+Proteger `main` y desactivar el despliegue directo por push de la integración Git. El workflow de despliegue será el punto de entrada autorizado a Dokploy y deberá comprobar que la versión desplegada coincide con el SHA que aprobó CI. Guardar la credencial de despliegue en GitHub Actions con alcance mínimo. [Despliegue automatizado en Dokploy](https://docs.dokploy.com/docs/core/auto-deploy)
 
 ### Programación de actualización
 
-Cron propuesto `17 10 * * *` (10:17 UTC, 05:17 Perú). GitHub Actions puede retrasar ejecuciones programadas; habilitar disparo manual y monitorear última ejecución exitosa. Aplicar `concurrency` con cancelación desactivada para no interrumpir transacciones. Si un proveedor no responde, reportar error y conservar datos previos. No publicar candidatos nuevos sin aprobación.
+Cron propuesto `17 10 * * *` (10:17 UTC, 05:17 Perú). GitHub Actions puede retrasar ejecuciones programadas. Habilitar disparo manual y registrar la última ejecución exitosa. Aplicar `concurrency` sin cancelar ejecuciones activas. Si un proveedor falla, conservar el snapshot válido y registrar el error. Los candidatos se publican después de la revisión.
 
 ### Smoke test y rollback
 
-1. Verificar `/health/ready` con reintentos acotados y versión esperada.
-2. Consultar catálogo y una ficha histórica; verificar esquema y cita URL.
-3. Ejecutar una consulta de chat controlada desde la aplicación, comprobar estado y referencias.
-4. Verificar URL pública sin login, límite de consumo y ausencia de secretos en bundle/logs.
-5. Registrar commit y resultado; si falla, restaurar última versión válida del API/web y revisar compatibilidad de migraciones. Preferir migraciones expand/contract, backups antes de cambios destructivos; no hacer rollback destructivo de DB automáticamente.
+1. Verificar `/health/ready` dentro de la red Docker, con reintentos acotados y verificación del SHA desplegado.
+2. Consultar el catálogo público y una ficha histórica a través de la web. Verificar esquema y URL de cita.
+3. Ejecutar una consulta de chat controlada desde la aplicación y comprobar el estado y las referencias.
+4. Verificar HTTPS público, límites de consumo y ausencia de secretos en el bundle y los logs.
+5. Registrar el commit y el resultado. Ante una falla, desplegar la última versión compatible con el esquema, preservar el volumen de datos y revisar la migración. Usar cambios expand/contract y respaldar la base antes de migraciones destructivas.
 
 ## 4. Entrega académica
 
