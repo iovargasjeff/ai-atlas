@@ -1,0 +1,134 @@
+# Fases de desarrollo — AI Atlas
+
+## Método de ejecución
+
+Cada fase produce un incremento verificable. El agente/desarrollador debe leer `ARQUITECTURA.md` y documentos relacionados, implementar solo el alcance actual, correr pruebas, registrar decisiones y actualizar el checklist. No marcar tareas por supuestas implementaciones ni saltar pruebas. La duración depende del equipo; no se fija un plazo sin conocer disponibilidad.
+
+## Fase 0 — Inicialización y decisiones
+
+**Objetivo:** entorno reproducible y acuerdos técnicos.
+
+- [ ] Crear repositorio GitHub público, README, licencia del código (MIT propuesta), `.gitignore`, `.env.example` sin claves.
+- [ ] Crear monorepo `apps/web`, `apps/api`, `data/seeds`, `docs`, `infra`, `scripts`.
+- [ ] Inicializar Next.js/TypeScript y FastAPI; fijar versiones y lockfiles.
+- [ ] Docker Compose con PostgreSQL/pgvector, API y web; health checks.
+- [ ] Configurar Ruff, mypy, pytest, ESLint, TypeScript y CI básico.
+- [ ] Verificar plan de alojamiento, presupuesto, licencias y acceso a proveedores; registrar ADR.
+
+**Salida:** `docker compose up --build` levanta entorno local y `/health/live` responde 200; PR con CI verde. Dependencias: ninguna.
+
+## Fase 1 — Esquema y semillas históricas
+
+**Objetivo:** catálogo relacional independiente del LLM.
+
+- [ ] Migraciones de organizaciones, familias, modelos, aliases, modalidades, hechos, eventos, precios, benchmarks y fuentes.
+- [ ] Incorporar manifiesto de 15 versiones históricas variadas (texto, imagen, video) con fuentes específicas y revisión de licencias.
+- [ ] Normalizar fechas, variantes y unidades; guardar datos ausentes como null.
+- [ ] Implementar repositorios y pruebas de identidad, integridad y procedencia.
+
+**Salida:** migraciones reproducibles desde DB vacía, 15 fichas verificadas, segunda carga sin duplicados. Dependencia: fase 0.
+
+## Fase 2 — ETL y conectores
+
+**Objetivo:** obtener información automáticamente sin perder trazabilidad.
+
+- [ ] Implementar protocolo `SourceAdapter`, manifiesto, `manual_reviewed`, Hugging Face y OpenRouter.
+- [ ] Agregar GitHub REST/arXiv por IDs específicos; Artificial Analysis solo si autorización y plan lo permiten.
+- [ ] Parsers JSON/Markdown/HTML/PDF permitidos, hash, revisión, rate limits, timeouts, reintentos.
+- [ ] Staging y revisión de candidatos/conflictos; permitir `dry-run`.
+- [ ] Ampliar catálogo a 30 modelos/versiones revisados; conservar historial.
+- [ ] Pruebas con fixtures y fallos 429/403/timeouts, cambios de esquema y duplicados.
+
+**Salida:** ejecución repetible y log por fuente; fallo de proveedor conserva snapshot válido. Dependencia: fase 1.
+
+## Fase 3 — Knowledge base e índice vectorial
+
+**Objetivo:** recuperar documentación multilingüe con referencias.
+
+- [ ] Tablas documentos/chunks y relaciones; índices de texto y pgvector.
+- [ ] Procesar corpus autorizado por sección, con página/URL y metadatos.
+- [ ] Integrar encoder BGE-M3 con revisión fija; indexar por lotes y registrar versión.
+- [ ] Implementar búsqueda textual, semántica, filtros y fusión RRF.
+- [ ] Crear 15 preguntas iniciales para recuperar gold sources; medir recall@8.
+
+**Salida:** consulta de prueba recupera fragmentos y URL de GPT-1, al menos una versión de imagen y una de video; no recupera documentos rechazados. Dependencia: fase 2.
+
+## Fase 4 — Motor RAG y API funcional
+
+**Objetivo:** aplicación RAG mínima demostrable.
+
+- [ ] Implementar router SQL/semántico/mixto, resolución de alias y consultas parametrizadas.
+- [ ] Implementar `LLMProvider` + adaptador Gemini, prompt de evidencia, respuestas JSON.
+- [ ] Validar citas, números y abstención; aplicar límites de uso y errores seguros.
+- [ ] Publicar endpoints de catálogo, timeline, comparación, chat y fuentes.
+- [ ] Pruebas unitarias con LLM simulado, integración con DB y smoke test real opcional controlado.
+
+**Salida:** flujo pregunta → recuperación → respuesta citada probado para las tres modalidades; preguntas sin evidencia se abstienen. Dependencia: fase 3. A partir de aquí existe el núcleo del trabajo académico.
+
+## Fase 5 — Interfaz web
+
+**Objetivo:** catálogo público usable, no un simple chat.
+
+- [ ] `/models`: búsqueda, filtros, paginación, fichas y variantes.
+- [ ] `/timeline`: eventos desde 2018 con filtros y fecha de corte.
+- [ ] `/compare`: 2–4 modelos, diferencias, unidades y fuentes.
+- [ ] `/chat`: preguntas sugeridas, historial local opcional, referencias clicables, estados de carga/error/abstención.
+- [ ] Diseño responsive, navegación por teclado y estados de datos faltantes.
+
+**Salida:** Playwright verifica navegación y flujo de chat con API de prueba; comparación no combina unidades incompatibles. Dependencia: fase 4; diseño puede empezar en paralelo a fase 2 si hay contratos definidos.
+
+## Fase 6 — Cobertura, calidad de datos y automatización ETL
+
+**Objetivo:** catálogo suficientemente representativo y mantenible.
+
+- [ ] Alcanzar meta de 100 modelos/versiones revisados (50/25/25 como objetivo flexible). No contar aliases ni filas pendientes.
+- [ ] Registrar fuentes y fechas, revisión de licencia por variante, duplicados y atributos nulos.
+- [ ] GitHub Actions de ingesta diaria y revisión semanal, concurrencia controlada, acceso a DB con rol ETL.
+- [ ] Revisar retención y redistribución; deshabilitar fuentes no permitidas.
+
+**Salida:** reporte de cobertura por año/modalidad/apertura, ejecuciones ETL repetibles, catálogo sin candidatos no aprobados. Dependencia: fases 2–4.
+
+## Fase 7 — Evaluación, seguridad y rendimiento
+
+**Objetivo:** demostrar el valor real del RAG.
+
+- [ ] Construir 40 preguntas de evaluación, fuentes esperadas y hechos gold.
+- [ ] Comparar LLM sin RAG vs RAG; recuperación vectorial vs híbrida.
+- [ ] Medir recall, exactitud, precisión de citas, abstención, latencia y consumo.
+- [ ] Probar prompt injection, entradas inválidas, fuga de secretos, 429, límites globales y fallos de proveedor.
+- [ ] Ajustar chunking/top-k y, solo si mejora, probar reranker.
+- [ ] Guardar resultados, denominadores y fallos en `docs/evidence/`.
+
+**Salida:** cumplir metas o documentar brechas reproducibles y limitaciones; nunca inventar métricas. Dependencia: fases 4–6.
+
+## Fase 8 — CI/CD y nube pública
+
+**Objetivo:** desplegar con automatización verificable.
+
+- [ ] Crear Supabase y ejecutar migraciones controladas; secretos fuera del repo.
+- [ ] Configurar Hugging Face Docker Space para API (o alternativa documentada si costo/plan lo impide).
+- [ ] Configurar Vercel para `apps/web`, backend URL y acceso protegido si hay proxy.
+- [ ] GitHub Actions: CI, deploy condicionado a tests, smoke tests y evidencia del commit publicado.
+- [ ] Validar acceso público desde navegador sin sesión; registrar URL y versión.
+
+**Salida:** una modificación inocua llega a nube por pipeline verde y es visible en app; probar rollback y guardar evidencia. Dependencia: fases 0–7; configurar infraestructura temprano sin exponer servicio sin límites.
+
+## Fase 9 — Publicación académica
+
+**Objetivo:** cumplir cada requisito de entrega.
+
+- [ ] README público con instalación, arquitectura, fuentes y limitaciones.
+- [ ] Artículo técnico individual por integrante en Medium, Dev.to o Hashnode.
+- [ ] Video público de construcción/demo, duración máxima 5:00.
+- [ ] Enviar artículo y video al grupo Telegram y conservar confirmación.
+- [ ] ZIP de enlaces con repo, aplicación pública, artículo y video; comprobar enlaces en sesión anónima antes de entregar.
+
+**Salida:** enlaces reales y accesibles. Dependencia: fase 8.
+
+## Prioridad si el plazo es corto
+
+Completar primero fases 0–4, una UI pequeña de fase 5, despliegue de fase 8 y evaluación mínima de fase 7. Publicar el alcance real (por ejemplo 15–30 modelos) y registrar 100 como meta futura si no se logra. No sacrificar la recuperación con citas ni el despliegue automatizado por gráficos o cobertura superficial. La fase 9 sigue siendo obligatoria para la consigna.
+
+## Definition of Done global
+
+Código versionado, pruebas relevantes en verde, fuentes autorizadas y revisadas, secretos ausentes del repo, documentación actualizada, funcionalidades demostrables, limitaciones declaradas y evidencia de cada requisito académico. Un agente debe dejar un resumen de archivos modificados, comandos ejecutados, resultados y bloqueos por fase.
