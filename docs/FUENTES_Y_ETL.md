@@ -153,4 +153,4 @@ python -m app.ingestion.cli approve --candidate-id <id> --model-slug <slug-curad
 python -m app.knowledge.cli reindex --pending
 ```
 
-Los comandos de ingesta se ejecutan desde `apps/api` tras aplicar las migraciones. Allí el manifiesto por defecto es `../../data/seeds/sources.yaml`. `--dry-run` lista las fuentes habilitadas sin red, escrituras ni embeddings. Las observaciones de proveedor quedan como candidatos y la publicación exige una ficha curada del manifiesto. La CLI de reindexación corresponde a la Fase 3.
+Los comandos de ingesta se ejecutan desde `apps/api` tras aplicar las migraciones. Allí el manifiesto por defecto es `../../data/seeds/sources.yaml`. `--dry-run` lista las fuentes habilitadas sin red, escrituras ni embeddings. Las observaciones de proveedor quedan como candidatos y la publicación exige una ficha curada del manifiesto. Para reindexar con uv, agrega el grupo `--group knowledge`. El índice inicial utiliza los resúmenes propios ya aprobados y conserva el enlace a la fuente primaria.

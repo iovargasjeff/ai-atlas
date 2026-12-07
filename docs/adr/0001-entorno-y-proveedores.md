@@ -14,7 +14,7 @@ El entorno de Fase 0 conserva PostgreSQL 17 con pgvector 0.8.2, FastAPI sobre Py
 
 | Componente | Estado |
 |---|---|
-| VPS y Dokploy | Destino confirmado por el propietario. Quedan por verificar el acceso para operar el proyecto, DNS, TLS y capacidad disponible para los builds, BGE-M3 y PostgreSQL. |
+| VPS y Dokploy | Destino confirmado por el propietario y acceso de lectura al panel comprobado. Quedan por verificar el acceso para operar el proyecto, DNS, TLS y capacidad disponible para los builds, BGE-M3 y PostgreSQL. |
 | GitHub | Repositorio público y Actions verificados. [AI Atlas](https://github.com/iovargasjeff/ai-atlas) |
 | Gemini API | El modelo, la clave y la cuota están pendientes de verificación. Confirmar el presupuesto de uso y revisar los términos del nivel seleccionado. [Precios](https://ai.google.dev/gemini-api/docs/pricing) · [Términos](https://aistudio.google.com/docs/terms) |
 | Hugging Face Hub | BGE-M3 es accesible públicamente y su ficha declara MIT. Se observó la revisión `5617a9f61b028005a4858fdac845db406aefb181`. La fase de indexación fijará y probará la revisión que use. [Model card](https://huggingface.co/BAAI/bge-m3) |

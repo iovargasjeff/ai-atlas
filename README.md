@@ -41,6 +41,8 @@ uv run --locked pytest -q
 
 Con acceso a PostgreSQL, desde `apps/api` aplica el esquema con `uv run --locked alembic upgrade head` y carga las semillas con `uv run --locked python -m app.catalog.seed`. Configura `DATABASE_URL` en el entorno del proceso, o usa `MIGRATION_DATABASE_URL` para migrar y `ETL_DATABASE_URL` para cargar datos. La integración de pytest usa una base temporal indicada mediante `ATLAS_TEST_DATABASE_URL`.
 
+El índice se puede preparar desde `apps/api` con `uv run --locked --group knowledge python -m app.knowledge.cli reindex --pending`. La primera ejecución descarga BGE-M3 en la caché local. Para medir la recuperación, usa `uv run --locked --group knowledge python -m app.knowledge.cli evaluate`.
+
 Web (desde `apps/web`, con la versión de Node indicada en `.node-version`):
 
 ```sh

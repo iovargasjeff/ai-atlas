@@ -51,13 +51,15 @@ El entorno local y CI de la Fase 0 funcionan sin servicios de pago. El VPS perso
 
 **Objetivo:** recuperar documentación multilingüe con referencias.
 
-- [ ] Tablas documentos/chunks y relaciones; índices de texto y pgvector.
-- [ ] Procesar corpus autorizado por sección, con página/URL y metadatos.
-- [ ] Integrar encoder BGE-M3 con revisión fija; indexar por lotes y registrar versión.
-- [ ] Implementar búsqueda textual, semántica, filtros y fusión RRF.
-- [ ] Crear 15 preguntas iniciales para recuperar gold sources; medir recall@8.
+- [x] Tablas documentos/chunks y relaciones; índice de texto y búsqueda exacta con pgvector.
+- [x] Procesar corpus autorizado por sección, con localizador, URL y metadatos.
+- [x] Integrar encoder BGE-M3 con revisión fija; indexar por lotes y registrar versión.
+- [x] Implementar búsqueda textual, semántica, filtros y fusión RRF.
+- [x] Crear 15 preguntas iniciales para recuperar gold sources; medir recall@8.
 
 **Salida:** consulta de prueba recupera fragmentos y URL de GPT-1, al menos una versión de imagen y una de video; no recupera documentos rechazados. Dependencia: fase 2.
+
+[Evidencia de la Fase 3](evidence/fase-3.md)
 
 ## Fase 4 — Motor RAG y API funcional
 
