@@ -45,7 +45,12 @@ services:
       GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.1-flash-lite}
       ATLAS_SERVICE_TOKEN: ${ATLAS_SERVICE_TOKEN:?required}
       CHAT_DAILY_LIMIT: ${CHAT_DAILY_LIMIT:-20}
-    networks: [database, backend, outbound]
+    networks:
+      database: {}
+      backend:
+        aliases:
+          - atlas-api
+      outbound: {}
     depends_on:
       bootstrap:
         condition: service_completed_successfully
@@ -74,7 +79,7 @@ services:
     restart: unless-stopped
     env_file: ./infra/release.env
     environment:
-      ATLAS_API_URL: http://api:7860
+      ATLAS_API_URL: http://atlas-api:7860
       ATLAS_SERVICE_TOKEN: ${ATLAS_SERVICE_TOKEN:?required}
     networks: [backend, default]
     depends_on:
