@@ -1,0 +1,87 @@
+name: CI
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  verify:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    services:
+      catalog_db:
+        image: pgvector/pgvector:0.8.2-pg17-bookworm@sha256:feb68f4f15446397d8cac7f4fe48fe4586de83160d1fc48b46283312d1a33966
+        env:
+          POSTGRES_DB: atlas_test
+          POSTGRES_USER: atlas
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports:
+          - 5432/tcp
+        options: >-
+          --health-cmd "pg_isready -h 127.0.0.1 -U atlas -d atlas_test"
+          --health-interval 3s --health-timeout 2s --health-retries 20
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: actions/setup-node@v7.2.0
+        with:
+          node-version-file: apps/web/.node-version
+          cache: npm
+          cache-dependency-path: apps/web/package-lock.json
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          version: "0.11.18"
+          enable-cache: true
+          cache-dependency-glob: apps/api/uv.lock
+      - name: API
+        working-directory: apps/api
+        env:
+          ATLAS_TEST_DATABASE_URL: postgresql+psycopg://atlas@127.0.0.1:${{ job.services.catalog_db.ports['5432'] }}/atlas_test
+        run: |
+          uv python install
+          uv sync --locked
+          uv run --locked ruff check .
+          uv run --locked ruff format --check .
+          uv run --locked mypy
+          uv run --locked pytest -q
+      - name: Web
+        working-directory: apps/web
+        env:
+          NEXT_TELEMETRY_DISABLED: "1"
+        run: |
+          npm ci
+          npm run lint
+          npm run typecheck
+      - name: Build and smoke test
+        run: |
+          docker compose up --build --detach --wait --wait-timeout 120
+          bash scripts/smoke-compose.sh
+          docker compose run --rm bootstrap
+      - name: Browser tests
+        working-directory: apps/web
+        run: |
+          npx playwright install --with-deps chromium
+          npx playwright test
+      - name: Production Compose, backup and restore
+        env:
+          ATLAS_DB_OWNER_PASSWORD: ci-owner
+          ATLAS_DB_API_PASSWORD: ci-api
+          ATLAS_DB_ETL_PASSWORD: ci-etl
+          ATLAS_SERVICE_TOKEN: ci-token
+        run: |
+          compose=(docker compose -p atlas-ci-prod -f compose.production.yaml)
+          trap '${compose[@]} down --volumes' EXIT
+          "${compose[@]}" up --build --detach --wait --wait-timeout 160
+          "${compose[@]}" exec -T db atlas-backup backup
+          "${compose[@]}" exec -T db atlas-backup verify
+          "${compose[@]}" exec -T etl python -m app.ingestion.cli run --manifest /seeds/sources.yaml --dry-run
+      - name: Container logs on failure
+        if: failure()
+        run: docker compose logs --no-color
+      - name: Stop services
+        if: always()
+        run: docker compose down --volumes

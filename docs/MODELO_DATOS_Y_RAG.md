@@ -59,7 +59,7 @@ CREATE UNIQUE INDEX chunks_revision_ordinal_idx ON chunks(document_id, ordinal);
 CREATE INDEX price_history_idx ON price_observations(offer_id, metric, observed_at DESC);
 ```
 
-Generar `fts` mediante `to_tsvector('simple', ...)` con título/contexto y texto de chunk; `simple` conserva identificadores de modelos. Usar búsqueda textual parametrizada, más coincidencia exacta de alias. Para el MVP, búsqueda vectorial exacta es aceptable; activar HNSW cuando las mediciones lo justifiquen y evaluar recall bajo filtros. Supabase documenta la combinación `tsvector` + `pgvector`: https://supabase.com/docs/guides/ai/hybrid-search.
+El índice inicial genera `fts` mediante `to_tsvector('simple', ...)` con título y contenido. Las consultas de texto son parametrizadas y la búsqueda vectorial es exacta. La resolución de alias pertenece al motor RAG de la Fase 4. HNSW se evaluará cuando el volumen y las mediciones lo justifiquen. [pgvector](https://github.com/pgvector/pgvector)
 
 ## 2. Ingesta del corpus y chunking
 

@@ -1,0 +1,15 @@
+**
+!apps/
+!apps/api/
+!apps/api/app/
+!apps/api/app/**
+!apps/api/migrations/
+!apps/api/migrations/**
+!apps/api/alembic.ini
+!apps/api/pyproject.toml
+!apps/api/uv.lock
+!data/
+!data/seeds/
+!data/seeds/**
+**/__pycache__
+**/.env*

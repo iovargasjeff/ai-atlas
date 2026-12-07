@@ -1,0 +1,78 @@
+name: Auditoría ETL
+
+on:
+  pull_request:
+    branches: [main]
+    paths: ["data/seeds/**", ".github/workflows/ingest.yml"]
+  schedule:
+    - cron: "17 10 * * *"
+    - cron: "32 10 * * 1"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: ai-atlas-etl
+  cancel-in-progress: false
+
+jobs:
+  audit:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    services:
+      db:
+        image: pgvector/pgvector:0.8.2-pg17-bookworm@sha256:feb68f4f15446397d8cac7f4fe48fe4586de83160d1fc48b46283312d1a33966
+        env:
+          POSTGRES_DB: atlas_audit
+          POSTGRES_USER: atlas
+          POSTGRES_HOST_AUTH_METHOD: trust
+        ports:
+          - 5432/tcp
+        options: >-
+          --health-cmd "pg_isready -h 127.0.0.1 -U atlas -d atlas_audit"
+          --health-interval 3s --health-timeout 2s --health-retries 20
+    defaults:
+      run:
+        working-directory: apps/api
+    steps:
+      - uses: actions/checkout@v7.0.1
+      - uses: astral-sh/setup-uv@v10.4.2
+        with:
+          version: "0.11.18"
+          cache-dependency-glob: apps/api/uv.lock
+      - name: Set audit database connections
+        env:
+          AUDIT_PORT: ${{ job.services.db.ports['5432'] }}
+        run: |
+          echo "DATABASE_URL=postgresql+psycopg://atlas@127.0.0.1:$AUDIT_PORT/atlas_audit" >> "$GITHUB_ENV"
+          echo "ETL_DATABASE_URL=postgresql+psycopg://atlas_etl@127.0.0.1:$AUDIT_PORT/atlas_audit" >> "$GITHUB_ENV"
+      - name: Initialize audit snapshot
+        run: |
+          uv python install
+          uv sync --locked --no-dev --group etl
+          uv run --locked --no-dev --group etl alembic upgrade head
+          env -u ETL_DATABASE_URL uv run --locked --no-dev --group etl python -m app.catalog.seed
+          uv run --locked --no-dev --group etl python ../../scripts/init-etl-audit.py
+      - name: Verify upstream metadata
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+        run: |
+          mkdir -p ../../artifacts
+          uv run --locked --no-dev --group etl python -m app.ingestion.cli run --dry-run
+          set -o pipefail
+          uv run --locked --no-dev --group etl python -m app.ingestion.cli run | tee ../../artifacts/ingestion.txt
+      - name: Build audit report
+        if: always()
+        run: |
+          mkdir -p ../../artifacts
+          uv run --locked --no-dev --group etl python -m app.catalog.coverage > ../../artifacts/coverage.json
+          if [[ "${{ github.event.schedule }}" == "32 10 * * 1" || "${{ github.event_name }}" != "schedule" ]]; then
+            uv run --locked --no-dev --group etl python -m app.ingestion.cli review --list > ../../artifacts/review.jsonl
+          fi
+      - uses: actions/upload-artifact@v7.0.2
+        if: always()
+        with:
+          name: atlas-etl-audit
+          path: artifacts/
+          retention-days: 14

@@ -1,0 +1,15 @@
+{"id":"01","question":"¿Qué trabajo combinó preentrenamiento generativo y ajuste supervisado en 2018?","modality":"text","gold_urls":["https://openai.com/index/language-unsupervised/"]}
+{"id":"02","question":"GPT-2: ¿cómo predice el siguiente token?","modality":"text","gold_urls":["https://openai.com/index/better-language-models/"]}
+{"id":"03","question":"Which paper describes learning tasks from examples in the input without weight updates?","modality":"text","gold_urls":["https://arxiv.org/abs/2005.14165"]}
+{"id":"04","question":"¿Cómo se llama el modelo con preentrenamiento bidireccional de representaciones contextuales?","modality":"text","gold_urls":["https://arxiv.org/abs/1810.04805"]}
+{"id":"05","question":"DeepSeek-R1 y el entrenamiento con datos de arranque en frío","modality":"text","gold_urls":["https://deepseek.com/en/news/deepseek-r1/"]}
+{"id":"06","question":"¿Cuál es la primera versión de DALL·E que genera imágenes desde descripciones?","modality":"image","gold_urls":["https://openai.com/index/dall-e/"]}
+{"id":"07","question":"DALL·E 2 y la representación intermedia de CLIP","modality":"image","gold_urls":["https://arxiv.org/abs/2204.06125"]}
+{"id":"08","question":"What image generator separates the base model from a refiner?","modality":"image","gold_urls":["https://stability.ai/news-updates/stable-diffusion-sdxl-1-announcement"]}
+{"id":"09","question":"¿Qué variante de FLUX.1 se orienta a inferencia con pocos pasos?","modality":"image","gold_urls":["https://bfl.ai/blog/24-08-01-bfl"]}
+{"id":"10","question":"Which FLUX variant fills regions or extends image borders?","modality":"image","gold_urls":["https://bfl.ai/blog/24-11-21-tools"]}
+{"id":"11","question":"¿En qué informe Sora trabaja con parches espaciotemporales de latentes visuales?","modality":"video","gold_urls":["https://openai.com/index/video-generation-models-as-world-simulators/"]}
+{"id":"12","question":"Sora Turbo y el lanzamiento como producto en diciembre de 2024","modality":"video","gold_urls":["https://openai.com/index/sora-is-here/"]}
+{"id":"13","question":"HunyuanVideo y publicación del código de inferencia con pesos","modality":"video","gold_urls":["https://github.com/Tencent-Hunyuan/HunyuanVideo"]}
+{"id":"14","question":"Which version of Sora generates synchronized audio and video?","modality":"video","gold_urls":["https://openai.com/index/sora-2/"]}
+{"id":"15","question":"Variante Wan2.1 de imagen a video con resolución 720p","modality":"video","gold_urls":["https://github.com/Wan-Video/Wan2.1"]}

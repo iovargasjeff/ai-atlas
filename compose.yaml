@@ -1,0 +1,74 @@
+name: ai-atlas
+
+services:
+  db:
+    image: pgvector/pgvector:0.8.2-pg17-bookworm@sha256:feb68f4f15446397d8cac7f4fe48fe4586de83160d1fc48b46283312d1a33966
+    environment:
+      POSTGRES_DB: atlas
+      POSTGRES_USER: atlas
+      POSTGRES_HOST_AUTH_METHOD: trust
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - ./infra/postgres/init.sql:/docker-entrypoint-initdb.d/01-vector.sql:ro
+    networks: [database]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U atlas -d atlas"]
+      interval: 5s
+      timeout: 3s
+      retries: 12
+
+  api:
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+      target: runtime
+    environment:
+      DATABASE_URL: ${DATABASE_URL:-postgresql+psycopg://atlas@db:5432/atlas}
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-}
+      ATLAS_SERVICE_TOKEN: ${ATLAS_SERVICE_TOKEN:-}
+      CHAT_DAILY_LIMIT: ${CHAT_DAILY_LIMIT:-20}
+    ports:
+      - "127.0.0.1:7860:7860"
+    networks: [default, database]
+    depends_on:
+      db:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:7860/health/ready', timeout=4)"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+  bootstrap:
+    profiles: [tools]
+    image: ai-atlas-api
+    command: ["sh", "-ec", "alembic upgrade head && python -m app.catalog.seed --seeds /seeds"]
+    environment:
+      DATABASE_URL: postgresql+psycopg://atlas@db:5432/atlas
+    volumes:
+      - ./data/seeds:/seeds:ro
+    networks: [database]
+    depends_on:
+      db:
+        condition: service_healthy
+
+  web:
+    build: ./apps/web
+    environment:
+      ATLAS_API_URL: http://api:7860
+      ATLAS_SERVICE_TOKEN: ${ATLAS_SERVICE_TOKEN:-}
+    ports:
+      - "127.0.0.1:3000:3000"
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000').then(r => { if (!r.ok) process.exit(1) }).catch(() => process.exit(1))"]
+      interval: 5s
+      timeout: 5s
+      retries: 12
+
+networks:
+  database:
+    internal: true
+
+volumes:
+  pgdata:

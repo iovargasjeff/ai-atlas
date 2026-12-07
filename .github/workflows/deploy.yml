@@ -1,0 +1,95 @@
+name: Producción
+
+on:
+  workflow_run:
+    workflows: [CI]
+    branches: [main]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      restore_sha:
+        description: SHA de una versión previamente desplegada. Vacío para reintentar main.
+        required: false
+        type: string
+
+permissions:
+  actions: read
+  contents: write
+
+concurrency:
+  group: atlas-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    if: >
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'workflow_dispatch' ||
+      (github.event.workflow_run.conclusion == 'success' &&
+       github.event.workflow_run.event == 'push' &&
+       github.event.workflow_run.head_repository.full_name == github.repository))
+    runs-on: ubuntu-24.04
+    timeout-minutes: 31
+    environment:
+      name: production
+      url: https://ai-atlas.azca.click
+    env:
+      LIVE_URL: https://ai-atlas.azca.click
+      VERIFIED_SHA: ${{ github.event.workflow_run.head_sha }}
+      RESTORE_SHA: ${{ inputs.restore_sha }}
+    steps:
+      - uses: actions/checkout@v7.0.1
+        with:
+          ref: main
+          fetch-depth: 0
+      - name: Seleccionar el commit verificado
+        id: selection
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          set -euo pipefail
+          main_sha="$(git rev-parse HEAD)"
+          previous="$(curl -fsS --max-time 8 "$LIVE_URL/api/health" 2>/dev/null |
+            jq -r 'select(.status == "ok") | .release' || true)"
+          if [[ -n "$VERIFIED_SHA" && "$VERIFIED_SHA" != "$main_sha" ]]; then
+            echo "main avanzó. Su ejecución de CI podrá publicar la nueva versión."
+            exit 0
+          fi
+          sha="${RESTORE_SHA:-${VERIFIED_SHA:-$main_sha}}"
+          [[ "$sha" =~ ^[0-9a-f]{40}$ ]]
+          git merge-base --is-ancestor "$sha" "$main_sha"
+          if [[ -n "$RESTORE_SHA" ]]; then
+            git fetch --no-tags origin deploy/production
+            git log --first-parent --format=%s FETCH_HEAD | grep -Fx "Producción: $sha" >/dev/null
+          fi
+          gh api "repos/$GITHUB_REPOSITORY/actions/workflows/ci.yml/runs?head_sha=$sha&event=push&status=success" \
+            --jq '.total_count > 0' | grep -qx true
+          echo "sha=$sha" >> "$GITHUB_OUTPUT"
+          if [[ "$previous" =~ ^[0-9a-f]{40}$ ]] && git merge-base --is-ancestor "$previous" "$main_sha"; then
+            echo "previous=$previous" >> "$GITHUB_OUTPUT"
+          fi
+      - name: Desplegar en Dokploy y verificar
+        if: steps.selection.outputs.sha != ''
+        env:
+          TARGET_SHA: ${{ steps.selection.outputs.sha }}
+          PREVIOUS_SHA: ${{ steps.selection.outputs.previous }}
+          DOKPLOY_HOOK: ${{ secrets.DOKPLOY_DEPLOY_HOOK }}
+        run: |
+          set -euo pipefail
+          test -n "$DOKPLOY_HOOK"
+          deploy() {
+            bash scripts/promote-release.sh "$1" || return
+            curl -fsS --max-time 20 -o /dev/null -X POST "$DOKPLOY_HOOK" \
+              -H 'Content-Type: application/json' -H 'X-GitHub-Event: push' \
+              --data '{"ref":"refs/heads/deploy/production","commits":[],"head_commit":{"message":"AI Atlas CI","id":"'"$1"'"}}' || return
+            bash scripts/smoke-production.sh "$LIVE_URL" "$1"
+          }
+          if deploy "$TARGET_SHA"; then
+            printf '### Producción verificada\n\n%s · `%s`\n' "$LIVE_URL" "$TARGET_SHA" >> "$GITHUB_STEP_SUMMARY"
+            exit 0
+          fi
+          if [[ -n "$PREVIOUS_SHA" && "$PREVIOUS_SHA" != "$TARGET_SHA" ]]; then
+            echo "Restaurando el último SHA saludable."
+            deploy "$PREVIOUS_SHA"
+          fi
+          exit 1

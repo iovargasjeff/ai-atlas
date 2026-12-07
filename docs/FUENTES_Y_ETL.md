@@ -142,15 +142,19 @@ flowchart TD
 
 Registrar fecha del hecho por separado de publicación/captura, e historial de precios y benchmarks. Si una fuente deja de publicar un modelo, marcar disponibilidad según evidencia, no borrar historia. Mostrar fecha de corte en UI. Tarea diaria de detección, semanal de enriquecimiento y revisión manual de conflictos; no declarar una actualización exitosa si falló una fuente crítica.
 
+Las fichas añadidas en la Fase 6 se limitan a identificadores de repositorios oficiales revisados. El evento `hub_registered` conserva el día UTC del campo `createdAt` de Hugging Face. El catálogo lo muestra como registro del repositorio y el chat exige otro evento para responder por la fecha de lanzamiento. Se conserva el SHA observado y el enlace a esa revisión. Los permisos de acceso a pesos y la etiqueta de licencia son observaciones separadas. Una licencia `other` sin nombre específico queda sin verificar.
+
+La auditoría de GitHub conserva 14 días de reportes y listados de candidatos sin payloads. Su PostgreSQL es desechable. La publicación exige una ficha revisada y los conectores solo registran candidatos. Las fuentes habilitadas para esta auditoría conservan metadatos públicos y resúmenes propios sin copiar documentos completos. El catálogo de producción y sus políticas de retención persistente se habilitan en el VPS en la Fase 8.
+
 ## 7. CLI objetivo
 
 ```bash
-python -m app.ingestion.cli discover --source huggingface --limit 30
+python -m app.ingestion.cli discover --source huggingface --organization deepseek-ai --limit 30
 python -m app.ingestion.cli run --manifest data/seeds/sources.yaml --dry-run
 python -m app.ingestion.cli run --manifest data/seeds/sources.yaml
 python -m app.ingestion.cli review --list
-python -m app.ingestion.cli approve --candidate-id <id>
+python -m app.ingestion.cli approve --candidate-id <id> --model-slug <slug-curado>
 python -m app.knowledge.cli reindex --pending
 ```
 
-Estos comandos son contratos propuestos para implementar, no ejecutables entregados en esta carpeta. El modo dry-run no escribe datos ni genera embeddings; imprime las acciones y costos estimables. Nunca aceptar URL arbitraria enviada por usuario final.
+Los comandos de ingesta se ejecutan desde `apps/api` tras aplicar las migraciones. Allí el manifiesto por defecto es `../../data/seeds/sources.yaml`. `--dry-run` lista las fuentes habilitadas sin red, escrituras ni embeddings. Las observaciones de proveedor quedan como candidatos y la publicación exige una ficha curada del manifiesto. Para reindexar con uv, agrega el grupo `--group knowledge`. El índice inicial utiliza los resúmenes propios ya aprobados y conserva el enlace a la fuente primaria.

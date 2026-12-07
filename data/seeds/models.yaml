@@ -1,0 +1,1965 @@
+schema_version: 1
+reviewed_on: "2026-12-07"
+models:
+  - slug: "openai/gpt-1"
+    organization: "openai"
+    publisher: "OpenAI"
+    family: "gpt"
+    family_name: "GPT"
+    name: "GPT-1"
+    version: "1"
+    inputs: ["text"]
+    outputs: ["text"]
+    aliases: ["GPT-1"]
+    event:
+      event_type: "announced"
+      date: "2018-06-11"
+      precision: "day"
+      source_id: "gpt1-announcement"
+    summary: "El trabajo de GPT-1 combina preentrenamiento generativo de un Transformer en texto sin etiquetar y ajuste supervisado para tareas de comprensión."
+    license_id: null
+
+  - slug: "openai/gpt-2"
+    organization: "openai"
+    publisher: "OpenAI"
+    family: "gpt"
+    family_name: "GPT"
+    name: "GPT-2"
+    version: "2"
+    inputs: ["text"]
+    outputs: ["text"]
+    aliases: ["GPT-2"]
+    event:
+      event_type: "announced"
+      date: "2019-02-14"
+      precision: "day"
+      source_id: "gpt2-announcement"
+    summary: "OpenAI presentó GPT-2 como un modelo de lenguaje autorregresivo entrenado para predecir el siguiente token a partir del contexto."
+    license_id: null
+
+  - slug: "openai/gpt-3"
+    organization: "openai"
+    publisher: "OpenAI"
+    family: "gpt"
+    family_name: "GPT"
+    name: "GPT-3"
+    version: "3"
+    inputs: ["text"]
+    outputs: ["text"]
+    aliases: ["GPT-3"]
+    event:
+      event_type: "published"
+      date: "2020-05-28"
+      precision: "day"
+      source_id: "gpt3-paper"
+    summary: "El artículo de GPT-3 estudia cómo un modelo autorregresivo aprende tareas mediante ejemplos incluidos en la entrada, sin ajustar los pesos por tarea."
+    license_id: null
+
+  - slug: "google/bert"
+    organization: "google"
+    publisher: "Google"
+    family: "bert"
+    family_name: "BERT"
+    name: "BERT"
+    version: "original"
+    inputs: ["text"]
+    outputs: ["text"]
+    aliases: ["BERT"]
+    event:
+      event_type: "published"
+      date: "2018-10-11"
+      precision: "day"
+      source_id: "bert-paper"
+    summary: "BERT aplica preentrenamiento bidireccional para producir representaciones contextuales de texto que se adaptan a tareas de comprensión."
+    license_id: "Apache-2.0"
+    license_source_id: "bert-code"
+
+  - slug: "deepseek/deepseek-r1"
+    organization: "deepseek"
+    publisher: "DeepSeek"
+    family: "deepseek-r"
+    family_name: "DeepSeek R"
+    name: "DeepSeek-R1"
+    version: "r1"
+    inputs: ["text"]
+    outputs: ["text"]
+    aliases: ["DeepSeek-R1"]
+    event:
+      event_type: "released"
+      date: "2025-01-20"
+      precision: "day"
+      source_id: "deepseek-r1-release"
+    summary: "DeepSeek-R1 es un modelo de texto centrado en razonamiento. Su entrenamiento posterior combina datos de arranque en frío con aprendizaje por refuerzo."
+    license_id: "MIT"
+    license_source_id: "deepseek-r1-release"
+
+  - slug: "openai/dall-e"
+    organization: "openai"
+    publisher: "OpenAI"
+    family: "dall-e"
+    family_name: "DALL·E"
+    name: "DALL·E"
+    version: "1"
+    inputs: ["text"]
+    outputs: ["image"]
+    aliases: ["DALL·E"]
+    event:
+      event_type: "announced"
+      date: "2021-01-05"
+      precision: "day"
+      source_id: "dalle-announcement"
+    summary: "El primer DALL·E genera imágenes a partir de descripciones textuales y estudia la composición de conceptos en la imagen resultante."
+    license_id: null
+
+  - slug: "openai/dall-e-2"
+    organization: "openai"
+    publisher: "OpenAI"
+    family: "dall-e"
+    family_name: "DALL·E"
+    name: "DALL·E 2"
+    version: "2"
+    inputs: ["text"]
+    outputs: ["image"]
+    aliases: ["DALL·E 2"]
+    event:
+      event_type: "published"
+      date: "2022-04-13"
+      precision: "day"
+      source_id: "dalle2-paper"
+    summary: "El trabajo que describe DALL·E 2 genera imágenes condicionadas por texto mediante una representación intermedia que usa el espacio latente de CLIP."
+    license_id: null
+
+  - slug: "stabilityai/sdxl-1.0-base"
+    organization: "stabilityai"
+    publisher: "Stability AI"
+    family: "sdxl"
+    family_name: "SDXL"
+    name: "SDXL 1.0 Base"
+    version: "1.0"
+    variant: "base"
+    inputs: ["text"]
+    outputs: ["image"]
+    aliases: ["SDXL 1.0 Base"]
+    event:
+      event_type: "released"
+      date: "2023-07-26"
+      precision: "day"
+      source_id: "sdxl-release"
+    summary: "SDXL 1.0 incluye un modelo base de generación de imágenes que se puede utilizar sin el refinador previsto para la segunda etapa."
+    license_id: "CreativeML Open RAIL++-M"
+    license_source_id: "sdxl-release"
+
+  - slug: "bfl/flux.1-schnell"
+    organization: "bfl"
+    publisher: "Black Forest Labs"
+    family: "flux"
+    family_name: "FLUX"
+    name: "FLUX.1 [schnell]"
+    version: "1"
+    variant: "schnell"
+    inputs: ["text"]
+    outputs: ["image"]
+    aliases: ["FLUX.1 [schnell]"]
+    event:
+      event_type: "released"
+      date: "2024-08-01"
+      precision: "day"
+      source_id: "flux-release"
+    summary: "FLUX.1 [schnell] es la variante de generación de imágenes de FLUX.1 orientada a inferencia con pocos pasos."
+    license_id: "Apache-2.0"
+    license_source_id: "flux-release"
+
+  - slug: "bfl/flux.1-dev"
+    organization: "bfl"
+    publisher: "Black Forest Labs"
+    family: "flux"
+    family_name: "FLUX"
+    name: "FLUX.1 [dev]"
+    version: "1"
+    variant: "dev"
+    inputs: ["text"]
+    outputs: ["image"]
+    aliases: ["FLUX.1 [dev]"]
+    event:
+      event_type: "released"
+      date: "2024-08-01"
+      precision: "day"
+      source_id: "flux-release"
+    summary: "FLUX.1 [dev] es una variante de texto a imagen destilada desde FLUX.1 [pro]. Sus pesos se ofrecen bajo condiciones no comerciales."
+    license_id: "FLUX.1 [dev] Non-Commercial License"
+    license_source_id: "flux-license"
+
+  - slug: "openai/sora"
+    organization: "openai"
+    publisher: "OpenAI"
+    family: "sora"
+    family_name: "Sora"
+    name: "Sora"
+    version: "research"
+    inputs: ["text"]
+    outputs: ["video"]
+    aliases: ["Sora"]
+    event:
+      event_type: "announced"
+      date: "2024-02-15"
+      precision: "day"
+      source_id: "sora-report"
+    summary: "El informe de Sora de febrero de 2024 describe un modelo de difusión con Transformer que trabaja con parches espaciotemporales de latentes visuales."
+    license_id: null
+
+  - slug: "openai/sora-turbo"
+    organization: "openai"
+    publisher: "OpenAI"
+    family: "sora"
+    family_name: "Sora"
+    name: "Sora Turbo"
+    version: "turbo"
+    inputs: ["text"]
+    outputs: ["video"]
+    aliases: ["Sora Turbo"]
+    event:
+      event_type: "released"
+      date: "2024-12-09"
+      precision: "day"
+      source_id: "sora-turbo-release"
+    summary: "Sora Turbo es la versión de video que OpenAI lanzó como producto en diciembre de 2024. Su anuncio la distingue explícitamente de la vista previa de febrero."
+    license_id: null
+
+  - slug: "tencent/hunyuanvideo"
+    organization: "tencent"
+    publisher: "Tencent"
+    family: "hunyuanvideo"
+    family_name: "HunyuanVideo"
+    name: "HunyuanVideo"
+    version: "original"
+    inputs: ["text"]
+    outputs: ["video"]
+    aliases: ["HunyuanVideo"]
+    event:
+      event_type: "released"
+      date: "2024-12-03"
+      precision: "day"
+      source_id: "hunyuan-release"
+    summary: "El primer HunyuanVideo genera video desde texto. Tencent publicó el código de inferencia y los pesos de esta versión."
+    license_id: "tencent-hunyuan-community"
+    license_source_id: "hunyuan-card"
+
+  - slug: "wan/wan2.1-t2v-1.3b"
+    organization: "wan"
+    publisher: "Wan"
+    family: "wan"
+    family_name: "Wan"
+    name: "Wan2.1 T2V 1.3B"
+    version: "2.1"
+    variant: "t2v-1.3b"
+    inputs: ["text"]
+    outputs: ["video"]
+    aliases: ["Wan2.1 T2V 1.3B"]
+    event:
+      event_type: "released"
+      date: "2025-02-25"
+      precision: "day"
+      source_id: "wan21-release"
+    summary: "Wan2.1 T2V 1.3B es el menor de los dos checkpoints de texto a video del lanzamiento inicial de Wan2.1."
+    license_id: "Apache-2.0"
+    license_source_id: "wan21-13-card"
+
+  - slug: "wan/wan2.1-t2v-14b"
+    organization: "wan"
+    publisher: "Wan"
+    family: "wan"
+    family_name: "Wan"
+    name: "Wan2.1 T2V 14B"
+    version: "2.1"
+    variant: "t2v-14b"
+    inputs: ["text"]
+    outputs: ["video"]
+    aliases: ["Wan2.1 T2V 14B"]
+    event:
+      event_type: "released"
+      date: "2025-02-25"
+      precision: "day"
+      source_id: "wan21-release"
+    summary: "Wan2.1 T2V 14B es el checkpoint de texto a video con mayor número de parámetros entre las variantes T2V del lanzamiento de Wan2.1."
+    license_id: "Apache-2.0"
+    license_source_id: "wan21-14-card"
+
+  - slug: "openai/instructgpt"
+    organization: "openai"
+    publisher: "OpenAI"
+    family: "gpt"
+    family_name: "GPT"
+    name: "InstructGPT"
+    version: "instructgpt"
+    inputs: ["text"]
+    outputs: ["text"]
+    aliases: ["InstructGPT"]
+    event:
+      event_type: "published"
+      date: "2022-03-04"
+      precision: "day"
+      source_id: "instructgpt-paper"
+    summary: "InstructGPT ajusta modelos de lenguaje con demostraciones y preferencias humanas para mejorar el seguimiento de instrucciones."
+    license_id: null
+
+  - slug: "openai/gpt-4"
+    organization: "openai"
+    publisher: "OpenAI"
+    family: "gpt"
+    family_name: "GPT"
+    name: "GPT-4"
+    version: "4"
+    inputs: ["text","image"]
+    outputs: ["text"]
+    aliases: ["GPT-4"]
+    event:
+      event_type: "announced"
+      date: "2023-03-14"
+      precision: "day"
+      source_id: "gpt4-announcement"
+    summary: "GPT-4 se presentó como un modelo multimodal que acepta entradas de imagen y texto y produce texto."
+    license_id: null
+
+  - slug: "openai/gpt-4o"
+    organization: "openai"
+    publisher: "OpenAI"
+    family: "gpt"
+    family_name: "GPT"
+    name: "GPT-4o"
+    version: "4o"
+    inputs: ["text","image"]
+    outputs: ["text"]
+    aliases: ["GPT-4o"]
+    event:
+      event_type: "announced"
+      date: "2024-05-13"
+      precision: "day"
+      source_id: "gpt4o-announcement"
+    summary: "GPT-4o fue presentado como un modelo que procesa modalidades múltiples dentro de una misma red. Esta ficha de texto registra su anuncio original."
+    license_id: null
+
+  - slug: "openai/o1-preview"
+    organization: "openai"
+    publisher: "OpenAI"
+    family: "o1"
+    family_name: "OpenAI o1"
+    name: "OpenAI o1-preview"
+    version: "preview"
+    inputs: ["text"]
+    outputs: ["text"]
+    aliases: ["OpenAI o1-preview"]
+    event:
+      event_type: "released"
+      date: "2024-09-12"
+      precision: "day"
+      source_id: "o1-preview-release"
+    summary: "OpenAI o1-preview fue una versión preliminar de la serie o1, enfocada en dedicar más cómputo durante la inferencia para tareas de razonamiento."
+    license_id: null
+
+  - slug: "deepseek/deepseek-r1-zero"
+    organization: "deepseek"
+    publisher: "DeepSeek"
+    family: "deepseek-r"
+    family_name: "DeepSeek R"
+    name: "DeepSeek-R1-Zero"
+    version: "r1"
+    variant: "zero"
+    inputs: ["text"]
+    outputs: ["text"]
+    aliases: ["DeepSeek-R1-Zero"]
+    event:
+      event_type: "released"
+      date: "2025-01-20"
+      precision: "day"
+      source_id: "deepseek-r1-release"
+    summary: "DeepSeek-R1-Zero aplica aprendizaje por refuerzo a un modelo base sin una etapa inicial de ajuste supervisado."
+    license_id: "MIT"
+    license_source_id: "deepseek-r1-code"
+
+  - slug: "bfl/flux.1-pro"
+    organization: "bfl"
+    publisher: "Black Forest Labs"
+    family: "flux"
+    family_name: "FLUX"
+    name: "FLUX.1 [pro]"
+    version: "1"
+    variant: "pro"
+    inputs: ["text"]
+    outputs: ["image"]
+    aliases: ["FLUX.1 [pro]"]
+    event:
+      event_type: "released"
+      date: "2024-08-01"
+      precision: "day"
+      source_id: "flux-release"
+    summary: "FLUX.1 [pro] es una variante de generación de imágenes a la cual el anuncio original ofrece acceso mediante API."
+    license_id: null
+
+  - slug: "bfl/flux1.1-pro"
+    organization: "bfl"
+    publisher: "Black Forest Labs"
+    family: "flux"
+    family_name: "FLUX"
+    name: "FLUX1.1 [pro]"
+    version: "1.1"
+    variant: "pro"
+    inputs: ["text"]
+    outputs: ["image"]
+    aliases: ["FLUX1.1 [pro]"]
+    event:
+      event_type: "released"
+      date: "2024-10-02"
+      precision: "day"
+      source_id: "flux11-release"
+    summary: "FLUX1.1 [pro] es una revisión de la variante Pro de generación de imágenes. Su presentación coincidió con el anuncio de la API de BFL."
+    license_id: null
+
+  - slug: "bfl/flux.1-fill-dev"
+    organization: "bfl"
+    publisher: "Black Forest Labs"
+    family: "flux"
+    family_name: "FLUX"
+    name: "FLUX.1 Fill [dev]"
+    version: "1"
+    variant: "fill-dev"
+    inputs: ["image","text"]
+    outputs: ["image"]
+    aliases: ["FLUX.1 Fill [dev]"]
+    event:
+      event_type: "announced"
+      date: "2024-11-01"
+      precision: "day"
+      source_id: "flux-tools"
+    summary: "FLUX.1 Fill [dev] rellena regiones de una imagen o extiende sus bordes mediante generación condicionada por las áreas proporcionadas."
+    license_id: "FLUX.1 [dev] Non-Commercial License"
+    license_source_id: "flux-license"
+
+  - slug: "bfl/flux.1-redux-dev"
+    organization: "bfl"
+    publisher: "Black Forest Labs"
+    family: "flux"
+    family_name: "FLUX"
+    name: "FLUX.1 Redux [dev]"
+    version: "1"
+    variant: "redux-dev"
+    inputs: ["image"]
+    outputs: ["image"]
+    aliases: ["FLUX.1 Redux [dev]"]
+    event:
+      event_type: "announced"
+      date: "2024-11-01"
+      precision: "day"
+      source_id: "flux-tools"
+    summary: "FLUX.1 Redux [dev] es un adaptador para producir variaciones de una imagen usando esa imagen como referencia."
+    license_id: "FLUX.1 [dev] Non-Commercial License"
+    license_source_id: "flux-license"
+
+  - slug: "bfl/flux.1-kontext-dev"
+    organization: "bfl"
+    publisher: "Black Forest Labs"
+    family: "flux"
+    family_name: "FLUX"
+    name: "FLUX.1 Kontext [dev]"
+    version: "1"
+    variant: "kontext-dev"
+    inputs: ["image","text"]
+    outputs: ["image"]
+    aliases: ["FLUX.1 Kontext [dev]"]
+    event:
+      event_type: "released"
+      date: "2025-06-26"
+      precision: "day"
+      source_id: "flux-kontext-release"
+    summary: "FLUX.1 Kontext [dev] edita imágenes mediante instrucciones de texto y puede ejecutarse con los pesos publicados."
+    license_id: "FLUX.1 [dev] Non-Commercial License"
+    license_source_id: "flux-license"
+
+  - slug: "tencent/hunyuanvideo-i2v"
+    organization: "tencent"
+    publisher: "Tencent"
+    family: "hunyuanvideo"
+    family_name: "HunyuanVideo"
+    name: "HunyuanVideo-I2V"
+    version: "original"
+    variant: "i2v"
+    inputs: ["image","text"]
+    outputs: ["video"]
+    aliases: ["HunyuanVideo-I2V"]
+    event:
+      event_type: "released"
+      date: "2025-03-06"
+      precision: "day"
+      source_id: "hunyuan-release"
+    summary: "HunyuanVideo-I2V se basa en HunyuanVideo y usa una imagen como condición para generar video."
+    license_id: "tencent-hunyuan-community"
+    license_source_id: "hunyuan-i2v-card"
+
+  - slug: "tencent/hunyuanvideo-1.5"
+    organization: "tencent"
+    publisher: "Tencent"
+    family: "hunyuanvideo"
+    family_name: "HunyuanVideo"
+    name: "HunyuanVideo-1.5"
+    version: "1.5"
+    inputs: ["text","image"]
+    outputs: ["video"]
+    aliases: ["HunyuanVideo-1.5"]
+    event:
+      event_type: "released"
+      date: "2025-11-21"
+      precision: "day"
+      source_id: "hunyuan-release"
+    summary: "HunyuanVideo-1.5 es una generación de modelos de video que incluye tareas de texto a video e imagen a video."
+    license_id: null
+
+  - slug: "openai/sora-2"
+    organization: "openai"
+    publisher: "OpenAI"
+    family: "sora"
+    family_name: "Sora"
+    name: "Sora 2"
+    version: "2"
+    inputs: ["text"]
+    outputs: ["video"]
+    aliases: ["Sora 2"]
+    event:
+      event_type: "announced"
+      date: "2025-09-30"
+      precision: "day"
+      source_id: "sora2-announcement"
+    summary: "Sora 2 incorpora generación de video y audio sincronizado en su anuncio de septiembre de 2025. Esta ficha registra la modalidad de video."
+    license_id: null
+
+  - slug: "wan/wan2.1-i2v-14b-480p"
+    organization: "wan"
+    publisher: "Wan"
+    family: "wan"
+    family_name: "Wan"
+    name: "Wan2.1 I2V 14B 480P"
+    version: "2.1"
+    variant: "i2v-14b-480p"
+    inputs: ["image","text"]
+    outputs: ["video"]
+    aliases: ["Wan2.1 I2V 14B 480P"]
+    event:
+      event_type: "released"
+      date: "2025-02-25"
+      precision: "day"
+      source_id: "wan21-release"
+    summary: "Wan2.1 I2V 14B 480P toma una imagen inicial y genera video en la variante orientada a 480p."
+    license_id: "Apache-2.0"
+    license_source_id: "wan21-i2v480-card"
+
+  - slug: "wan/wan2.1-i2v-14b-720p"
+    organization: "wan"
+    publisher: "Wan"
+    family: "wan"
+    family_name: "Wan"
+    name: "Wan2.1 I2V 14B 720P"
+    version: "2.1"
+    variant: "i2v-14b-720p"
+    inputs: ["image","text"]
+    outputs: ["video"]
+    aliases: ["Wan2.1 I2V 14B 720P"]
+    event:
+      event_type: "released"
+      date: "2025-02-25"
+      precision: "day"
+      source_id: "wan21-release"
+    summary: "Wan2.1 I2V 14B 720P es la variante con resolución objetivo de 720p para generación de video condicionada por imagen."
+    license_id: "Apache-2.0"
+    license_source_id: "wan21-i2v720-card"
+
+  - slug: "qwen/qwen2.5-0.5b"
+    organization: "qwen"
+    publisher: "Qwen"
+    family: "qwen2.5"
+    family_name: "Qwen2.5"
+    name: "Qwen2.5-0.5B"
+    version: "Qwen2.5-0.5B"
+    inputs: ["text"]
+    outputs: ["text"]
+    aliases: ["Qwen2.5-0.5B"]
+    event:
+      event_type: "hub_registered"
+      date: "2024-09-15"
+      precision: "day"
+      source_id: "hub-qwen-qwen2.5-0.5b"
+    summary: "El repositorio oficial Qwen/Qwen2.5-0.5B documenta este checkpoint de generación de texto."
+    license_id: "Apache-2.0"
+    license_source_id: "hub-qwen-qwen2.5-0.5b"
+    weights_access: "public"
+
+  - slug: "qwen/qwen2.5-0.5b-instruct"
+    organization: "qwen"
+    publisher: "Qwen"
+    family: "qwen2.5"
+    family_name: "Qwen2.5"
+    name: "Qwen2.5-0.5B-Instruct"
+    version: "Qwen2.5-0.5B-Instruct"
+    inputs: ["text"]
+    outputs: ["text"]
+    aliases: ["Qwen2.5-0.5B-Instruct"]
+    event:
+      event_type: "hub_registered"
+      date: "2024-09-16"
+      precision: "day"
+      source_id: "hub-qwen-qwen2.5-0.5b-instruct"
+    summary: "El repositorio oficial Qwen/Qwen2.5-0.5B-Instruct documenta este checkpoint de generación de texto."
+    license_id: "Apache-2.0"
+    license_source_id: "hub-qwen-qwen2.5-0.5b-instruct"
+    weights_access: "public"
+
+  - slug: "qwen/qwen2.5-1.5b"
+    organization: "qwen"
+    publisher: "Qwen"
+    family: "qwen2.5"
+    family_name: "Qwen2.5"
+    name: "Qwen2.5-1.5B"
+    version: "Qwen2.5-1.5B"
+    inputs: ["text"]
+    outputs: ["text"]
+    aliases: ["Qwen2.5-1.5B"]
+    event:
+      event_type: "hub_registered"
+      date: "2024-09-15"
+      precision: "day"
+      source_id: "hub-qwen-qwen2.5-1.5b"
+    summary: "El repositorio oficial Qwen/Qwen2.5-1.5B documenta este checkpoint de generación de texto."
+    license_id: "Apache-2.0"
+    license_source_id: "hub-qwen-qwen2.5-1.5b"
+    weights_access: "public"
+
+  - slug: "qwen/qwen2.5-1.5b-instruct"
+    organization: "qwen"
+    publisher: "Qwen"
+    family: "qwen2.5"
+    family_name: "Qwen2.5"
+    name: "Qwen2.5-1.5B-Instruct"
+    version: "Qwen2.5-1.5B-Instruct"
+    inputs: ["text"]
+    outputs: ["text"]
+    aliases: ["Qwen2.5-1.5B-Instruct"]
+    event:
+      event_type: "hub_registered"
+      date: "2024-09-17"
+      precision: "day"
+      source_id: "hub-qwen-qwen2.5-1.5b-instruct"
+    summary: "El repositorio oficial Qwen/Qwen2.5-1.5B-Instruct documenta este checkpoint de generación de texto."
+    license_id: "Apache-2.0"
+    license_source_id: "hub-qwen-qwen2.5-1.5b-instruct"
+    weights_access: "public"
+
+  - slug: "qwen/qwen2.5-3b"
+    organization: "qwen"
+    publisher: "Qwen"
+    family: "qwen2.5"
+    family_name: "Qwen2.5"
+    name: "Qwen2.5-3B"
+    version: "Qwen2.5-3B"
+    inputs: ["text"]
+    outputs: ["text"]
+    aliases: ["Qwen2.5-3B"]
+    event:
+      event_type: "hub_registered"
+      date: "2024-09-15"
+      precision: "day"
+      source_id: "hub-qwen-qwen2.5-3b"
+    summary: "El repositorio oficial Qwen/Qwen2.5-3B documenta este checkpoint de generación de texto."
+    license_id: "qwen-research"
+    license_source_id: "hub-qwen-qwen2.5-3b"
+    weights_access: "public"
+
+  - slug: "qwen/qwen2.5-3b-instruct"
+    organization: "qwen"
+    publisher: "Qwen"
+    family: "qwen2.5"
+    family_name: "Qwen2.5"
+    name: "Qwen2.5-3B-Instruct"
+    version: "Qwen2.5-3B-Instruct"
+    inputs: ["text"]
+    outputs: ["text"]
+    aliases: ["Qwen2.5-3B-Instruct"]
+    event:
+      event_type: "hub_registered"
+      date: "2024-09-17"
+      precision: "day"
+      source_id: "hub-qwen-qwen2.5-3b-instruct"
+    summary: "El repositorio oficial Qwen/Qwen2.5-3B-Instruct documenta este checkpoint de generación de texto."
+    license_id: "qwen-research"
+    license_source_id: "hub-qwen-qwen2.5-3b-instruct"
+    weights_access: "public"
+
+  - slug: "qwen/qwen2.5-7b"
+    organization: "qwen"
+    publisher: "Qwen"
+    family: "qwen2.5"
+    family_name: "Qwen2.5"
+    name: "Qwen2.5-7B"
+    version: "Qwen2.5-7B"
+    inputs: ["text"]
+    outputs: ["text"]
+    aliases: ["Qwen2.5-7B"]
+    event:
+      event_type: "hub_registered"
+      date: "2024-09-15"
+      precision: "day"
+      source_id: "hub-qwen-qwen2.5-7b"
+    summary: "El repositorio oficial Qwen/Qwen2.5-7B documenta este checkpoint de generación de texto."
+    license_id: "Apache-2.0"
+    license_source_id: "hub-qwen-qwen2.5-7b"
+    weights_access: "public"
+
+  - slug: "qwen/qwen2.5-7b-instruct"
+    organization: "qwen"
+    publisher: "Qwen"
+    family: "qwen2.5"
+    family_name: "Qwen2.5"
+    name: "Qwen2.5-7B-Instruct"
+    version: "Qwen2.5-7B-Instruct"
+    inputs: ["text"]
+    outputs: ["text"]
+    aliases: ["Qwen2.5-7B-Instruct"]
+    event:
+      event_type: "hub_registered"
+      date: "2024-09-16"
+      precision: "day"
+      source_id: "hub-qwen-qwen2.5-7b-instruct"
+    summary: "El repositorio oficial Qwen/Qwen2.5-7B-Instruct documenta este checkpoint de generación de texto."
+    license_id: "Apache-2.0"
+    license_source_id: "hub-qwen-qwen2.5-7b-instruct"
+    weights_access: "public"
+
+  - slug: "qwen/qwen2.5-14b"
+    organization: "qwen"
+    publisher: "Qwen"
+    family: "qwen2.5"
+    family_name: "Qwen2.5"
+    name: "Qwen2.5-14B"
+    version: "Qwen2.5-14B"
+    inputs: ["text"]
+    outputs: ["text"]
+    aliases: ["Qwen2.5-14B"]
+    event:
+      event_type: "hub_registered"
+      date: "2024-09-15"
+      precision: "day"
+      source_id: "hub-qwen-qwen2.5-14b"
+    summary: "El repositorio oficial Qwen/Qwen2.5-14B documenta este checkpoint de generación de texto."
+    license_id: "Apache-2.0"
+    license_source_id: "hub-qwen-qwen2.5-14b"
+    weights_access: "public"
+
+  - slug: "qwen/qwen2.5-14b-instruct"
+    organization: "qwen"
+    publisher: "Qwen"
+    family: "qwen2.5"
+    family_name: "Qwen2.5"
+    name: "Qwen2.5-14B-Instruct"
+    version: "Qwen2.5-14B-Instruct"
+    inputs: ["text"]
+    outputs: ["text"]
+    aliases: ["Qwen2.5-14B-Instruct"]
+    event:
+      event_type: "hub_registered"
+      date: "2024-09-16"
+      precision: "day"
+      source_id: "hub-qwen-qwen2.5-14b-instruct"
+    summary: "El repositorio oficial Qwen/Qwen2.5-14B-Instruct documenta este checkpoint de generación de texto."
+    license_id: "Apache-2.0"
+    license_source_id: "hub-qwen-qwen2.5-14b-instruct"
+    weights_access: "public"
+
+  - slug: "qwen/qwen2.5-32b"
+    organization: "qwen"
+    publisher: "Qwen"
+    family: "qwen2.5"
+    family_name: "Qwen2.5"
+    name: "Qwen2.5-32B"
+    version: "Qwen2.5-32B"
+    inputs: ["text"]
+    outputs: ["text"]
+    aliases: ["Qwen2.5-32B"]
+    event:
+      event_type: "hub_registered"
+      date: "2024-09-15"
+      precision: "day"
+      source_id: "hub-qwen-qwen2.5-32b"
+    summary: "El repositorio oficial Qwen/Qwen2.5-32B documenta este checkpoint de generación de texto."
+    license_id: "Apache-2.0"
+    license_source_id: "hub-qwen-qwen2.5-32b"
+    weights_access: "public"
+
+  - slug: "qwen/qwen2.5-32b-instruct"
+    organization: "qwen"
+    publisher: "Qwen"
+    family: "qwen2.5"
+    family_name: "Qwen2.5"
+    name: "Qwen2.5-32B-Instruct"
+    version: "Qwen2.5-32B-Instruct"
+    inputs: ["text"]
+    outputs: ["text"]
+    aliases: ["Qwen2.5-32B-Instruct"]
+    event:
+      event_type: "hub_registered"
+      date: "2024-09-17"
+      precision: "day"
+      source_id: "hub-qwen-qwen2.5-32b-instruct"
+    summary: "El repositorio oficial Qwen/Qwen2.5-32B-Instruct documenta este checkpoint de generación de texto."
+    license_id: "Apache-2.0"
+    license_source_id: "hub-qwen-qwen2.5-32b-instruct"
+    weights_access: "public"
+
+  - slug: "qwen/qwen2.5-72b"
+    organization: "qwen"
+    publisher: "Qwen"
+    family: "qwen2.5"
+    family_name: "Qwen2.5"
+    name: "Qwen2.5-72B"
+    version: "Qwen2.5-72B"
+    inputs: ["text"]
+    outputs: ["text"]
+    aliases: ["Qwen2.5-72B"]
+    event:
+      event_type: "hub_registered"
+      date: "2024-09-15"
+      precision: "day"
+      source_id: "hub-qwen-qwen2.5-72b"
+    summary: "El repositorio oficial Qwen/Qwen2.5-72B documenta este checkpoint de generación de texto."
+    license_id: "qwen"
+    license_source_id: "hub-qwen-qwen2.5-72b"
+    weights_access: "public"
+
+  - slug: "qwen/qwen2.5-72b-instruct"
+    organization: "qwen"
+    publisher: "Qwen"
+    family: "qwen2.5"
+    family_name: "Qwen2.5"
+    name: "Qwen2.5-72B-Instruct"
+    version: "Qwen2.5-72B-Instruct"
+    inputs: ["text"]
+    outputs: ["text"]
+    aliases: ["Qwen2.5-72B-Instruct"]
+    event:
+      event_type: "hub_registered"
+      date: "2024-09-16"
+      precision: "day"
+      source_id: "hub-qwen-qwen2.5-72b-instruct"
+    summary: "El repositorio oficial Qwen/Qwen2.5-72B-Instruct documenta este checkpoint de generación de texto."
+    license_id: "qwen"
+    license_source_id: "hub-qwen-qwen2.5-72b-instruct"
+    weights_access: "public"
+
+  - slug: "qwen/qwen2.5-coder-0.5b"
+    organization: "qwen"
+    publisher: "Qwen"
+    family: "qwen2.5-coder"
+    family_name: "Qwen2.5 Coder"
+    name: "Qwen2.5-Coder-0.5B"
+    version: "Qwen2.5-Coder-0.5B"
+    inputs: ["text"]
+    outputs: ["text"]
+    aliases: ["Qwen2.5-Coder-0.5B"]
+    event:
+      event_type: "hub_registered"
+      date: "2024-11-08"
+      precision: "day"
+      source_id: "hub-qwen-qwen2.5-coder-0.5b"
+    summary: "El repositorio oficial Qwen/Qwen2.5-Coder-0.5B documenta este checkpoint de generación de texto."
+    license_id: "Apache-2.0"
+    license_source_id: "hub-qwen-qwen2.5-coder-0.5b"
+    weights_access: "public"
+
+  - slug: "qwen/qwen2.5-coder-0.5b-instruct"
+    organization: "qwen"
+    publisher: "Qwen"
+    family: "qwen2.5-coder"
+    family_name: "Qwen2.5 Coder"
+    name: "Qwen2.5-Coder-0.5B-Instruct"
+    version: "Qwen2.5-Coder-0.5B-Instruct"
+    inputs: ["text"]
+    outputs: ["text"]
+    aliases: ["Qwen2.5-Coder-0.5B-Instruct"]
+    event:
+      event_type: "hub_registered"
+      date: "2024-11-06"
+      precision: "day"
+      source_id: "hub-qwen-qwen2.5-coder-0.5b-instruct"
+    summary: "El repositorio oficial Qwen/Qwen2.5-Coder-0.5B-Instruct documenta este checkpoint de generación de texto."
+    license_id: "Apache-2.0"
+    license_source_id: "hub-qwen-qwen2.5-coder-0.5b-instruct"
+    weights_access: "public"
+
+  - slug: "qwen/qwen2.5-coder-1.5b"
+    organization: "qwen"
+    publisher: "Qwen"
+    family: "qwen2.5-coder"
+    family_name: "Qwen2.5 Coder"
+    name: "Qwen2.5-Coder-1.5B"
+    version: "Qwen2.5-Coder-1.5B"
+    inputs: ["text"]
+    outputs: ["text"]
+    aliases: ["Qwen2.5-Coder-1.5B"]
+    event:
+      event_type: "hub_registered"
+      date: "2024-09-18"
+      precision: "day"
+      source_id: "hub-qwen-qwen2.5-coder-1.5b"
+    summary: "El repositorio oficial Qwen/Qwen2.5-Coder-1.5B documenta este checkpoint de generación de texto."
+    license_id: "Apache-2.0"
+    license_source_id: "hub-qwen-qwen2.5-coder-1.5b"
+    weights_access: "public"
+
+  - slug: "qwen/qwen2.5-coder-1.5b-instruct"
+    organization: "qwen"
+    publisher: "Qwen"
+    family: "qwen2.5-coder"
+    family_name: "Qwen2.5 Coder"
+    name: "Qwen2.5-Coder-1.5B-Instruct"
+    version: "Qwen2.5-Coder-1.5B-Instruct"
+    inputs: ["text"]
+    outputs: ["text"]
+    aliases: ["Qwen2.5-Coder-1.5B-Instruct"]
+    event:
+      event_type: "hub_registered"
+      date: "2024-09-18"
+      precision: "day"
+      source_id: "hub-qwen-qwen2.5-coder-1.5b-instruct"
+    summary: "El repositorio oficial Qwen/Qwen2.5-Coder-1.5B-Instruct documenta este checkpoint de generación de texto."
+    license_id: "Apache-2.0"
+    license_source_id: "hub-qwen-qwen2.5-coder-1.5b-instruct"
+    weights_access: "public"
+
+  - slug: "qwen/qwen2.5-coder-3b"
+    organization: "qwen"
+    publisher: "Qwen"
+    family: "qwen2.5-coder"
+    family_name: "Qwen2.5 Coder"
+    name: "Qwen2.5-Coder-3B"
+    version: "Qwen2.5-Coder-3B"
+    inputs: ["text"]
+    outputs: ["text"]
+    aliases: ["Qwen2.5-Coder-3B"]
+    event:
+      event_type: "hub_registered"
+      date: "2024-11-08"
+      precision: "day"
+      source_id: "hub-qwen-qwen2.5-coder-3b"
+    summary: "El repositorio oficial Qwen/Qwen2.5-Coder-3B documenta este checkpoint de generación de texto."
+    license_id: "qwen-research"
+    license_source_id: "hub-qwen-qwen2.5-coder-3b"
+    weights_access: "public"
+
+  - slug: "qwen/qwen2.5-coder-3b-instruct"
+    organization: "qwen"
+    publisher: "Qwen"
+    family: "qwen2.5-coder"
+    family_name: "Qwen2.5 Coder"
+    name: "Qwen2.5-Coder-3B-Instruct"
+    version: "Qwen2.5-Coder-3B-Instruct"
+    inputs: ["text"]
+    outputs: ["text"]
+    aliases: ["Qwen2.5-Coder-3B-Instruct"]
+    event:
+      event_type: "hub_registered"
+      date: "2024-11-06"
+      precision: "day"
+      source_id: "hub-qwen-qwen2.5-coder-3b-instruct"
+    summary: "El repositorio oficial Qwen/Qwen2.5-Coder-3B-Instruct documenta este checkpoint de generación de texto."
+    license_id: "qwen-research"
+    license_source_id: "hub-qwen-qwen2.5-coder-3b-instruct"
+    weights_access: "public"
+
+  - slug: "qwen/qwen2.5-coder-7b"
+    organization: "qwen"
+    publisher: "Qwen"
+    family: "qwen2.5-coder"
+    family_name: "Qwen2.5 Coder"
+    name: "Qwen2.5-Coder-7B"
+    version: "Qwen2.5-Coder-7B"
+    inputs: ["text"]
+    outputs: ["text"]
+    aliases: ["Qwen2.5-Coder-7B"]
+    event:
+      event_type: "hub_registered"
+      date: "2024-09-16"
+      precision: "day"
+      source_id: "hub-qwen-qwen2.5-coder-7b"
+    summary: "El repositorio oficial Qwen/Qwen2.5-Coder-7B documenta este checkpoint de generación de texto."
+    license_id: "Apache-2.0"
+    license_source_id: "hub-qwen-qwen2.5-coder-7b"
+    weights_access: "public"
+
+  - slug: "qwen/qwen2.5-coder-7b-instruct"
+    organization: "qwen"
+    publisher: "Qwen"
+    family: "qwen2.5-coder"
+    family_name: "Qwen2.5 Coder"
+    name: "Qwen2.5-Coder-7B-Instruct"
+    version: "Qwen2.5-Coder-7B-Instruct"
+    inputs: ["text"]
+    outputs: ["text"]
+    aliases: ["Qwen2.5-Coder-7B-Instruct"]
+    event:
+      event_type: "hub_registered"
+      date: "2024-09-17"
+      precision: "day"
+      source_id: "hub-qwen-qwen2.5-coder-7b-instruct"
+    summary: "El repositorio oficial Qwen/Qwen2.5-Coder-7B-Instruct documenta este checkpoint de generación de texto."
+    license_id: "Apache-2.0"
+    license_source_id: "hub-qwen-qwen2.5-coder-7b-instruct"
+    weights_access: "public"
+
+  - slug: "qwen/qwen2.5-coder-14b"
+    organization: "qwen"
+    publisher: "Qwen"
+    family: "qwen2.5-coder"
+    family_name: "Qwen2.5 Coder"
+    name: "Qwen2.5-Coder-14B"
+    version: "Qwen2.5-Coder-14B"
+    inputs: ["text"]
+    outputs: ["text"]
+    aliases: ["Qwen2.5-Coder-14B"]
+    event:
+      event_type: "hub_registered"
+      date: "2024-11-08"
+      precision: "day"
+      source_id: "hub-qwen-qwen2.5-coder-14b"
+    summary: "El repositorio oficial Qwen/Qwen2.5-Coder-14B documenta este checkpoint de generación de texto."
+    license_id: "Apache-2.0"
+    license_source_id: "hub-qwen-qwen2.5-coder-14b"
+    weights_access: "public"
+
+  - slug: "qwen/qwen2.5-coder-14b-instruct"
+    organization: "qwen"
+    publisher: "Qwen"
+    family: "qwen2.5-coder"
+    family_name: "Qwen2.5 Coder"
+    name: "Qwen2.5-Coder-14B-Instruct"
+    version: "Qwen2.5-Coder-14B-Instruct"
+    inputs: ["text"]
+    outputs: ["text"]
+    aliases: ["Qwen2.5-Coder-14B-Instruct"]
+    event:
+      event_type: "hub_registered"
+      date: "2024-11-06"
+      precision: "day"
+      source_id: "hub-qwen-qwen2.5-coder-14b-instruct"
+    summary: "El repositorio oficial Qwen/Qwen2.5-Coder-14B-Instruct documenta este checkpoint de generación de texto."
+    license_id: "Apache-2.0"
+    license_source_id: "hub-qwen-qwen2.5-coder-14b-instruct"
+    weights_access: "public"
+
+  - slug: "qwen/qwen2.5-coder-32b"
+    organization: "qwen"
+    publisher: "Qwen"
+    family: "qwen2.5-coder"
+    family_name: "Qwen2.5 Coder"
+    name: "Qwen2.5-Coder-32B"
+    version: "Qwen2.5-Coder-32B"
+    inputs: ["text"]
+    outputs: ["text"]
+    aliases: ["Qwen2.5-Coder-32B"]
+    event:
+      event_type: "hub_registered"
+      date: "2024-11-08"
+      precision: "day"
+      source_id: "hub-qwen-qwen2.5-coder-32b"
+    summary: "El repositorio oficial Qwen/Qwen2.5-Coder-32B documenta este checkpoint de generación de texto."
+    license_id: "Apache-2.0"
+    license_source_id: "hub-qwen-qwen2.5-coder-32b"
+    weights_access: "public"
+
+  - slug: "qwen/qwen2.5-coder-32b-instruct"
+    organization: "qwen"
+    publisher: "Qwen"
+    family: "qwen2.5-coder"
+    family_name: "Qwen2.5 Coder"
+    name: "Qwen2.5-Coder-32B-Instruct"
+    version: "Qwen2.5-Coder-32B-Instruct"
+    inputs: ["text"]
+    outputs: ["text"]
+    aliases: ["Qwen2.5-Coder-32B-Instruct"]
+    event:
+      event_type: "hub_registered"
+      date: "2024-11-06"
+      precision: "day"
+      source_id: "hub-qwen-qwen2.5-coder-32b-instruct"
+    summary: "El repositorio oficial Qwen/Qwen2.5-Coder-32B-Instruct documenta este checkpoint de generación de texto."
+    license_id: "Apache-2.0"
+    license_source_id: "hub-qwen-qwen2.5-coder-32b-instruct"
+    weights_access: "public"
+
+  - slug: "qwen/qwen3-0.6b"
+    organization: "qwen"
+    publisher: "Qwen"
+    family: "qwen3"
+    family_name: "Qwen3"
+    name: "Qwen3-0.6B"
+    version: "Qwen3-0.6B"
+    inputs: ["text"]
+    outputs: ["text"]
+    aliases: ["Qwen3-0.6B"]
+    event:
+      event_type: "hub_registered"
+      date: "2025-04-27"
+      precision: "day"
+      source_id: "hub-qwen-qwen3-0.6b"
+    summary: "El repositorio oficial Qwen/Qwen3-0.6B documenta este checkpoint de generación de texto."
+    license_id: "Apache-2.0"
+    license_source_id: "hub-qwen-qwen3-0.6b"
+    weights_access: "public"
+
+  - slug: "qwen/qwen3-1.7b"
+    organization: "qwen"
+    publisher: "Qwen"
+    family: "qwen3"
+    family_name: "Qwen3"
+    name: "Qwen3-1.7B"
+    version: "Qwen3-1.7B"
+    inputs: ["text"]
+    outputs: ["text"]
+    aliases: ["Qwen3-1.7B"]
+    event:
+      event_type: "hub_registered"
+      date: "2025-04-27"
+      precision: "day"
+      source_id: "hub-qwen-qwen3-1.7b"
+    summary: "El repositorio oficial Qwen/Qwen3-1.7B documenta este checkpoint de generación de texto."
+    license_id: "Apache-2.0"
+    license_source_id: "hub-qwen-qwen3-1.7b"
+    weights_access: "public"
+
+  - slug: "qwen/qwen3-4b"
+    organization: "qwen"
+    publisher: "Qwen"
+    family: "qwen3"
+    family_name: "Qwen3"
+    name: "Qwen3-4B"
+    version: "Qwen3-4B"
+    inputs: ["text"]
+    outputs: ["text"]
+    aliases: ["Qwen3-4B"]
+    event:
+      event_type: "hub_registered"
+      date: "2025-04-27"
+      precision: "day"
+      source_id: "hub-qwen-qwen3-4b"
+    summary: "El repositorio oficial Qwen/Qwen3-4B documenta este checkpoint de generación de texto."
+    license_id: "Apache-2.0"
+    license_source_id: "hub-qwen-qwen3-4b"
+    weights_access: "public"
+
+  - slug: "qwen/qwen3-8b"
+    organization: "qwen"
+    publisher: "Qwen"
+    family: "qwen3"
+    family_name: "Qwen3"
+    name: "Qwen3-8B"
+    version: "Qwen3-8B"
+    inputs: ["text"]
+    outputs: ["text"]
+    aliases: ["Qwen3-8B"]
+    event:
+      event_type: "hub_registered"
+      date: "2025-04-27"
+      precision: "day"
+      source_id: "hub-qwen-qwen3-8b"
+    summary: "El repositorio oficial Qwen/Qwen3-8B documenta este checkpoint de generación de texto."
+    license_id: "Apache-2.0"
+    license_source_id: "hub-qwen-qwen3-8b"
+    weights_access: "public"
+
+  - slug: "qwen/qwen3-14b"
+    organization: "qwen"
+    publisher: "Qwen"
+    family: "qwen3"
+    family_name: "Qwen3"
+    name: "Qwen3-14B"
+    version: "Qwen3-14B"
+    inputs: ["text"]
+    outputs: ["text"]
+    aliases: ["Qwen3-14B"]
+    event:
+      event_type: "hub_registered"
+      date: "2025-04-27"
+      precision: "day"
+      source_id: "hub-qwen-qwen3-14b"
+    summary: "El repositorio oficial Qwen/Qwen3-14B documenta este checkpoint de generación de texto."
+    license_id: "Apache-2.0"
+    license_source_id: "hub-qwen-qwen3-14b"
+    weights_access: "public"
+
+  - slug: "qwen/qwen3-32b"
+    organization: "qwen"
+    publisher: "Qwen"
+    family: "qwen3"
+    family_name: "Qwen3"
+    name: "Qwen3-32B"
+    version: "Qwen3-32B"
+    inputs: ["text"]
+    outputs: ["text"]
+    aliases: ["Qwen3-32B"]
+    event:
+      event_type: "hub_registered"
+      date: "2025-04-27"
+      precision: "day"
+      source_id: "hub-qwen-qwen3-32b"
+    summary: "El repositorio oficial Qwen/Qwen3-32B documenta este checkpoint de generación de texto."
+    license_id: "Apache-2.0"
+    license_source_id: "hub-qwen-qwen3-32b"
+    weights_access: "public"
+
+  - slug: "qwen/qwen3-30b-a3b"
+    organization: "qwen"
+    publisher: "Qwen"
+    family: "qwen3"
+    family_name: "Qwen3"
+    name: "Qwen3-30B-A3B"
+    version: "Qwen3-30B-A3B"
+    inputs: ["text"]
+    outputs: ["text"]
+    aliases: ["Qwen3-30B-A3B"]
+    event:
+      event_type: "hub_registered"
+      date: "2025-04-27"
+      precision: "day"
+      source_id: "hub-qwen-qwen3-30b-a3b"
+    summary: "El repositorio oficial Qwen/Qwen3-30B-A3B documenta este checkpoint de generación de texto."
+    license_id: "Apache-2.0"
+    license_source_id: "hub-qwen-qwen3-30b-a3b"
+    weights_access: "public"
+
+  - slug: "qwen/qwen3-235b-a22b"
+    organization: "qwen"
+    publisher: "Qwen"
+    family: "qwen3"
+    family_name: "Qwen3"
+    name: "Qwen3-235B-A22B"
+    version: "Qwen3-235B-A22B"
+    inputs: ["text"]
+    outputs: ["text"]
+    aliases: ["Qwen3-235B-A22B"]
+    event:
+      event_type: "hub_registered"
+      date: "2025-04-27"
+      precision: "day"
+      source_id: "hub-qwen-qwen3-235b-a22b"
+    summary: "El repositorio oficial Qwen/Qwen3-235B-A22B documenta este checkpoint de generación de texto."
+    license_id: "Apache-2.0"
+    license_source_id: "hub-qwen-qwen3-235b-a22b"
+    weights_access: "public"
+
+  - slug: "mistralai/mistral-7b-v0.1"
+    organization: "mistralai"
+    publisher: "Mistral AI"
+    family: "mistral-7b"
+    family_name: "Mistral 7B"
+    name: "Mistral-7B-v0.1"
+    version: "Mistral-7B-v0.1"
+    inputs: ["text"]
+    outputs: ["text"]
+    aliases: ["Mistral-7B-v0.1"]
+    event:
+      event_type: "hub_registered"
+      date: "2023-09-20"
+      precision: "day"
+      source_id: "hub-mistralai-mistral-7b-v0.1"
+    summary: "El repositorio oficial mistralai/Mistral-7B-v0.1 documenta este checkpoint de generación de texto."
+    license_id: "Apache-2.0"
+    license_source_id: "hub-mistralai-mistral-7b-v0.1"
+    weights_access: "public"
+
+  - slug: "mistralai/mistral-7b-instruct-v0.1"
+    organization: "mistralai"
+    publisher: "Mistral AI"
+    family: "mistral-7b"
+    family_name: "Mistral 7B"
+    name: "Mistral-7B-Instruct-v0.1"
+    version: "Mistral-7B-Instruct-v0.1"
+    inputs: ["text"]
+    outputs: ["text"]
+    aliases: ["Mistral-7B-Instruct-v0.1"]
+    event:
+      event_type: "hub_registered"
+      date: "2023-09-27"
+      precision: "day"
+      source_id: "hub-mistralai-mistral-7b-instruct-v0.1"
+    summary: "El repositorio oficial mistralai/Mistral-7B-Instruct-v0.1 documenta este checkpoint de generación de texto."
+    license_id: "Apache-2.0"
+    license_source_id: "hub-mistralai-mistral-7b-instruct-v0.1"
+    weights_access: "public"
+
+  - slug: "mistralai/mistral-7b-instruct-v0.2"
+    organization: "mistralai"
+    publisher: "Mistral AI"
+    family: "mistral-7b"
+    family_name: "Mistral 7B"
+    name: "Mistral-7B-Instruct-v0.2"
+    version: "Mistral-7B-Instruct-v0.2"
+    inputs: ["text"]
+    outputs: ["text"]
+    aliases: ["Mistral-7B-Instruct-v0.2"]
+    event:
+      event_type: "hub_registered"
+      date: "2023-12-11"
+      precision: "day"
+      source_id: "hub-mistralai-mistral-7b-instruct-v0.2"
+    summary: "El repositorio oficial mistralai/Mistral-7B-Instruct-v0.2 documenta este checkpoint de generación de texto."
+    license_id: "Apache-2.0"
+    license_source_id: "hub-mistralai-mistral-7b-instruct-v0.2"
+    weights_access: "public"
+
+  - slug: "mistralai/mistral-7b-v0.3"
+    organization: "mistralai"
+    publisher: "Mistral AI"
+    family: "mistral-7b"
+    family_name: "Mistral 7B"
+    name: "Mistral-7B-v0.3"
+    version: "Mistral-7B-v0.3"
+    inputs: ["text"]
+    outputs: ["text"]
+    aliases: ["Mistral-7B-v0.3"]
+    event:
+      event_type: "hub_registered"
+      date: "2024-05-22"
+      precision: "day"
+      source_id: "hub-mistralai-mistral-7b-v0.3"
+    summary: "El repositorio oficial mistralai/Mistral-7B-v0.3 documenta este checkpoint de generación de texto."
+    license_id: "Apache-2.0"
+    license_source_id: "hub-mistralai-mistral-7b-v0.3"
+    weights_access: "public"
+
+  - slug: "meta/llama-3.1-8b"
+    organization: "meta"
+    publisher: "Meta"
+    family: "llama-3"
+    family_name: "Llama 3"
+    name: "Llama-3.1-8B"
+    version: "Llama-3.1-8B"
+    inputs: ["text"]
+    outputs: ["text"]
+    aliases: ["Llama-3.1-8B"]
+    event:
+      event_type: "hub_registered"
+      date: "2024-07-14"
+      precision: "day"
+      source_id: "hub-meta-llama-3.1-8b"
+    summary: "El repositorio oficial meta-llama/Llama-3.1-8B documenta este checkpoint de generación de texto."
+    license_id: "llama3.1"
+    license_source_id: "hub-meta-llama-3.1-8b"
+    weights_access: "gated"
+
+  - slug: "meta/llama-3.1-8b-instruct"
+    organization: "meta"
+    publisher: "Meta"
+    family: "llama-3"
+    family_name: "Llama 3"
+    name: "Llama-3.1-8B-Instruct"
+    version: "Llama-3.1-8B-Instruct"
+    inputs: ["text"]
+    outputs: ["text"]
+    aliases: ["Llama-3.1-8B-Instruct"]
+    event:
+      event_type: "hub_registered"
+      date: "2024-07-18"
+      precision: "day"
+      source_id: "hub-meta-llama-3.1-8b-instruct"
+    summary: "El repositorio oficial meta-llama/Llama-3.1-8B-Instruct documenta este checkpoint de generación de texto."
+    license_id: "llama3.1"
+    license_source_id: "hub-meta-llama-3.1-8b-instruct"
+    weights_access: "gated"
+
+  - slug: "stabilityai/stable-diffusion-xl-refiner-1.0"
+    organization: "stabilityai"
+    publisher: "Stability AI"
+    family: "sdxl"
+    family_name: "SDXL"
+    name: "stable-diffusion-xl-refiner-1.0"
+    version: "stable-diffusion-xl-refiner-1.0"
+    inputs: ["image"]
+    outputs: ["image"]
+    aliases: ["stable-diffusion-xl-refiner-1.0"]
+    event:
+      event_type: "hub_registered"
+      date: "2023-07-26"
+      precision: "day"
+      source_id: "hub-stabilityai-stable-diffusion-xl-refiner-1.0"
+    summary: "El repositorio oficial stabilityai/stable-diffusion-xl-refiner-1.0 documenta este checkpoint de transformación de imágenes."
+    license_id: "openrail++"
+    license_source_id: "hub-stabilityai-stable-diffusion-xl-refiner-1.0"
+    weights_access: "public"
+
+  - slug: "stabilityai/sdxl-turbo"
+    organization: "stabilityai"
+    publisher: "Stability AI"
+    family: "sdxl"
+    family_name: "SDXL"
+    name: "sdxl-turbo"
+    version: "sdxl-turbo"
+    inputs: ["text"]
+    outputs: ["image"]
+    aliases: ["sdxl-turbo"]
+    event:
+      event_type: "hub_registered"
+      date: "2023-11-27"
+      precision: "day"
+      source_id: "hub-stabilityai-sdxl-turbo"
+    summary: "El repositorio oficial stabilityai/sdxl-turbo documenta este checkpoint de generación de imágenes desde texto."
+    license_id: "sai-nc-community"
+    license_source_id: "hub-stabilityai-sdxl-turbo"
+    weights_access: "public"
+
+  - slug: "stabilityai/stable-diffusion-3-medium-diffusers"
+    organization: "stabilityai"
+    publisher: "Stability AI"
+    family: "stable-diffusion-3"
+    family_name: "Stable Diffusion 3"
+    name: "stable-diffusion-3-medium-diffusers"
+    version: "stable-diffusion-3-medium-diffusers"
+    inputs: ["text"]
+    outputs: ["image"]
+    aliases: ["stable-diffusion-3-medium-diffusers"]
+    event:
+      event_type: "hub_registered"
+      date: "2024-06-12"
+      precision: "day"
+      source_id: "hub-stabilityai-stable-diffusion-3-medium-diffusers"
+    summary: "El repositorio oficial stabilityai/stable-diffusion-3-medium-diffusers documenta este checkpoint de generación de imágenes desde texto."
+    license_id: "stabilityai-nc-research-community"
+    license_source_id: "hub-stabilityai-stable-diffusion-3-medium-diffusers"
+    weights_access: "gated"
+
+  - slug: "stabilityai/stable-diffusion-3.5-large"
+    organization: "stabilityai"
+    publisher: "Stability AI"
+    family: "stable-diffusion-3"
+    family_name: "Stable Diffusion 3"
+    name: "stable-diffusion-3.5-large"
+    version: "stable-diffusion-3.5-large"
+    inputs: ["text"]
+    outputs: ["image"]
+    aliases: ["stable-diffusion-3.5-large"]
+    event:
+      event_type: "hub_registered"
+      date: "2024-10-22"
+      precision: "day"
+      source_id: "hub-stabilityai-stable-diffusion-3.5-large"
+    summary: "El repositorio oficial stabilityai/stable-diffusion-3.5-large documenta este checkpoint de generación de imágenes desde texto."
+    license_id: "stabilityai-ai-community"
+    license_source_id: "hub-stabilityai-stable-diffusion-3.5-large"
+    weights_access: "gated"
+
+  - slug: "stabilityai/stable-diffusion-3.5-large-turbo"
+    organization: "stabilityai"
+    publisher: "Stability AI"
+    family: "stable-diffusion-3"
+    family_name: "Stable Diffusion 3"
+    name: "stable-diffusion-3.5-large-turbo"
+    version: "stable-diffusion-3.5-large-turbo"
+    inputs: ["text"]
+    outputs: ["image"]
+    aliases: ["stable-diffusion-3.5-large-turbo"]
+    event:
+      event_type: "hub_registered"
+      date: "2024-10-22"
+      precision: "day"
+      source_id: "hub-stabilityai-stable-diffusion-3.5-large-turbo"
+    summary: "El repositorio oficial stabilityai/stable-diffusion-3.5-large-turbo documenta este checkpoint de generación de imágenes desde texto."
+    license_id: "stabilityai-ai-community"
+    license_source_id: "hub-stabilityai-stable-diffusion-3.5-large-turbo"
+    weights_access: "gated"
+
+  - slug: "stabilityai/stable-diffusion-3.5-medium"
+    organization: "stabilityai"
+    publisher: "Stability AI"
+    family: "stable-diffusion-3"
+    family_name: "Stable Diffusion 3"
+    name: "stable-diffusion-3.5-medium"
+    version: "stable-diffusion-3.5-medium"
+    inputs: ["text"]
+    outputs: ["image"]
+    aliases: ["stable-diffusion-3.5-medium"]
+    event:
+      event_type: "hub_registered"
+      date: "2024-10-29"
+      precision: "day"
+      source_id: "hub-stabilityai-stable-diffusion-3.5-medium"
+    summary: "El repositorio oficial stabilityai/stable-diffusion-3.5-medium documenta este checkpoint de generación de imágenes desde texto."
+    license_id: "stabilityai-ai-community"
+    license_source_id: "hub-stabilityai-stable-diffusion-3.5-medium"
+    weights_access: "gated"
+
+  - slug: "bfl/flux.1-canny-dev"
+    organization: "bfl"
+    publisher: "Black Forest Labs"
+    family: "flux"
+    family_name: "FLUX"
+    name: "FLUX.1-Canny-dev"
+    version: "FLUX.1-Canny-dev"
+    inputs: ["image","text"]
+    outputs: ["image"]
+    aliases: ["FLUX.1-Canny-dev"]
+    event:
+      event_type: "hub_registered"
+      date: "2024-11-20"
+      precision: "day"
+      source_id: "hub-bfl-flux.1-canny-dev"
+    summary: "El repositorio oficial black-forest-labs/FLUX.1-Canny-dev documenta este checkpoint de generación de imágenes condicionada por bordes y texto."
+    license_id: "flux-1-dev-non-commercial-license"
+    license_source_id: "hub-bfl-flux.1-canny-dev"
+    weights_access: "gated"
+
+  - slug: "bfl/flux.1-depth-dev"
+    organization: "bfl"
+    publisher: "Black Forest Labs"
+    family: "flux"
+    family_name: "FLUX"
+    name: "FLUX.1-Depth-dev"
+    version: "FLUX.1-Depth-dev"
+    inputs: ["image","text"]
+    outputs: ["image"]
+    aliases: ["FLUX.1-Depth-dev"]
+    event:
+      event_type: "hub_registered"
+      date: "2024-11-20"
+      precision: "day"
+      source_id: "hub-bfl-flux.1-depth-dev"
+    summary: "El repositorio oficial black-forest-labs/FLUX.1-Depth-dev documenta este checkpoint de generación de imágenes condicionada por una estimación de profundidad y texto."
+    license_id: "flux-1-dev-non-commercial-license"
+    license_source_id: "hub-bfl-flux.1-depth-dev"
+    weights_access: "gated"
+
+  - slug: "bfl/flux.1-krea-dev"
+    organization: "bfl"
+    publisher: "Black Forest Labs"
+    family: "flux"
+    family_name: "FLUX"
+    name: "FLUX.1-Krea-dev"
+    version: "FLUX.1-Krea-dev"
+    inputs: ["text"]
+    outputs: ["image"]
+    aliases: ["FLUX.1-Krea-dev"]
+    event:
+      event_type: "hub_registered"
+      date: "2025-07-07"
+      precision: "day"
+      source_id: "hub-bfl-flux.1-krea-dev"
+    summary: "El repositorio oficial black-forest-labs/FLUX.1-Krea-dev documenta este checkpoint de generación de imágenes desde texto."
+    license_id: "flux-1-dev-non-commercial-license"
+    license_source_id: "hub-bfl-flux.1-krea-dev"
+    weights_access: "gated"
+
+  - slug: "bfl/flux.2-dev"
+    organization: "bfl"
+    publisher: "Black Forest Labs"
+    family: "flux"
+    family_name: "FLUX"
+    name: "FLUX.2-dev"
+    version: "FLUX.2-dev"
+    inputs: ["image"]
+    outputs: ["image"]
+    aliases: ["FLUX.2-dev"]
+    event:
+      event_type: "hub_registered"
+      date: "2025-11-22"
+      precision: "day"
+      source_id: "hub-bfl-flux.2-dev"
+    summary: "El repositorio oficial black-forest-labs/FLUX.2-dev documenta este checkpoint de transformación de imágenes."
+    license_id: "flux-non-commercial-license"
+    license_source_id: "hub-bfl-flux.2-dev"
+    weights_access: "gated"
+
+  - slug: "bfl/flux.2-klein-4b"
+    organization: "bfl"
+    publisher: "Black Forest Labs"
+    family: "flux"
+    family_name: "FLUX"
+    name: "FLUX.2-klein-4B"
+    version: "FLUX.2-klein-4B"
+    inputs: ["image"]
+    outputs: ["image"]
+    aliases: ["FLUX.2-klein-4B"]
+    event:
+      event_type: "hub_registered"
+      date: "2026-01-14"
+      precision: "day"
+      source_id: "hub-bfl-flux.2-klein-4b"
+    summary: "El repositorio oficial black-forest-labs/FLUX.2-klein-4B documenta este checkpoint de transformación de imágenes."
+    license_id: "Apache-2.0"
+    license_source_id: "hub-bfl-flux.2-klein-4b"
+    weights_access: "public"
+
+  - slug: "bfl/flux.2-klein-base-4b"
+    organization: "bfl"
+    publisher: "Black Forest Labs"
+    family: "flux"
+    family_name: "FLUX"
+    name: "FLUX.2-klein-base-4B"
+    version: "FLUX.2-klein-base-4B"
+    inputs: ["image"]
+    outputs: ["image"]
+    aliases: ["FLUX.2-klein-base-4B"]
+    event:
+      event_type: "hub_registered"
+      date: "2026-01-14"
+      precision: "day"
+      source_id: "hub-bfl-flux.2-klein-base-4b"
+    summary: "El repositorio oficial black-forest-labs/FLUX.2-klein-base-4B documenta este checkpoint de transformación de imágenes."
+    license_id: "Apache-2.0"
+    license_source_id: "hub-bfl-flux.2-klein-base-4b"
+    weights_access: "public"
+
+  - slug: "qwen/qwen-image"
+    organization: "qwen"
+    publisher: "Qwen"
+    family: "qwen-image"
+    family_name: "Qwen Image"
+    name: "Qwen-Image"
+    version: "Qwen-Image"
+    inputs: ["text"]
+    outputs: ["image"]
+    aliases: ["Qwen-Image"]
+    event:
+      event_type: "hub_registered"
+      date: "2025-08-02"
+      precision: "day"
+      source_id: "hub-qwen-qwen-image"
+    summary: "El repositorio oficial Qwen/Qwen-Image documenta este checkpoint de generación de imágenes desde texto."
+    license_id: "Apache-2.0"
+    license_source_id: "hub-qwen-qwen-image"
+    weights_access: "public"
+
+  - slug: "qwen/qwen-image-edit"
+    organization: "qwen"
+    publisher: "Qwen"
+    family: "qwen-image"
+    family_name: "Qwen Image"
+    name: "Qwen-Image-Edit"
+    version: "Qwen-Image-Edit"
+    inputs: ["image"]
+    outputs: ["image"]
+    aliases: ["Qwen-Image-Edit"]
+    event:
+      event_type: "hub_registered"
+      date: "2025-08-17"
+      precision: "day"
+      source_id: "hub-qwen-qwen-image-edit"
+    summary: "El repositorio oficial Qwen/Qwen-Image-Edit documenta este checkpoint de transformación de imágenes."
+    license_id: "Apache-2.0"
+    license_source_id: "hub-qwen-qwen-image-edit"
+    weights_access: "public"
+
+  - slug: "qwen/qwen-image-2512"
+    organization: "qwen"
+    publisher: "Qwen"
+    family: "qwen-image"
+    family_name: "Qwen Image"
+    name: "Qwen-Image-2512"
+    version: "Qwen-Image-2512"
+    inputs: ["text"]
+    outputs: ["image"]
+    aliases: ["Qwen-Image-2512"]
+    event:
+      event_type: "hub_registered"
+      date: "2025-12-30"
+      precision: "day"
+      source_id: "hub-qwen-qwen-image-2512"
+    summary: "El repositorio oficial Qwen/Qwen-Image-2512 documenta este checkpoint de generación de imágenes desde texto."
+    license_id: "Apache-2.0"
+    license_source_id: "hub-qwen-qwen-image-2512"
+    weights_access: "public"
+
+  - slug: "wan/wan2.2-t2v-a14b"
+    organization: "wan"
+    publisher: "Wan"
+    family: "wan"
+    family_name: "Wan"
+    name: "Wan2.2-T2V-A14B"
+    version: "Wan2.2-T2V-A14B"
+    inputs: ["text"]
+    outputs: ["video"]
+    aliases: ["Wan2.2-T2V-A14B"]
+    event:
+      event_type: "hub_registered"
+      date: "2025-07-24"
+      precision: "day"
+      source_id: "hub-wan-wan2.2-t2v-a14b"
+    summary: "El repositorio oficial Wan-AI/Wan2.2-T2V-A14B documenta este checkpoint de generación de video desde texto."
+    license_id: "Apache-2.0"
+    license_source_id: "hub-wan-wan2.2-t2v-a14b"
+    weights_access: "public"
+
+  - slug: "wan/wan2.2-i2v-a14b"
+    organization: "wan"
+    publisher: "Wan"
+    family: "wan"
+    family_name: "Wan"
+    name: "Wan2.2-I2V-A14B"
+    version: "Wan2.2-I2V-A14B"
+    inputs: ["image"]
+    outputs: ["video"]
+    aliases: ["Wan2.2-I2V-A14B"]
+    event:
+      event_type: "hub_registered"
+      date: "2025-07-24"
+      precision: "day"
+      source_id: "hub-wan-wan2.2-i2v-a14b"
+    summary: "El repositorio oficial Wan-AI/Wan2.2-I2V-A14B documenta este checkpoint de generación de video a partir de una imagen."
+    license_id: "Apache-2.0"
+    license_source_id: "hub-wan-wan2.2-i2v-a14b"
+    weights_access: "public"
+
+  - slug: "wan/wan2.2-ti2v-5b"
+    organization: "wan"
+    publisher: "Wan"
+    family: "wan"
+    family_name: "Wan"
+    name: "Wan2.2-TI2V-5B"
+    version: "Wan2.2-TI2V-5B"
+    inputs: ["text","image"]
+    outputs: ["video"]
+    aliases: ["Wan2.2-TI2V-5B"]
+    event:
+      event_type: "hub_registered"
+      date: "2025-07-18"
+      precision: "day"
+      source_id: "hub-wan-wan2.2-ti2v-5b"
+    summary: "El repositorio oficial Wan-AI/Wan2.2-TI2V-5B documenta este checkpoint de generación de video a partir de texto o imagen."
+    license_id: "Apache-2.0"
+    license_source_id: "hub-wan-wan2.2-ti2v-5b"
+    weights_access: "public"
+
+  - slug: "wan/wan2.2-animate-14b"
+    organization: "wan"
+    publisher: "Wan"
+    family: "wan"
+    family_name: "Wan"
+    name: "Wan2.2-Animate-14B"
+    version: "Wan2.2-Animate-14B"
+    inputs: ["video"]
+    outputs: ["video"]
+    aliases: ["Wan2.2-Animate-14B"]
+    event:
+      event_type: "hub_registered"
+      date: "2025-09-11"
+      precision: "day"
+      source_id: "hub-wan-wan2.2-animate-14b"
+    summary: "El repositorio oficial Wan-AI/Wan2.2-Animate-14B documenta este checkpoint de transformación de video."
+    license_id: "Apache-2.0"
+    license_source_id: "hub-wan-wan2.2-animate-14b"
+    weights_access: "public"
+
+  - slug: "wan/wan2.1-vace-14b"
+    organization: "wan"
+    publisher: "Wan"
+    family: "wan"
+    family_name: "Wan"
+    name: "Wan2.1-VACE-14B"
+    version: "Wan2.1-VACE-14B"
+    inputs: ["image"]
+    outputs: ["video"]
+    aliases: ["Wan2.1-VACE-14B"]
+    event:
+      event_type: "hub_registered"
+      date: "2025-05-13"
+      precision: "day"
+      source_id: "hub-wan-wan2.1-vace-14b"
+    summary: "El repositorio oficial Wan-AI/Wan2.1-VACE-14B documenta este checkpoint de generación de video a partir de una imagen."
+    license_id: "Apache-2.0"
+    license_source_id: "hub-wan-wan2.1-vace-14b"
+    weights_access: "public"
+
+  - slug: "wan/wan2.1-vace-1.3b"
+    organization: "wan"
+    publisher: "Wan"
+    family: "wan"
+    family_name: "Wan"
+    name: "Wan2.1-VACE-1.3B"
+    version: "Wan2.1-VACE-1.3B"
+    inputs: ["image"]
+    outputs: ["video"]
+    aliases: ["Wan2.1-VACE-1.3B"]
+    event:
+      event_type: "hub_registered"
+      date: "2025-05-13"
+      precision: "day"
+      source_id: "hub-wan-wan2.1-vace-1.3b"
+    summary: "El repositorio oficial Wan-AI/Wan2.1-VACE-1.3B documenta este checkpoint de generación de video a partir de una imagen."
+    license_id: "Apache-2.0"
+    license_source_id: "hub-wan-wan2.1-vace-1.3b"
+    weights_access: "public"
+
+  - slug: "z-ai/cogvideox-2b"
+    organization: "z-ai"
+    publisher: "Z.ai"
+    family: "cogvideox"
+    family_name: "CogVideoX"
+    name: "CogVideoX-2b"
+    version: "CogVideoX-2b"
+    inputs: ["text"]
+    outputs: ["video"]
+    aliases: ["CogVideoX-2b"]
+    event:
+      event_type: "hub_registered"
+      date: "2024-08-05"
+      precision: "day"
+      source_id: "hub-z-ai-cogvideox-2b"
+    summary: "El repositorio oficial zai-org/CogVideoX-2b documenta este checkpoint de generación de video desde texto."
+    license_id: "Apache-2.0"
+    license_source_id: "hub-z-ai-cogvideox-2b"
+    weights_access: "public"
+
+  - slug: "z-ai/cogvideox-5b"
+    organization: "z-ai"
+    publisher: "Z.ai"
+    family: "cogvideox"
+    family_name: "CogVideoX"
+    name: "CogVideoX-5b"
+    version: "CogVideoX-5b"
+    inputs: ["text"]
+    outputs: ["video"]
+    aliases: ["CogVideoX-5b"]
+    event:
+      event_type: "hub_registered"
+      date: "2024-08-17"
+      precision: "day"
+      source_id: "hub-z-ai-cogvideox-5b"
+    summary: "El repositorio oficial zai-org/CogVideoX-5b documenta este checkpoint de generación de video desde texto."
+    license_id: null
+    weights_access: "public"
+
+  - slug: "z-ai/cogvideox-5b-i2v"
+    organization: "z-ai"
+    publisher: "Z.ai"
+    family: "cogvideox"
+    family_name: "CogVideoX"
+    name: "CogVideoX-5b-I2V"
+    version: "CogVideoX-5b-I2V"
+    inputs: ["image"]
+    outputs: ["video"]
+    aliases: ["CogVideoX-5b-I2V"]
+    event:
+      event_type: "hub_registered"
+      date: "2024-09-16"
+      precision: "day"
+      source_id: "hub-z-ai-cogvideox-5b-i2v"
+    summary: "El repositorio oficial zai-org/CogVideoX-5b-I2V documenta este checkpoint de generación de video a partir de una imagen."
+    license_id: null
+    weights_access: "public"
+
+  - slug: "z-ai/cogvideox1.5-5b"
+    organization: "z-ai"
+    publisher: "Z.ai"
+    family: "cogvideox"
+    family_name: "CogVideoX"
+    name: "CogVideoX1.5-5B"
+    version: "CogVideoX1.5-5B"
+    inputs: ["text"]
+    outputs: ["video"]
+    aliases: ["CogVideoX1.5-5B"]
+    event:
+      event_type: "hub_registered"
+      date: "2024-11-02"
+      precision: "day"
+      source_id: "hub-z-ai-cogvideox1.5-5b"
+    summary: "El repositorio oficial zai-org/CogVideoX1.5-5B documenta este checkpoint de generación de video desde texto."
+    license_id: null
+    weights_access: "public"
+
+  - slug: "z-ai/cogvideox1.5-5b-i2v"
+    organization: "z-ai"
+    publisher: "Z.ai"
+    family: "cogvideox"
+    family_name: "CogVideoX"
+    name: "CogVideoX1.5-5B-I2V"
+    version: "CogVideoX1.5-5B-I2V"
+    inputs: ["image"]
+    outputs: ["video"]
+    aliases: ["CogVideoX1.5-5B-I2V"]
+    event:
+      event_type: "hub_registered"
+      date: "2024-11-02"
+      precision: "day"
+      source_id: "hub-z-ai-cogvideox1.5-5b-i2v"
+    summary: "El repositorio oficial zai-org/CogVideoX1.5-5B-I2V documenta este checkpoint de generación de video a partir de una imagen."
+    license_id: null
+    weights_access: "public"
+
+  - slug: "lightricks/ltx-video"
+    organization: "lightricks"
+    publisher: "Lightricks"
+    family: "ltx-video"
+    family_name: "LTX Video"
+    name: "LTX-Video"
+    version: "LTX-Video"
+    inputs: ["image"]
+    outputs: ["video"]
+    aliases: ["LTX-Video"]
+    event:
+      event_type: "hub_registered"
+      date: "2024-10-31"
+      precision: "day"
+      source_id: "hub-lightricks-ltx-video"
+    summary: "El repositorio oficial Lightricks/LTX-Video documenta este checkpoint de generación de video a partir de una imagen."
+    license_id: null
+    weights_access: "public"
+
+  - slug: "lightricks/ltx-2"
+    organization: "lightricks"
+    publisher: "Lightricks"
+    family: "ltx-video"
+    family_name: "LTX Video"
+    name: "LTX-2"
+    version: "LTX-2"
+    inputs: ["image"]
+    outputs: ["video"]
+    aliases: ["LTX-2"]
+    event:
+      event_type: "hub_registered"
+      date: "2026-01-03"
+      precision: "day"
+      source_id: "hub-lightricks-ltx-2"
+    summary: "El repositorio oficial Lightricks/LTX-2 documenta este checkpoint de generación de video a partir de una imagen."
+    license_id: "ltx-2-community-license-agreement"
+    license_source_id: "hub-lightricks-ltx-2"
+    weights_access: "public"
+
+  - slug: "lightricks/ltx-2.3"
+    organization: "lightricks"
+    publisher: "Lightricks"
+    family: "ltx-video"
+    family_name: "LTX Video"
+    name: "LTX-2.3"
+    version: "LTX-2.3"
+    inputs: ["image"]
+    outputs: ["video"]
+    aliases: ["LTX-2.3"]
+    event:
+      event_type: "hub_registered"
+      date: "2026-03-04"
+      precision: "day"
+      source_id: "hub-lightricks-ltx-2.3"
+    summary: "El repositorio oficial Lightricks/LTX-2.3 documenta este checkpoint de generación de video a partir de una imagen."
+    license_id: "ltx-2-community-license-agreement"
+    license_source_id: "hub-lightricks-ltx-2.3"
+    weights_access: "public"
+
+  - slug: "tencent/hunyuancustom"
+    organization: "tencent"
+    publisher: "Tencent"
+    family: "hunyuanvideo"
+    family_name: "HunyuanVideo"
+    name: "HunyuanCustom"
+    version: "HunyuanCustom"
+    inputs: ["image"]
+    outputs: ["video"]
+    aliases: ["HunyuanCustom"]
+    event:
+      event_type: "hub_registered"
+      date: "2025-05-08"
+      precision: "day"
+      source_id: "hub-tencent-hunyuancustom"
+    summary: "El repositorio oficial tencent/HunyuanCustom documenta este checkpoint de generación de video a partir de una imagen."
+    license_id: null
+    weights_access: "public"
