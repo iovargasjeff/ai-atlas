@@ -25,7 +25,7 @@ export default function RootLayout({children}: {children: ReactNode}) {
           <nav aria-label="Navegación principal">{navigation.map(([href, label]) =>
             <Link key={href} href={href}>{label}</Link>)}  <a href="https://github.com/iovargasjeff/ai-atlas">GitHub</a>
             {process.env.ATLAS_RELEASE && process.env.ATLAS_RELEASE !== "local" &&
-              <a className="production-badge" href="https://github.com/iovargasjeff/ai-atlas/deployments">Producción</a>}
+              <a className="production-badge" href="https://github.com/iovargasjeff/ai-atlas/deployments">Producción · {process.env.ATLAS_RELEASE.slice(0, 7)}</a>}
           </nav>
         </div>
       </header>
