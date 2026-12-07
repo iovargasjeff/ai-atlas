@@ -36,3 +36,4 @@ class ChatResponse(BaseModel):
     missing_data: list[str] = Field(default_factory=list)
     data_as_of: date | None
     mode: Literal["extractive", "gemini"] = "extractive"
+    provider_notice: Literal["provider_unavailable"] | None = None

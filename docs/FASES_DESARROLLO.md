@@ -74,7 +74,7 @@ El entorno local y CI de la Fase 0 funcionan sin servicios de pago. El VPS perso
 
 **Salida:** flujo pregunta → recuperación → respuesta citada probado para las tres modalidades; preguntas sin evidencia se abstienen. Dependencia: fase 3. A partir de aquí existe el núcleo del trabajo académico.
 
-La salida de esta fase se verificó en modo extractivo con fuentes reales. La activación de Gemini y la prueba de cuota quedan pendientes por decisión del usuario. [Evidencia de la Fase 4](evidence/fase-4.md)
+La salida de esta fase se verificó en modo extractivo con fuentes reales. El usuario configuró Gemini y autorizó la prueba. Google reconoció el modelo y devolvió HTTP 503 al generar. La prueba de cuota sigue pendiente. [Evidencia de la Fase 4](evidence/fase-4.md)
 
 ## Fase 5 — Interfaz web
 
@@ -107,14 +107,14 @@ La programación de GitHub entra en vigor al incorporar el workflow a la rama pr
 
 **Objetivo:** demostrar el valor real del RAG.
 
-- [ ] Construir 40 preguntas de evaluación, fuentes esperadas y hechos gold.
+- [x] Construir 40 preguntas de evaluación, fuentes esperadas y hechos gold.
 - [ ] Comparar LLM sin RAG vs RAG; recuperación vectorial vs híbrida.
 - [ ] Medir recall, exactitud, precisión de citas, abstención, latencia y consumo.
-- [ ] Probar prompt injection, entradas inválidas, fuga de secretos, 429, límites globales y fallos de proveedor.
+- [x] Probar prompt injection, entradas inválidas, fuga de secretos, 429, límites globales y fallos de proveedor.
 - [ ] Ajustar chunking/top-k y, solo si mejora, probar reranker.
-- [ ] Guardar resultados, denominadores y fallos en `docs/evidence/`.
+- [x] Guardar resultados, denominadores y fallos en `docs/evidence/`.
 
-**Salida:** cumplir metas o documentar brechas reproducibles y limitaciones; nunca inventar métricas. Dependencia: fases 4–6.
+**Salida:** cumplir metas o documentar brechas reproducibles y limitaciones; nunca inventar métricas. Dependencia: fases 4–6. [Resultados y brechas reproducibles](evidence/fase-7.md).
 
 ## Fase 8 — CI/CD y nube pública
 

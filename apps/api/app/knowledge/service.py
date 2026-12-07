@@ -2,6 +2,7 @@ import hashlib
 import json
 from dataclasses import dataclass
 from datetime import date
+from typing import Literal
 from uuid import UUID
 
 from sqlalchemy import text
@@ -226,6 +227,7 @@ def retrieve(
     slug: str | None = None,
     as_of: date | None = None,
     top_k: int = 8,
+    strategy: Literal["hybrid", "vector"] = "hybrid",
 ) -> list[Evidence]:
     question = question.strip()
     if not question:
@@ -242,18 +244,22 @@ def retrieve(
     }
     with engine.connect() as connection:
         lexical = (
-            connection.execute(
-                text(f"""
+            ()
+            if strategy == "vector"
+            else (
+                connection.execute(
+                    text(f"""
                 WITH filtered AS ({_FILTERED_CHUNKS}),
                      q AS (SELECT websearch_to_tsquery('simple', :query) AS terms)
                 SELECT id, title, content, locator, canonical_url
                 FROM filtered, q WHERE fts @@ terms
                 ORDER BY ts_rank_cd(fts, terms) DESC, id LIMIT 20
             """),
-                args,
+                    args,
+                )
+                .mappings()
+                .all()
             )
-            .mappings()
-            .all()
         )
         semantic = (
             connection.execute(

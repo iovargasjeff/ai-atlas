@@ -66,6 +66,7 @@ export function ChatForm() {
             <SourceLink url={citation.url}>{citation.title}</SourceLink> · {citation.locator}
           </li>)}
         </ol>}
+        {result.provider_notice && <p className="meta">Gemini no está disponible temporalmente. La respuesta usa las fuentes del catálogo.</p>}
         <p className="meta">{result.mode === "extractive" ? "Evidencia del catálogo" : "Selección asistida por Gemini"}{result.data_as_of ? " · Revisión " + result.data_as_of : ""}</p>
       </section>}
     </div>

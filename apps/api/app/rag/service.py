@@ -3,6 +3,7 @@ from dataclasses import dataclass
 from datetime import date
 from os import getenv
 from threading import BoundedSemaphore
+from typing import Literal
 
 import httpx
 from sqlalchemy import text
@@ -299,19 +300,26 @@ def answer(
         facts = _conceptual(engine, body, slugs)
 
     sources = {f"S{index}": fact for index, fact in enumerate(facts[:8], 1)}
-    mode: str = "gemini" if provider else "extractive"
+    mode: Literal["gemini", "extractive"] = "gemini" if provider else "extractive"
+    provider_notice: Literal["provider_unavailable"] | None = None
     if not sources:
         ids: list[str] = []
     elif provider:
         ids = _choose(provider, body.question, sources)
     else:
-        config = gemini_configured()
-        if config is None:
-            ids = list(sources)[:6]
-        else:
-            mode = "gemini"
-            with httpx.Client(trust_env=False) as client:
-                ids = _choose(GeminiProvider(client, *config), body.question, sources)
+        ids = list(sources)[:6]
+        try:
+            config = gemini_configured()
+            if config is not None:
+                with httpx.Client(trust_env=False) as client:
+                    ids = _choose(
+                        GeminiProvider(client, *config), body.question, sources
+                    )
+                mode = "gemini"
+        except ApiError as error:
+            if error.code not in {"provider_unavailable", "provider_not_configured"}:
+                raise
+            provider_notice = "provider_unavailable"
 
     if not ids:
         if ambiguous or conflict:
@@ -333,7 +341,8 @@ def answer(
             status="insufficient_evidence",
             missing_data=missing,
             data_as_of=snapshot,
-            mode="gemini" if mode == "gemini" else "extractive",
+            mode=mode,
+            provider_notice=provider_notice,
         )
 
     missing = []
@@ -356,7 +365,8 @@ def answer(
         status="partial" if missing else "answered",
         missing_data=missing,
         data_as_of=snapshot,
-        mode="gemini" if mode == "gemini" else "extractive",
+        mode=mode,
+        provider_notice=provider_notice,
     )
 
 

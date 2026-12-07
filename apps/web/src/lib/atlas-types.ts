@@ -44,6 +44,7 @@ export type ModelProfile = ModelItem & {
 export type ChatResult = {
   answer: string;
   mode: "extractive" | "gemini";
+  provider_notice?: "provider_unavailable" | null;
   status: "answered" | "partial" | "insufficient_evidence";
   citations: {id: string; title: string; url: string; locator: string}[];
   data_as_of: string | null;
