@@ -12,6 +12,8 @@ ENV PATH="/app/.venv/bin:$PATH" PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1
 RUN useradd --create-home --uid 1000 atlas
 COPY --from=build /app/.venv ./.venv
 COPY app ./app
+COPY alembic.ini ./
+COPY migrations ./migrations
 USER atlas
 EXPOSE 7860
 CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "7860"]

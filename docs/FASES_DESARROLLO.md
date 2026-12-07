@@ -65,14 +65,16 @@ El entorno local y CI de la Fase 0 funcionan sin servicios de pago. El VPS perso
 
 **Objetivo:** aplicación RAG mínima demostrable.
 
-- [ ] Implementar router SQL/semántico/mixto, resolución de alias y consultas parametrizadas.
-- [ ] Implementar `LLMProvider` + adaptador Gemini, prompt de evidencia, respuestas JSON.
+- [x] Implementar router SQL/semántico/mixto, resolución de alias y consultas parametrizadas.
+- [x] Implementar `LLMProvider` + adaptador Gemini, prompt de evidencia, respuestas JSON.
 - [ ] Verificar clave, modelo y cuota de Gemini para el nivel elegido y acordar su presupuesto de uso antes de habilitar llamadas reales.
-- [ ] Validar citas, números y abstención; aplicar límites de uso y errores seguros.
-- [ ] Publicar endpoints de catálogo, timeline, comparación, chat y fuentes.
-- [ ] Pruebas unitarias con LLM simulado, integración con DB y smoke test real opcional controlado.
+- [x] Validar citas, números y abstención; aplicar límites de uso y errores seguros.
+- [x] Publicar endpoints de catálogo, timeline, comparación, chat y fuentes.
+- [x] Probar el proveedor simulado y verificar la integración con PostgreSQL y fuentes reales.
 
 **Salida:** flujo pregunta → recuperación → respuesta citada probado para las tres modalidades; preguntas sin evidencia se abstienen. Dependencia: fase 3. A partir de aquí existe el núcleo del trabajo académico.
+
+La salida de esta fase se verificó en modo extractivo con fuentes reales. La activación de Gemini y la prueba de cuota quedan pendientes por decisión del usuario. [Evidencia de la Fase 4](evidence/fase-4.md)
 
 ## Fase 5 — Interfaz web
 
