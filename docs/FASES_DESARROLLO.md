@@ -123,9 +123,9 @@ La programación de GitHub entra en vigor al incorporar el workflow a la rama pr
 - [x] Verificar acceso al VPS y Dokploy, capacidad disponible y costo operativo de la configuración.
 - [x] Configurar PostgreSQL con pgvector en Docker, volumen persistente, copias restaurables, roles y migraciones controladas.
 - [x] Preparar el Compose de producción en Dokploy, configurar secretos y mantener FastAPI y PostgreSQL en redes privadas.
-- [ ] Publicar Next.js por HTTPS con Traefik y configurar su proxy server-side hacia FastAPI.
-- [ ] GitHub Actions: CI, despliegue en Dokploy condicionado a las pruebas, smoke tests y evidencia del commit publicado.
-- [ ] Validar acceso público desde navegador sin sesión; registrar URL y versión.
+- [x] Publicar Next.js por HTTPS con Traefik y configurar su proxy server-side hacia FastAPI.
+- [x] GitHub Actions: CI, despliegue en Dokploy condicionado a las pruebas, smoke tests y evidencia del commit publicado.
+- [x] Validar acceso público desde navegador sin sesión; registrar URL y versión.
 
 **Salida:** una modificación inocua llega a nube por pipeline verde y es visible en app; probar rollback y guardar evidencia. Dependencia: fases 0–7; configurar infraestructura temprano sin exponer servicio sin límites. [Evidencia de la Fase 8](evidence/fase-8.md).
 
