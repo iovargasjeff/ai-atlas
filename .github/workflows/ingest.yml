@@ -55,6 +55,8 @@ jobs:
           env -u ETL_DATABASE_URL uv run --locked --no-dev --group etl python -m app.catalog.seed
           uv run --locked --no-dev --group etl python ../../scripts/init-etl-audit.py
       - name: Verify upstream metadata
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
         run: |
           mkdir -p ../../artifacts
           uv run --locked --no-dev --group etl python -m app.ingestion.cli run --dry-run
