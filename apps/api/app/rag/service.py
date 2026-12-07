@@ -181,19 +181,37 @@ def _conceptual(engine: Engine, body: ChatRequest, slugs: list[str]) -> list[Fac
                 text("""
             WITH q AS (
                 SELECT websearch_to_tsquery('simple', :question) AS terms
+            ), evidence AS (
+                SELECT c.id::text AS id, c.title, c.content, c.locator, c.fts,
+                       d.published_at, dm.model_id, d.source_id
+                FROM chunks c JOIN documents d ON d.id = c.document_id
+                JOIN document_models dm ON dm.document_id = d.id
+                WHERE d.state = 'published'
+                UNION ALL
+                SELECT 'fact:' || f.id::text, model.name, f.value #>> '{}',
+                       jsonb_build_object('section', 'Resumen de la ficha curada'),
+                       to_tsvector('simple', model.name || ' ' || (f.value #>> '{}')),
+                       (SELECT min(e.event_date) FROM model_events e
+                        WHERE e.model_id = model.id AND e.source_id = f.source_id),
+                       model.id, f.source_id
+                FROM model_facts f JOIN models model ON model.id = f.model_id
+                WHERE f.field = 'summary' AND f.review_status = 'approved'
+                  AND NOT EXISTS (
+                      SELECT 1 FROM document_models dm
+                      JOIN documents d ON d.id = dm.document_id
+                      WHERE dm.model_id = f.model_id AND d.source_id = f.source_id
+                  )
             )
             SELECT DISTINCT c.id, c.title, c.content, c.locator, s.canonical_url,
                    ts_rank_cd(c.fts, q.terms) AS rank
-            FROM chunks c
-            JOIN documents d ON d.id = c.document_id
-            JOIN sources s ON s.id = d.source_id
-            JOIN document_models dm ON dm.document_id = d.id
-            JOIN models m ON m.id = dm.model_id
+            FROM evidence c
+            JOIN sources s ON s.id = c.source_id
+            JOIN models m ON m.id = c.model_id
             CROSS JOIN q
-            WHERE d.state = 'published' AND m.reviewed_at IS NOT NULL
+            WHERE m.reviewed_at IS NOT NULL
               AND s.policy IN ('summary_only', 'full_text_allowed') AND c.fts @@ q.terms
               AND (NOT :use_slugs OR m.slug = ANY(:slugs))
-              AND (CAST(:as_of AS date) IS NULL OR d.published_at <= :as_of)
+              AND (CAST(:as_of AS date) IS NULL OR c.published_at <= :as_of)
               AND (NOT :use_modalities OR EXISTS (
                   SELECT 1 FROM model_modalities mm WHERE mm.model_id = m.id
                       AND mm.direction = 'output' AND mm.modality = ANY(:modalities)))
@@ -235,7 +253,11 @@ def _conceptual(engine: Engine, body: ChatRequest, slugs: list[str]) -> list[Fac
             as_of=body.as_of,
             slug=slugs[0] if len(slugs) == 1 else None,
         )
-        rank = {hit.id: index for index, hit in enumerate(hits) if hit.id in safe_ids}
+        rank = {
+            str(hit.id): index
+            for index, hit in enumerate(hits)
+            if str(hit.id) in safe_ids
+        }
         rows = sorted(rows, key=lambda row: rank.get(row.id, 100))
     return [
         Fact(

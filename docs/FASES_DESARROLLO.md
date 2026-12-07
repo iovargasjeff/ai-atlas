@@ -94,12 +94,14 @@ La salida de esta fase se verificó en modo extractivo con fuentes reales. La ac
 
 **Objetivo:** catálogo suficientemente representativo y mantenible.
 
-- [ ] Alcanzar meta de 100 modelos/versiones revisados (50/25/25 como objetivo flexible). No contar aliases ni filas pendientes.
-- [ ] Registrar fuentes y fechas, revisión de licencia por variante, duplicados y atributos nulos.
-- [ ] GitHub Actions de ingesta diaria y revisión semanal, concurrencia controlada, acceso a DB con rol ETL.
-- [ ] Revisar retención y redistribución; deshabilitar fuentes no permitidas.
+- [x] Alcanzar meta de 100 modelos/versiones revisados (50/25/25 como objetivo flexible). Excluir aliases y filas pendientes del conteo.
+- [x] Registrar fuentes y fechas, revisión de licencia por variante, duplicados y atributos nulos.
+- [x] Configurar GitHub Actions para auditoría diaria y revisión semanal de la ingesta, con concurrencia controlada y acceso a la base de auditoría mediante un rol ETL.
+- [x] Revisar retención y redistribución; deshabilitar fuentes no permitidas.
 
 **Salida:** reporte de cobertura por año/modalidad/apertura, ejecuciones ETL repetibles, catálogo sin candidatos no aprobados. Dependencia: fases 2–4.
+
+La programación de GitHub entra en vigor al incorporar el workflow a la rama principal. La ingesta persistente del VPS se configura en la Fase 8. [Evidencia de la Fase 6](evidence/fase-6.md)
 
 ## Fase 7 — Evaluación, seguridad y rendimiento
 

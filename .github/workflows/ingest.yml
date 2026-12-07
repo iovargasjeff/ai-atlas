@@ -32,9 +32,6 @@ jobs:
         options: >-
           --health-cmd "pg_isready -h 127.0.0.1 -U atlas -d atlas_audit"
           --health-interval 3s --health-timeout 2s --health-retries 20
-    env:
-      DATABASE_URL: postgresql+psycopg://atlas@127.0.0.1:${{ job.services.db.ports[5432] }}/atlas_audit
-      ETL_DATABASE_URL: postgresql+psycopg://atlas_etl@127.0.0.1:${{ job.services.db.ports[5432] }}/atlas_audit
     defaults:
       run:
         working-directory: apps/api
@@ -44,6 +41,12 @@ jobs:
         with:
           version: "0.11.18"
           cache-dependency-glob: apps/api/uv.lock
+      - name: Set audit database connections
+        env:
+          AUDIT_PORT: ${{ job.services.db.ports['5432'] }}
+        run: |
+          echo "DATABASE_URL=postgresql+psycopg://atlas@127.0.0.1:$AUDIT_PORT/atlas_audit" >> "$GITHUB_ENV"
+          echo "ETL_DATABASE_URL=postgresql+psycopg://atlas_etl@127.0.0.1:$AUDIT_PORT/atlas_audit" >> "$GITHUB_ENV"
       - name: Initialize audit snapshot
         run: |
           uv python install

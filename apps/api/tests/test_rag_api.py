@@ -88,6 +88,17 @@ def test_chat_three_modalities_and_abstention(database: Engine) -> None:
         assert expected in data["answer"] and "[S1]" in data["answer"]
         assert data["citations"][0]["url"].startswith("https://")
         assert data["status"] == "answered"
+    conceptual = client.post(
+        "/v1/chat",
+        json={
+            "question": (
+                "¿Qué modelo utiliza preentrenamiento bidireccional "
+                "y representaciones contextuales?"
+            ),
+        },
+    ).json()
+    assert conceptual["status"] == "answered"
+    assert any("1810.04805" in citation["url"] for citation in conceptual["citations"])
     for question in ("¿Cuándo salió TitanFooV99?", "¿Qué precio tiene GPT-1?"):
         assert (
             client.post("/v1/chat", json={"question": question}).json()["status"]

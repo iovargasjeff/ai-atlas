@@ -1,0 +1,237 @@
+{
+  "total": 100,
+  "missing_license": 21,
+  "missing_weights_access": 30,
+  "missing_cited_events": 0,
+  "coverage": [
+    {
+      "year": 2018,
+      "event_kind": "announced",
+      "modality": "text",
+      "weights_access": "unknown",
+      "models": 1
+    },
+    {
+      "year": 2018,
+      "event_kind": "published",
+      "modality": "text",
+      "weights_access": "unknown",
+      "models": 1
+    },
+    {
+      "year": 2019,
+      "event_kind": "announced",
+      "modality": "text",
+      "weights_access": "unknown",
+      "models": 1
+    },
+    {
+      "year": 2020,
+      "event_kind": "published",
+      "modality": "text",
+      "weights_access": "unknown",
+      "models": 1
+    },
+    {
+      "year": 2021,
+      "event_kind": "announced",
+      "modality": "image",
+      "weights_access": "unknown",
+      "models": 1
+    },
+    {
+      "year": 2022,
+      "event_kind": "published",
+      "modality": "image",
+      "weights_access": "unknown",
+      "models": 1
+    },
+    {
+      "year": 2022,
+      "event_kind": "published",
+      "modality": "text",
+      "weights_access": "unknown",
+      "models": 1
+    },
+    {
+      "year": 2023,
+      "event_kind": "announced",
+      "modality": "text",
+      "weights_access": "unknown",
+      "models": 1
+    },
+    {
+      "year": 2023,
+      "event_kind": "hub_registered",
+      "modality": "image",
+      "weights_access": "public",
+      "models": 2
+    },
+    {
+      "year": 2023,
+      "event_kind": "hub_registered",
+      "modality": "text",
+      "weights_access": "public",
+      "models": 3
+    },
+    {
+      "year": 2023,
+      "event_kind": "released",
+      "modality": "image",
+      "weights_access": "unknown",
+      "models": 1
+    },
+    {
+      "year": 2024,
+      "event_kind": "announced",
+      "modality": "image",
+      "weights_access": "unknown",
+      "models": 2
+    },
+    {
+      "year": 2024,
+      "event_kind": "announced",
+      "modality": "text",
+      "weights_access": "unknown",
+      "models": 1
+    },
+    {
+      "year": 2024,
+      "event_kind": "announced",
+      "modality": "video",
+      "weights_access": "unknown",
+      "models": 1
+    },
+    {
+      "year": 2024,
+      "event_kind": "hub_registered",
+      "modality": "image",
+      "weights_access": "gated",
+      "models": 6
+    },
+    {
+      "year": 2024,
+      "event_kind": "hub_registered",
+      "modality": "text",
+      "weights_access": "gated",
+      "models": 2
+    },
+    {
+      "year": 2024,
+      "event_kind": "hub_registered",
+      "modality": "text",
+      "weights_access": "public",
+      "models": 27
+    },
+    {
+      "year": 2024,
+      "event_kind": "hub_registered",
+      "modality": "video",
+      "weights_access": "public",
+      "models": 6
+    },
+    {
+      "year": 2024,
+      "event_kind": "released",
+      "modality": "image",
+      "weights_access": "unknown",
+      "models": 4
+    },
+    {
+      "year": 2024,
+      "event_kind": "released",
+      "modality": "text",
+      "weights_access": "unknown",
+      "models": 1
+    },
+    {
+      "year": 2024,
+      "event_kind": "released",
+      "modality": "video",
+      "weights_access": "unknown",
+      "models": 2
+    },
+    {
+      "year": 2025,
+      "event_kind": "announced",
+      "modality": "video",
+      "weights_access": "unknown",
+      "models": 1
+    },
+    {
+      "year": 2025,
+      "event_kind": "hub_registered",
+      "modality": "image",
+      "weights_access": "gated",
+      "models": 2
+    },
+    {
+      "year": 2025,
+      "event_kind": "hub_registered",
+      "modality": "image",
+      "weights_access": "public",
+      "models": 3
+    },
+    {
+      "year": 2025,
+      "event_kind": "hub_registered",
+      "modality": "text",
+      "weights_access": "public",
+      "models": 8
+    },
+    {
+      "year": 2025,
+      "event_kind": "hub_registered",
+      "modality": "video",
+      "weights_access": "public",
+      "models": 7
+    },
+    {
+      "year": 2025,
+      "event_kind": "released",
+      "modality": "image",
+      "weights_access": "unknown",
+      "models": 1
+    },
+    {
+      "year": 2025,
+      "event_kind": "released",
+      "modality": "text",
+      "weights_access": "unknown",
+      "models": 2
+    },
+    {
+      "year": 2025,
+      "event_kind": "released",
+      "modality": "video",
+      "weights_access": "unknown",
+      "models": 6
+    },
+    {
+      "year": 2026,
+      "event_kind": "hub_registered",
+      "modality": "image",
+      "weights_access": "public",
+      "models": 2
+    },
+    {
+      "year": 2026,
+      "event_kind": "hub_registered",
+      "modality": "video",
+      "weights_access": "public",
+      "models": 2
+    }
+  ],
+  "review": [
+    {
+      "review_status": "pending",
+      "candidates": 73
+    }
+  ],
+  "runs": [
+    {
+      "status": "success",
+      "runs": 146
+    }
+  ]
+}
