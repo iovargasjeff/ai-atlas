@@ -18,10 +18,13 @@ services:
 
   bootstrap:
     image: ai-atlas-production-api
+    pull_policy: build
     build:
       context: .
       dockerfile: apps/api/Dockerfile
       target: production
+      args:
+        INSTALL_ETL: "true"
     command: ["python", "-m", "app.ops.bootstrap"]
     environment:
       DATABASE_URL: postgresql+psycopg://atlas_owner:${ATLAS_DB_OWNER_PASSWORD:?required}@db:5432/atlas

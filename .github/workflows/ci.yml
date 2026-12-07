@@ -78,6 +78,7 @@ jobs:
           "${compose[@]}" up --build --detach --wait --wait-timeout 160
           "${compose[@]}" exec -T db atlas-backup backup
           "${compose[@]}" exec -T db atlas-backup verify
+          "${compose[@]}" exec -T etl python -m app.ingestion.cli run --manifest /seeds/sources.yaml --dry-run
       - name: Container logs on failure
         if: failure()
         run: docker compose logs --no-color
