@@ -1,0 +1,96 @@
+services:
+  db:
+    build: ./infra/postgres
+    restart: unless-stopped
+    environment:
+      POSTGRES_DB: atlas
+      POSTGRES_USER: atlas_owner
+      POSTGRES_PASSWORD: ${ATLAS_DB_OWNER_PASSWORD:?required}
+    volumes:
+      - pgdata:/var/lib/postgresql/data
+      - backups:/backups
+    networks: [database]
+    healthcheck:
+      test: ["CMD-SHELL", "pg_isready -h 127.0.0.1 -U atlas_owner -d atlas"]
+      interval: 5s
+      timeout: 3s
+      retries: 24
+
+  bootstrap:
+    image: ai-atlas-production-api
+    build:
+      context: .
+      dockerfile: apps/api/Dockerfile
+      target: production
+    command: ["python", "-m", "app.ops.bootstrap"]
+    environment:
+      DATABASE_URL: postgresql+psycopg://atlas_owner:${ATLAS_DB_OWNER_PASSWORD:?required}@db:5432/atlas
+      ATLAS_DB_API_PASSWORD: ${ATLAS_DB_API_PASSWORD:?required}
+      ATLAS_DB_ETL_PASSWORD: ${ATLAS_DB_ETL_PASSWORD:?required}
+    networks: [database]
+    depends_on:
+      db:
+        condition: service_healthy
+
+  api:
+    image: ai-atlas-production-api
+    pull_policy: never
+    restart: unless-stopped
+    environment:
+      DATABASE_URL: postgresql+psycopg://atlas_api:${ATLAS_DB_API_PASSWORD:?required}@db:5432/atlas
+      GEMINI_API_KEY: ${GEMINI_API_KEY:-}
+      GEMINI_MODEL: ${GEMINI_MODEL:-gemini-3.1-flash-lite}
+      ATLAS_SERVICE_TOKEN: ${ATLAS_SERVICE_TOKEN:?required}
+      CHAT_DAILY_LIMIT: ${CHAT_DAILY_LIMIT:-20}
+    networks: [database, backend, outbound]
+    depends_on:
+      bootstrap:
+        condition: service_completed_successfully
+    healthcheck:
+      test: ["CMD", "python", "-c", "from urllib.request import urlopen; urlopen('http://127.0.0.1:7860/health/ready', timeout=4)"]
+      interval: 5s
+      timeout: 5s
+      retries: 18
+
+  etl:
+    image: ai-atlas-production-api
+    pull_policy: never
+    restart: unless-stopped
+    command: ["sleep", "infinity"]
+    environment:
+      ETL_DATABASE_URL: postgresql+psycopg://atlas_etl:${ATLAS_DB_ETL_PASSWORD:?required}@db:5432/atlas
+    volumes:
+      - etlraw:/var/lib/atlas
+    networks: [database, outbound]
+    depends_on:
+      bootstrap:
+        condition: service_completed_successfully
+
+  web:
+    build: ./apps/web
+    restart: unless-stopped
+    env_file: ./infra/release.env
+    environment:
+      ATLAS_API_URL: http://api:7860
+      ATLAS_SERVICE_TOKEN: ${ATLAS_SERVICE_TOKEN:?required}
+    networks: [backend, default]
+    depends_on:
+      api:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "node", "-e", "fetch('http://127.0.0.1:3000/api/health').then(r => { if (!r.ok) process.exit(1) }).catch(() => process.exit(1))"]
+      interval: 5s
+      timeout: 5s
+      retries: 18
+
+networks:
+  database:
+    internal: true
+  backend:
+    internal: true
+  outbound:
+
+volumes:
+  pgdata:
+  backups:
+  etlraw:

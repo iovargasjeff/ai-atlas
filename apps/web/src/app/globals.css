@@ -66,3 +66,4 @@ fieldset { min-width:0; margin:0; }
   .atlas-mark { display:none; }
   .record { grid-template-columns:1fr; gap:.35rem; }
 }
+.production-badge { color: #8be5a5; border: 1px solid currentColor; border-radius: .75rem; padding: .15rem .5rem; font-size: .85rem; }

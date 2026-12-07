@@ -4,6 +4,8 @@ import type { ReactNode } from "react";
 
 import "./globals.css";
 
+export const dynamic = "force-dynamic";
+
 export const metadata: Metadata = {
   title: {default: "AI Atlas", template: "%s | AI Atlas"},
   description: "Catálogo de modelos de IA con fuentes verificables.",
@@ -21,7 +23,10 @@ export default function RootLayout({children}: {children: ReactNode}) {
         <div className="header-inner">
           <Link href="/" className="brand"><span aria-hidden="true">✳</span> AI Atlas</Link>
           <nav aria-label="Navegación principal">{navigation.map(([href, label]) =>
-            <Link key={href} href={href}>{label}</Link>)}</nav>
+            <Link key={href} href={href}>{label}</Link>)}  <a href="https://github.com/iovargasjeff/ai-atlas">GitHub</a>
+            {process.env.ATLAS_RELEASE && process.env.ATLAS_RELEASE !== "local" &&
+              <a className="production-badge" href="https://github.com/iovargasjeff/ai-atlas/deployments">Producción</a>}
+          </nav>
         </div>
       </header>
       <main id="contenido" className="main">{children}</main>

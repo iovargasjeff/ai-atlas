@@ -1,6 +1,8 @@
 # AI Atlas
 
-Plataforma académica para explorar modelos de IA de texto, imagen y video. El alcance previsto incluye un catálogo histórico, comparaciones y un asistente RAG con citas verificables. El incremento inicial expone una portada y comprobaciones operativas.
+[![CI](https://github.com/iovargasjeff/ai-atlas/actions/workflows/ci.yml/badge.svg?branch=main)](https://github.com/iovargasjeff/ai-atlas/actions/workflows/ci.yml) [![Producción](https://github.com/iovargasjeff/ai-atlas/actions/workflows/deploy.yml/badge.svg?branch=main)](https://github.com/iovargasjeff/ai-atlas/deployments) [Abrir AI Atlas](https://ai-atlas.azca.click)
+
+Plataforma académica para explorar modelos de IA de texto, imagen y video. Incluye un catálogo histórico con 100 fichas revisadas, comparaciones y un asistente RAG con citas verificables.
 
 ## Inicio local
 

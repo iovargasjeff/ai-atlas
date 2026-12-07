@@ -3,17 +3,20 @@ FROM python:3.12.13-slim-bookworm@sha256:4766d8b510c428e595d74b9cc5bbb2fae8e2631
 WORKDIR /app
 ENV UV_PYTHON_DOWNLOADS=never
 COPY --from=uv /uv /usr/local/bin/uv
-COPY pyproject.toml uv.lock ./
+COPY apps/api/pyproject.toml apps/api/uv.lock ./
 RUN uv sync --locked --no-dev
 
-FROM python:3.12.13-slim-bookworm@sha256:4766d8b510c428e595d74b9cc5bbb2fae8e26316fffb4adc89908d79aacd58a2
+FROM python:3.12.13-slim-bookworm@sha256:4766d8b510c428e595d74b9cc5bbb2fae8e26316fffb4adc89908d79aacd58a2 AS runtime
 WORKDIR /app
 ENV PATH="/app/.venv/bin:$PATH" PYTHONUNBUFFERED=1 PYTHONDONTWRITEBYTECODE=1
-RUN useradd --create-home --uid 1000 atlas
+RUN useradd --create-home --uid 1000 atlas && install -d -o atlas -g atlas /var/lib/atlas
 COPY --from=build /app/.venv ./.venv
-COPY app ./app
-COPY alembic.ini ./
-COPY migrations ./migrations
+COPY apps/api/app ./app
+COPY apps/api/alembic.ini ./
+COPY apps/api/migrations ./migrations
 USER atlas
 EXPOSE 7860
 CMD ["uvicorn", "app.main:app", "--host", "0.0.0.0", "--port", "7860"]
+
+FROM runtime AS production
+COPY data/seeds /seeds
